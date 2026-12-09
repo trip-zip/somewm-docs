@@ -52,12 +52,26 @@ For colour and font options, the module checks in order:
 | Key | Action |
 |-----|--------|
 | Printable characters | Append one UTF-8 character. Further input is ignored once the password exceeds 256 bytes |
-| `Return` | Submit password for PAM verification |
+| `Return` | Submit password for PAM verification. Ignored while PAM delays the next attempt |
 | `BackSpace` | Delete last character (UTF-8 aware) |
 | `Escape` | Clear entire password |
 | Caps Lock (active) | Shows "Caps Lock is on" warning while typing |
 
 Password characters are displayed as bullets (U+25CF) rather than plaintext.
+
+## Status Text
+
+The first matching row applies.
+
+| State | Text |
+|-------|------|
+| PAM delays the next attempt | `Wrong password. Try again in 3s`, counting down |
+| For 2 seconds after a failure that PAM does not delay | `Wrong password` |
+| Caps Lock (active) on the last key press | `Caps Lock is on` |
+| One or more failed attempts | `Enter password to unlock (2 failed attempts)` |
+| Otherwise | `Enter password to unlock` |
+
+When PAM sends a message with the failure, it replaces `Wrong password`. The count resets when the session locks. The delay and the message come from the configuration of PAM's `login` service.
 
 ## Multi-Monitor Behavior
 
