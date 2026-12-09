@@ -194,6 +194,7 @@ const sidebars: SidebarsConfig = {
         'reference/key-names',
         'reference/lock',
         'reference/lockscreen',
+        'reference/memory',
         'reference/client-corners',
         'reference/shadows',
         'reference/signals',

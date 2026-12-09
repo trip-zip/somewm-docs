@@ -158,7 +158,7 @@ output HEADLESS-1 scale 1.00 inspector off frames 3 elements 41/65536 map 41 fre
 ```
 
 - Line 1: the output, its scale, whether the inspector is open, how many frames it has declared, and `elements` used of the per-output budget. `map` and `free` are Clay's element-id table and its freed slots. `inspector_input` and `bounds` are zero until the inspector opens.
-- Line 2: the last frame. `commands` from the solve, `mutations` the renderer made to the scene, nodes `created` and `swept`, current `nodes`, raster memory in `raster_bytes`, `buffers` rastered this frame, and the time of each step.
+- Line 2: the last frame. `commands` from the solve, `mutations` the renderer made to the scene, nodes `created` and `swept`, current `nodes`, raster memory in `raster_bytes`, `buffers` rastered this frame, and the time of each step. [`somewm.memory.stats()`](../reference/memory.md) returns `raster_bytes` summed over all outputs.
 - Line 3: roots in the flow and floating, plus `derived` and `legacy` size counts. Stock configurations normally show 0 for both. Custom client layouts using `arrange` can legitimately produce `legacy` sizes.
 
 An output with no pending changes skips layout, so `frames` may remain unchanged between dumps. Timers, input and animations can request further updates.
