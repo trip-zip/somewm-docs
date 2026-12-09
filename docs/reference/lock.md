@@ -18,7 +18,7 @@ The `awesome` global exposes session locking, idle timeouts, and display power c
 |--------|-----------|--------|-------------|
 | `awesome.lock()` | none | boolean | Lock the session. Returns true on success or if already Lua-locked. Returns false without a registered surface or while ext-session-lock is active |
 | `awesome.unlock()` | none | boolean | Unlock the session. Returns true if already unlocked. While Lua-locked, requires a successful `awesome.authenticate()` call since locking |
-| `awesome.authenticate(password)` | string | boolean | Synchronously verify the current user’s password via PAM. Return success. On failure, emit `lock::auth_failed` |
+| `awesome.authenticate(password)` | string | boolean | Synchronously verify the current user’s password via PAM. Return success. On failure, emit `lock::auth_failed`. After a failure, return false without checking the password or emitting until PAM’s failure delay ends |
 | `awesome.set_lock_surface(wibox)` | wibox | none | Register the interactive lock surface (receives keyboard input when locked) |
 | `awesome.clear_lock_surface()` | none | none | Unregister the lock surface. Does not unlock the session |
 | `awesome.add_lock_cover(wibox)` | wibox | none | Register a cover surface for multi-monitor support (max 16). Idempotent |
