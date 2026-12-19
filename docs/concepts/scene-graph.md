@@ -1,12 +1,11 @@
 ---
-sidebar_position: 3
 title: Scene graph
 description: How bands and client stacking determine drawing order in the wlroots scene.
 ---
 
 # Scene graph
 
-SomeWM updates the wlroots scene from [Clay’s layout result](./how-somewm-draws.md). Each floating root has a band, stored as Clay’s `zIndex`, which determines its drawing order.
+SomeWM updates the wlroots scene from [Clay's layout result](./how-somewm-draws.md). Each floating root has a band, stored as Clay's `zIndex`, which determines its drawing order.
 
 ## Bands
 
@@ -63,4 +62,4 @@ For example, a 720-pixel-high screen with one 32-pixel top bar has a 688-pixel-h
 
 ## Stacking within a band
 
-Two clients in the same band are ordered by the client stack, which `c:raise()` and `c:lower()` change ([Client Stacking](./client-stack.md)). Under `max` and `magnifier`, a floating client is above the layout's clients whatever the raise order, and a transient of such a client is above every client of that layout.
+Two clients in the same band are ordered by the client stack, which `c:raise()` and `c:lower()` change ([Client Stacking](./client-stack.md)). Under `max` and `magnifier`, a floating client is above the layout's tiled clients whatever the raise order, and a transient (child dialog with `transient_for` set) of a tiled client is also above every client of that layout.

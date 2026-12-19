@@ -1,10 +1,11 @@
 ---
-sidebar_position: 5
 title: awful.accessibility
 description: Pointer location with rings, magnification, and optional shake activation
 ---
 
-# awful.accessibility
+import SomewmOnly from '@site/src/components/SomewmOnly'
+
+# awful.accessibility <SomewmOnly />
 
 `awful.accessibility` provides a pointer locator. It can display static or
 shrinking rings, temporarily enlarge a themed cursor, or combine both effects.
@@ -90,7 +91,7 @@ factors are relative to the cursor's normal size on its output.
 | `cursor_finder_animated` | `true` | Boolean; `false` holds static rings and changes magnification immediately. Changing it ends the active locator. |
 | `cursor_finder_duration` | `0.8` | Ring display duration, 0.01–60, for animated and static rings. |
 | `cursor_finder_radius` | `100` | Largest ring's initial radius, 1–512. |
-| `cursor_finder_color` | `"#ff6600"` | Solid ring colour. |
+| `cursor_finder_color` | `"#ff6600"` | Solid ring color. |
 | `cursor_finder_line_width` | `3` | Ring stroke width, 1–64. |
 | `cursor_finder_ring_count` | `2` | Number of concentric rings, integer 1–8. |
 | `cursor_finder_shake_enabled` | `false` | Boolean; observe pointer motion for shakes. |
@@ -101,7 +102,7 @@ factors are relative to the cursor's normal size on its output.
 | `cursor_finder_deflate_duration` | `1` | Time to return to normal size, 0–60; 0 applies it immediately. |
 | `cursor_finder_deflate_delay` | `1.5` | Inactivity before deflation begins, 0.01–60. |
 | `cursor_finder_history_window` | `1` | Motion-history window for shake detection, 0.01–10. |
-| `cursor_finder_sensitivity` | `4` | Required ratio of travelled distance to the motion bounds' diagonal, 1–100. Larger values require more reversals. |
+| `cursor_finder_sensitivity` | `4` | Required ratio of traveled distance to the motion bounds' diagonal, 1–100. Larger values require more reversals. |
 | `cursor_finder_min_diagonal` | `100` | Minimum diagonal of the motion bounds, 1–4096. |
 | `cursor_finder_cooldown` | `0.5` | Shake suppression after deflation begins or the locator stops, 0–60. |
 
@@ -132,7 +133,7 @@ if configured; setting `cursor_finder_shake_enabled = false` disables it.
 | `cursor_finder::end` | None | Once when the active locator completes, is stopped, is disabled, or another instance takes over. |
 | `property::<name>` | Effective value | When a property assignment changes its effective value. |
 
-## Pointer and instance behaviour
+## Pointer and instance behavior
 
 Only one locator owns the pointer at a time. Activating another instance stops
 the previous one. If an end-signal handler activates a locator, that later

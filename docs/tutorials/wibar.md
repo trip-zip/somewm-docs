@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5
 title: Build a bar
 description: Build a custom status bar from scratch
 ---
@@ -47,7 +46,7 @@ return function(s)
 end
 ```
 
-The function takes a screen and returns its bar. The outer `align.horizontal` layout gives the left and right groups their natural widths. The tasklist uses the remaining space between them. That middle region is not necessarily centred on the screen.
+The function takes a screen and returns its bar. The outer `align.horizontal` layout gives the left and right groups their natural widths. The tasklist uses the remaining space between them. That middle region is not necessarily centered on the screen.
 
 ## Replace the default bar
 
@@ -83,7 +82,7 @@ If you completed [Widgets](widgets.md), add this near the top of `wibar.lua`:
 local my_clock = require("widgets.clock")
 ```
 
-Replace the `wibox.widget.textclock(...)` entry with `my_clock`, then reload. The custom clock should appear in the same position. Keep the module import after theme initialisation in `rc.lua`.
+Replace the `wibox.widget.textclock(...)` entry with `my_clock`, then reload. The custom clock should appear in the same position. Keep the module import after theme initialization in `rc.lua`.
 
 ## Change its appearance
 
@@ -98,7 +97,7 @@ border_width = 1,
 border_color = "#504945",
 ```
 
-Reload to see the colours and border. Set `position = "bottom"` to move the bar to the bottom edge, then reload again. Tiled windows adjust to the space it reserves.
+Reload to see the colors and border. Set `position = "bottom"` to move the bar to the bottom edge, then reload again. Tiled windows adjust to the space it reserves.
 
 For a theme shared by several bars, put the corresponding `theme.wibar_*` values in your [theme file](theme.md) and remove these explicit properties. See the [wibar reference](../reference/wibox/wibar.md) for sizing, margins, and placement.
 
@@ -120,3 +119,5 @@ awful.keyboard.append_global_keybindings({
 ```
 
 Reload and press **Mod4+Ctrl+b** twice to hide and restore the bar.
+
+Continue with [Add keybindings](keybindings.md).

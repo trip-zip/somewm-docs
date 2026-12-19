@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1.5
 title: awful.layout
 description: Layout protocol, arrange contract, and layout registration
 ---
@@ -18,10 +17,10 @@ SomeWM adds two scrollable layouts under `awful.layout.suit`:
 
 | Addition | Notes |
 |----------|-------|
-| `awful.layout.suit.carousel` <SomewmOnly /> | Scrollable horizontal-column layout. [Reference](/docs/next/reference/awful/carousel). |
+| `awful.layout.suit.carousel` <SomewmOnly /> | Scrollable horizontal-column layout. [Reference](./carousel.md). |
 | `awful.layout.suit.carousel.vertical` <SomewmOnly /> | Vertical variant. |
 
-## Layout Table Structure
+## Layout table structure
 
 A custom layout using `arrange(p)` is a table with these fields:
 
@@ -41,7 +40,7 @@ local my_layout = {
 }
 ```
 
-## The `arrange(p)` Contract
+## The `arrange(p)` contract
 
 For a custom layout without a Clay description, `awful.layout` calls `arrange(p)` when the tag needs arranging. Built-in layouts bypass this callback.
 
@@ -76,7 +75,7 @@ end
 
 Clients not assigned a geometry in `p.geometries` are left at their current position.
 
-## Post-Arrange Processing
+## Post-arrange processing
 
 After `arrange(p)`, `awful.layout` adjusts each geometry using `g = p.useless_gap`:
 
@@ -86,9 +85,9 @@ After `arrange(p)`, `awful.layout` adjusts each geometry using `g = p.useless_ga
 
 Use the supplied workarea without subtracting those borders or gaps again.
 
-## Tag Properties
+## Tag properties
 
-The selected tag is `screen[p.screen].selected_tag`. There is no `p.tag` field. See [Master and Stack](/docs/next/concepts/master-and-stack) for details.
+The selected tag is `screen[p.screen].selected_tag`. There is no `p.tag` field. See [Master and Stack](../../concepts/master-and-stack.md) for details.
 
 | Property | Default | Description |
 |----------|---------|-------------|
@@ -100,7 +99,7 @@ The selected tag is `screen[p.screen].selected_tag`. There is no `p.tag` field. 
 
 Your layout is free to ignore these properties or interpret them differently.
 
-## Registering Layouts
+## Registering layouts
 
 A layout can be assigned directly to `tag.layout`. Registration adds it to the default layout cycle.
 
@@ -145,9 +144,9 @@ t.layout = my_layout
 
 ### Cycling layouts
 
-`awful.layout.inc(1)` and `awful.layout.inc(-1)` use the selected tag’s `layouts` list, falling back to `awful.layout.layouts` when it is empty. If the current layout is absent from the list, cycling does nothing.
+`awful.layout.inc(1)` and `awful.layout.inc(-1)` use the selected tag's `layouts` list, falling back to `awful.layout.layouts` when it is empty. If the current layout is absent from the list, cycling does nothing.
 
-## Built-in Layouts
+## Built-in layouts
 
 All built-in layouts live under `awful.layout.suit`:
 
@@ -169,8 +168,8 @@ All built-in layouts live under `awful.layout.suit`:
 | `suit.corner.ne` | `"cornerne"` | Master top-right corner |
 | `suit.corner.sw` | `"cornersw"` | Master bottom-left corner |
 | `suit.corner.se` | `"cornerse"` | Master bottom-right corner |
-| `suit.carousel` | `"carousel"` | Scrollable horizontal columns ([reference](/docs/next/reference/awful/carousel)) |
-| `suit.carousel.vertical` | `"carousel.vertical"` | Scrollable vertical columns ([reference](/docs/next/reference/awful/carousel)) |
+| `suit.carousel` | `"carousel"` | Scrollable horizontal columns ([reference](./carousel.md)) |
+| `suit.carousel.vertical` | `"carousel.vertical"` | Scrollable vertical columns ([reference](./carousel.md)) |
 
 ## `skip_gap(nclients, tag)`
 
@@ -191,7 +190,7 @@ end
 
 The built-in `max` layout returns `true`. It still receives gaps when `tag.gap_single_client` is `true`.
 
-## Utility Functions
+## Utility functions
 
 | Function | Description |
 |----------|-------------|
@@ -203,8 +202,8 @@ The built-in `max` layout returns `true`. It still receives gaps when `tag.gap_s
 | `awful.layout.append_default_layout(layout)` | Add a layout to the default list |
 | `awful.layout.remove_default_layout(layout)` | Remove a layout from the default list |
 
-## See Also
+## See also
 
-- **[Custom Layouts Guide](/docs/next/guides/custom-layouts)** - Step-by-step guide to writing your own layout
-- **[Master and Stack](/docs/next/concepts/master-and-stack)** - How master/stack layouts divide the screen
+- **[Custom Layouts Guide](../../guides/custom-layouts.md)** - Step-by-step guide to writing your own layout
+- **[Master and Stack](../../concepts/master-and-stack.md)** - How master/stack layouts divide the screen
 - **[AwesomeWM awful.layout docs](https://awesomewm.org/apidoc/libraries/awful.layout.html)** - Full upstream API reference

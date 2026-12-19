@@ -1,5 +1,4 @@
 ---
-sidebar_position: 10
 title: Add shadows
 description: Add compositor-level shadows to windows and wiboxes
 ---
@@ -12,7 +11,7 @@ Enable compositor shadows in your theme, then override them for individual clien
 
 Shadows are drawn around the solved client or wibox frame without reserving layout space. `shadow_clip` and `clip_directional` are ignored in 2.1.
 
-## Enabling Shadows
+## Enabling shadows
 
 <span id="recipes" />
 
@@ -27,18 +26,11 @@ theme.shadow_color = "#000000"
 
 Reload the configuration to apply theme defaults. For all available settings and defaults, see the [shadow reference](../reference/shadows.md).
 
-## Customizing Shadow Appearance
+## Customizing shadow appearance
 
 <span id="shape" />
 
-| Setting | Effect |
-| --- | --- |
-| `shadow_radius` | Blur radius. Larger values soften the edge. |
-| `shadow_opacity` | Opacity from `0` to `1`. |
-| `shadow_offset_x`, `shadow_offset_y` | Position relative to the window. Positive values move right and down. |
-| `shadow_spread` | Expansion beyond the frame edges before blurring. |
-| `shadow_corner_radius` | Rounding of the shadow's corners. Does not round the window itself. |
-| `shadow_color` | Hex colour. An alpha byte multiplies the opacity. |
+Adjust `shadow_radius`, `shadow_opacity`, `shadow_offset_x`, `shadow_offset_y`, `shadow_spread`, `shadow_corner_radius`, and `shadow_color` in your theme (see [Shadow theme variables](../reference/shadows.md#theme-variables) for types, defaults, and drawin overrides).
 
 For a downward shadow with rounded corners:
 
@@ -49,7 +41,7 @@ theme.shadow_spread = 4
 theme.shadow_corner_radius = 16
 ```
 
-For an even coloured glow, use zero offsets, a larger radius and a tinted colour:
+For an even colored glow, use zero offsets, a larger radius and a tinted color:
 
 ```lua
 theme.shadow_offset_x = 0
@@ -59,7 +51,7 @@ theme.shadow_color = "#3399FF"
 theme.shadow_opacity = 0.5
 ```
 
-## Different Settings for Panels vs Windows
+## Different settings for panels vs windows
 
 Wibox defaults use the `shadow_drawin_` prefix:
 
@@ -71,7 +63,7 @@ theme.shadow_drawin_opacity = 0.3
 
 Set `shadow_drawin_enabled = false` to disable default panel shadows while keeping client shadows.
 
-## Disabling Shadows for Specific Windows
+## Disabling shadows for specific windows
 
 Put this in your existing client rules handler:
 
@@ -84,7 +76,7 @@ ruled.client.append_rule {
 
 Rules apply when a client is managed. To change shadows when a property such as `fullscreen` changes later, use a property signal handler.
 
-## Per-Window Control
+## Per-window control
 
 <span id="per-client-and-per-wibox" />
 
@@ -107,7 +99,7 @@ Assigning a table replaces the override. Omitted fields use the theme defaults.
 
 Reading `c.shadow` returns a configuration table or `false`. Inspect `c.shadow.enabled` when testing whether a returned table enables the shadow. A disabled configuration table is still truthy in Lua.
 
-## Adding Shadows to Wiboxes
+## Adding shadows to wiboxes
 
 ```lua
 local wibox = require("wibox")
@@ -130,9 +122,9 @@ Check that the theme loaded and no rule overrides `shadow`. To test the focused 
 somewm-client eval 'if client.focus then client.focus.shadow = true end'
 ```
 
-Use hex colours such as `#000000` or `#FF000080`. Compare with shadows disabled when investigating rendering cost rather than assuming a fixed memory or performance cost.
+Use hex colors such as `#000000` or `#FF000080`. Compare with shadows disabled when investigating rendering cost rather than assuming a fixed memory or performance cost.
 
-## See Also
+## See also
 
 - [Shadow Reference](../reference/shadows.md)
 - [Theme Tutorial](../tutorials/theme.md)

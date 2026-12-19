@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Test in a nested compositor
 description: Test configuration changes in a separate compositor instance.
 ---
@@ -85,7 +84,7 @@ git bisect good KNOWN_GOOD_COMMIT
 somewm-client test start --name bisect --config ./rc.lua --force
 ```
 
-Replace `KNOWN_GOOD_COMMIT` with a working revision. Test the behaviour, mark the revision with `git bisect good` or `git bisect bad`, then repeat `test start --force` at the next revision. Finish with `git bisect reset`.
+Replace `KNOWN_GOOD_COMMIT` with a working revision. Test the behavior, mark the revision with `git bisect good` or `git bisect bad`, then repeat `test start --force` at the next revision. Finish with `git bisect reset`.
 
 Keep required widget modules and themes in the same checkout so each tested revision has its dependencies.
 
@@ -133,7 +132,7 @@ somewm-client test stop --name b
 
 The instances share files and session services. Account for that when comparing autostart or saved state.
 
-## Keybind behaviour on each host {#keybindings-per-host}
+## Keybind behavior on each host {#keybindings-per-host}
 
 On a Wayland host with shortcut-inhibitor support, SomeWM requests that shortcuts reach the nested window. The status block reports whether inhibition is active. Host-reserved shortcuts may still be intercepted.
 
@@ -147,16 +146,16 @@ Override this with `--keybinds=remap` to force remapping, or `--keybinds=none` t
 
 ## Stop and clean up
 
-<span id="when-start-fails" />
-
 ```bash
 somewm-client test stop --name work
 somewm-client test list
 ```
 
-Stopping sends `SIGTERM`, waits up to five seconds for the IPC socket to disappear, then sends `SIGKILL` if needed. It removes the state directory, including the log. Copy logs you want to keep before stopping.
+`test stop` removes the instance's state directory along with its log, so copy any logs you need first.
 
-If startup fails, the state directory remains for inspection. The error prints the log path. Starting again with the same name clears that directory. `test list` marks unreachable entries as stale.
+<span id="when-start-fails" />
+
+When `test start` fails, the state directory stays on disk and the error prints the log path; starting the same name again clears it (`test list` marks unreachable entries as stale). See [Test mode](../reference/somewm-client.md#test-mode) for signal timing and exit codes.
 
 ## Credit
 

@@ -14,23 +14,9 @@ A [textbox](./textbox.md) that sets its own markup from a date format every `ref
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-textclock.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-textclock.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a textclock with one property set.
+<WidgetSource file="widget-textclock.lua" summary="Every row is a textclock with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-textclock.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

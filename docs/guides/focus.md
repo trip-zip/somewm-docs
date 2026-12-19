@@ -1,5 +1,4 @@
 ---
-sidebar_position: 23
 title: Control where focus goes
 description: Jump to recent windows, choose the fallback when something closes, and keep utility windows from stealing focus
 ---

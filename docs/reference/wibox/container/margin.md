@@ -14,23 +14,9 @@ Adds space on each side of its child. The space is transparent unless `color` is
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-margin.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-margin.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a background-filled textbox in a margin with one property set.
+<WidgetSource file="container-margin.lua" summary="Every row is a background-filled textbox in a margin with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-margin.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -52,7 +38,7 @@ local padded = wibox.widget {
 | `widget` | widget or nil | `nil` | The child. | |
 | `margins` | number or table | `0` | All four sides, or `{ left = , right = , top = , bottom = }`. | A negative value warns once and is 0. |
 | `left`, `right`, `top`, `bottom` | number | `0` | One side. | |
-| `color` | color or nil | `nil` | Fill of the margin area. | A value that is not solid or a gradient warns once and is transparent. |
+| `color` | color or nil | `nil` | Fill of the margin area. | [Solid or gradient](../common.md#colors). |
 | `draw_empty` | boolean | `true` | Draw the margins when the child has no size. | `false` warns once; the margins are drawn anyway. |
 
 Setting a property emits `property::<name>`.

@@ -21,33 +21,19 @@ Shows the icons that applications publish over StatusNotifierItem, the D-Bus tra
 | [Attention](#attention-indicators) | `systray_urgent_bg`, `systray_urgent_style` | Background. Dot, ring and glow indicators are not rendered in this version. |
 | [Application badges](#application-badges) | `systray_show_overlay`, `systray_overlay_*` | Show or hide; size; four corners; circle, rounded rectangle or rectangular background. |
 | [Per-application styles](#per-application-styles) | `systray_icon_style` | Exact ID/name rules or a function that returns a style table. |
-| [Context menus](#context-menus) | `systray_menu_*` | Colours, border, font, dimensions and a callback to change menu entries. |
+| [Context menus](#context-menus) | `systray_menu_*` | Colors, border, font, dimensions and a callback to change menu entries. |
 
 A **badge** is an overlay image supplied by the application. An **attention indicator** is a dot, ring or border drawn by SomeWM. They have separate settings. This version can use a badge to trigger an attention background, but cannot replace it with a ring.
 
-For screenshots and complete examples, see [Customise the systray](../../../guides/customise-systray.md).
+For screenshots and complete examples, see [Customize the systray](../../../guides/customise-systray.md).
 
 ![The session's tray: two icons at 32 pixels](/img/reference/wibox/widget-systray.png)
 
 The row is the session's own tray. What it shows depends on what is running.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-systray.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-systray.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. The figure shows the tray of the session it runs on.
+<WidgetSource file="widget-systray.lua" summary="The figure shows the tray of the session it runs on.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-systray.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -77,27 +63,27 @@ These names are fields on `beautiful`, for example `beautiful.systray_hover_bg =
 
 Each setting lists its theme variable and, where supported, its **Per-application** key inside `systray_icon_style`. An omitted field inherits its theme variable. Settings marked **Global only** cannot be overridden through that table.
 
-Tray, hover, attention and overlay backgrounds accept solid colours and gradients. Other Cairo patterns warn once and render transparent.
+Tray, hover, attention and overlay backgrounds accept solid colors and gradients. Other Cairo patterns warn once and render transparent.
 
 ### Tray layout {#tray-layout}
 
-| Setting | Default and behaviour |
+| Setting | Default and behavior |
 | --- | --- |
-| `bg_systray`<br />Global only | **Default:** `nil`.<br />Tray background. Accepts a solid colour or gradient. Other patterns warn once and render transparent. |
+| `bg_systray`<br />Global only | **Default:** `nil`.<br />Tray background. Accepts a solid color or gradient. Other patterns warn once and render transparent. |
 | `systray_icon_spacing`<br />Global only | **Default:** `0`.<br />Integer gap between icons, in pixels. |
 | `systray_paddings`<br />Global only | **Default:** `0`.<br />Integer outer padding on all sides, in pixels. |
 | `systray_max_rows`<br />Global only | **Default:** `1`.<br />Positive integer. Values above `1` warn once and still render as one row. |
 
 ### Icon images {#icon-images}
 
-| Setting | Default and behaviour |
+| Setting | Default and behavior |
 | --- | --- |
 | `icon_theme`<br />Global only | **Default:** `"hicolor"`.<br />Icon-theme name used for icon-name lookup. Application pixmaps and icons found in the application's own icon directory take precedence. |
 | `icon_override`<br />Per-application only | **Default:** `nil`.<br />**Not applied in this version.** In 1.4 and 2.0 this accepts a replacement image path or icon-theme name. |
 
 ### Hover {#hover}
 
-| Setting | Default and behaviour |
+| Setting | Default and behavior |
 | --- | --- |
 | `systray_hover_bg`<br />Per-application: `hover_bg` | **Default:** `nil`.<br />Background while the pointer is over the icon. `nil` means no global hover background. |
 | `systray_hover_scale`<br />Per-application: `hover_scale` | **Default:** `1.0`.<br />**Not applied in this version.** Values other than `1` warn once when hovered. |
@@ -106,12 +92,12 @@ Tray, hover, attention and overlay backgrounds accept solid colours and gradient
 
 Attention styling appears when the item reports `NeedsAttention`. `systray_overlay_triggers_urgent` can also trigger it while an application overlay is present. Only the attention background is rendered in this version.
 
-| Setting | Default and behaviour |
+| Setting | Default and behavior |
 | --- | --- |
 | `systray_urgent_bg`<br />Per-application: `urgent_bg` | **Default:** `nil`.<br />Background while the item needs attention. When set, it takes precedence over the hover background. |
 | `systray_urgent_style`<br />Per-application: `urgent_style` | **Default:** `"none"`.<br />**Not rendered in this version.** The declared choices `"none"`, `"dot"`, `"ring"` and `"glow"` apply to 1.4 and 2.0. |
-| `systray_urgent_color`<br />Per-application: `urgent_color` | **Default:** `"#ff3333"`.<br />**Not applied in this version.** Indicator colour. |
-| `systray_urgent_outline_color`<br />Per-application: `urgent_outline_color` | **Default:** `"#ffffff"`.<br />**Not applied in this version.** Outline colour around the dot. Does not set the ring colour. |
+| `systray_urgent_color`<br />Per-application: `urgent_color` | **Default:** `"#ff3333"`.<br />**Not applied in this version.** Indicator color. |
+| `systray_urgent_outline_color`<br />Per-application: `urgent_outline_color` | **Default:** `"#ffffff"`.<br />**Not applied in this version.** Outline color around the dot. Does not set the ring color. |
 | `systray_urgent_position`<br />Per-application: `urgent_position` | **Default:** `"top_right"`.<br />**Not applied in this version.** Dot position: `"top_left"`, `"top_right"`, `"bottom_left"` or `"bottom_right"`. |
 | `systray_urgent_size`<br />Per-application: `urgent_size` | **Default:** `0.25`.<br />**Not applied in this version.** Dot size. Numbers up to `1` are fractions of the icon size; larger numbers are pixels. Minimum 6 pixels in 1.4/2.0. |
 | `systray_urgent_shape`<br />Per-application: `urgent_shape` | **Default:** `gears.shape.circle`.<br />**Not applied in this version.** Shape function `(cr, width, height)` for the dot and ring. Does not affect `"glow"`. |
@@ -124,7 +110,7 @@ Attention styling appears when the item reports `NeedsAttention`. `systray_overl
 
 A badge is the item's overlay image. These settings do not create a badge or notification count. The application must supply the overlay.
 
-| Setting | Default and behaviour |
+| Setting | Default and behavior |
 | --- | --- |
 | `systray_show_overlay`<br />Global only | **Default:** `true`.<br />Boolean. Show or hide application overlays. |
 | `systray_overlay_position`<br />Per-application: `overlay_position` | **Default:** `"bottom_right"`.<br />`"top_left"`, `"top_right"`, `"bottom_left"` or `"bottom_right"`. |
@@ -142,7 +128,7 @@ A badge is the item's overlay image. These settings do not create a badge or not
 - A table mapping an exact `item.id` or `item.app_name` to a style table. The ID match takes precedence; the two matching tables are not merged.
 - A function `function(item)` returning a style table. Errors and non-table return values are ignored.
 
-The style table accepts every key labelled **Per-application** above. It does not accept the global-only layout, menu or `systray_show_overlay` settings. Fields marked **Not applied** or **Not rendered** remain ineffective inside a per-application rule.
+The style table accepts every key labeled **Per-application** above. It does not accept the global-only layout, menu or `systray_show_overlay` settings. Fields marked **Not applied** or **Not rendered** remain ineffective inside a per-application rule.
 
 ```lua
 local beautiful = require("beautiful")
@@ -157,19 +143,19 @@ beautiful.systray_icon_style = {
 }
 ```
 
-The ID is supplied by the tray item, not the window class. [Find tray IDs](../../../guides/customise-systray.md#a-different-colour-for-one-application) shows the inspection command. Assigning another `systray_icon_style` table replaces the previous rules. `false` can disable a per-application boolean trigger even when its global value is `true`.
+The ID is supplied by the tray item, not the window class. [Find tray IDs](../../../guides/customise-systray.md#a-different-color-for-one-application) shows the inspection command. Assigning another `systray_icon_style` table replaces the previous rules. `false` can disable a per-application boolean trigger even when its global value is `true`.
 
 ### Context menus {#context-menus}
 
 These variables style menus SomeWM builds from DBusMenu. They do not style menus drawn by the application itself. All are global-only. A missing systray menu value falls back to the corresponding `beautiful.menu_*` value, then the normal `awful.menu` defaults.
 
-| Setting | Fallback and behaviour |
+| Setting | Fallback and behavior |
 | --- | --- |
-| `systray_menu_fg_normal` | **Fallback:** `beautiful.menu_fg_normal`.<br />Colour of item text. |
-| `systray_menu_bg_normal` | **Fallback:** `beautiful.menu_bg_normal`.<br />Menu background colour. |
-| `systray_menu_fg_focus` | **Fallback:** `beautiful.menu_fg_focus`.<br />Colour of selected item text. |
-| `systray_menu_bg_focus` | **Fallback:** `beautiful.menu_bg_focus`.<br />Selected item background colour. |
-| `systray_menu_border_color` | **Fallback:** `beautiful.menu_border_color`.<br />Menu border colour. |
+| `systray_menu_fg_normal` | **Fallback:** `beautiful.menu_fg_normal`.<br />Color of item text. |
+| `systray_menu_bg_normal` | **Fallback:** `beautiful.menu_bg_normal`.<br />Menu background color. |
+| `systray_menu_fg_focus` | **Fallback:** `beautiful.menu_fg_focus`.<br />Color of selected item text. |
+| `systray_menu_bg_focus` | **Fallback:** `beautiful.menu_bg_focus`.<br />Selected item background color. |
+| `systray_menu_border_color` | **Fallback:** `beautiful.menu_border_color`.<br />Menu border color. |
 | `systray_menu_border_width` | **Fallback:** `beautiful.menu_border_width`.<br />Number. Border width in pixels. |
 | `systray_menu_font` | **Fallback:** `beautiful.menu_font`.<br />Pango font string, such as `"sans 10"`. |
 | `systray_menu_width` | **Fallback:** `beautiful.menu_width`.<br />Number. Menu item width in pixels. |

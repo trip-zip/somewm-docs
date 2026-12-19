@@ -14,23 +14,9 @@ Shows a child that does not fit, moving it through the box over time. The usual 
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-scroll.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-scroll.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a textbox in a scroll container with one setting.
+<WidgetSource file="container-scroll.lua" summary="Every row is a textbox in a scroll container with one setting.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-scroll.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

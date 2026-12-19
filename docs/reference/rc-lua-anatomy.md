@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Anatomy of rc.lua
 description: Section-by-section map of the default SomeWM config
 ---
@@ -12,7 +11,7 @@ The default [`somewmrc.lua`](https://github.com/trip-zip/somewm/blob/v2.1.0/some
 
 | Change | Config section |
 | --- | --- |
-| Colours, fonts, or theme | [Theme system](#2-theme-system) |
+| Colors, fonts, or theme | [Theme system](#2-theme-system) |
 | Terminal, editor, or modifier key | [Lockscreen and defaults](#4-lockscreen-and-defaults) |
 | Available window layouts | [Layouts](#7-layouts) |
 | Background image or gradient | [Wallpaper](#8-wallpaper) |
@@ -62,9 +61,9 @@ The `request::default_layouts` handler registers layouts in cycle order. `tile` 
 
 The `request::wallpaper` handler uses `awful.wallpaper` with the first matching option:
 
-1. `beautiful.wallpaper_colors`: gradient and centred logo.
+1. `beautiful.wallpaper_colors`: gradient and centered logo.
 2. `beautiful.wallpaper`: image.
-3. `beautiful.bg_normal`: solid colour, falling back to `"#222222"`.
+3. `beautiful.bg_normal`: solid color, falling back to `"#222222"`.
 
 Unset `wallpaper_colors` to use an image with a theme that defines a gradient.
 
@@ -76,7 +75,7 @@ Unset `wallpaper_colors` to use an image with a theme that defines a gradient.
 
 `mytextclock` is created before the per-screen handler. Inside `request::desktop_decoration`, the config restores saved tags or creates `dev`, `web`, `chat`, `files`, and `media`. It then creates the prompt, layoutbox, taglist, tasklist, and `s.mywibox`.
 
-The bar uses `align.horizontal` with `expand = "none"` to centre the clock across the screen. The tasklist belongs to the left group, alongside the launcher, tags, and prompt. The right group contains the tray and layoutbox.
+The bar uses `align.horizontal` with `expand = "none"` to center the clock across the screen. The tasklist belongs to the left group, alongside the launcher, tags, and prompt. The right group contains the tray and layoutbox.
 
 When changing the bar, keep the tag restore/create block. The [wibar tutorial](../tutorials/wibar.md) identifies the part to replace. The [widgets tutorial](../tutorials/widgets.md) replaces the clock.
 
@@ -92,7 +91,7 @@ See [default keybindings](default-keybindings.md) for the full list and the [key
 
 ## 13. Client mouse and key bindings
 
-The `request::default_mousebindings` and `request::default_keybindings` handlers register bindings whose callbacks receive the target client. Left-click activates a client. `Mod4` with left or right drag moves or resizes it. Keyboard actions include closing, floating, maximising, and moving between screens.
+The `request::default_mousebindings` and `request::default_keybindings` handlers register bindings whose callbacks receive the target client. Left-click activates a client. `Mod4` with left or right drag moves or resizes it. Keyboard actions include closing, floating, maximizing, and moving between screens.
 
 ## 14. Rules
 
@@ -100,13 +99,13 @@ The `ruled.client` `request::rules` handler registers defaults for all clients, 
 
 ## 15. Titlebars
 
-`request::titlebars` builds compositor-drawn titlebars with an icon, title, and floating, maximise, and close buttons. These are server-side decorations. Applications may also draw their own decorations.
+`request::titlebars` builds compositor-drawn titlebars with an icon, title, and floating, maximize, and close buttons. These are server-side decorations. Applications may also draw their own decorations.
 
 Set `titlebars_enabled = false` in the titlebar rule to disable compositor titlebars.
 
 ## 16. Notifications
 
-`ruled.notification` supplies a five-second timeout and preferred screen. The `request::display` handler creates a `naughty.layout.box`. Change that handler to customise the notification widget, or change the rules for per-application behaviour. See [notifications](../guides/notifications.md).
+`ruled.notification` supplies a five-second timeout and preferred screen. The `request::display` handler creates a `naughty.layout.box`. Change that handler to customize the notification widget, or change the rules for per-application behavior. See [notifications](../guides/notifications.md).
 
 ## 17. Sloppy focus
 

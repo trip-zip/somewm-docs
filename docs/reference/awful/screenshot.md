@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: awful.screenshot
 description: Screenshot capture and interactive snipping tool
 ---
@@ -70,7 +69,7 @@ Returns a table of `{method = surface}` pairs.
 
 ### save(file_path)
 
-Writes a PNG. The directory must already exist. In 2.1, `save()` does not check Cairo’s write status, so neither its return nor `file::saved` proves that the file exists.
+Writes a PNG. The directory must already exist. In 2.1, `save()` does not check Cairo's write status, so neither its return nor `file::saved` proves that the file exists.
 
 ```lua
 s:save()                    -- Use default path
@@ -136,7 +135,7 @@ s:reject("mouse_button") -- With reason
 |--------|-----------|-------------|
 | `snipping::start` | `self` | Interactive overlay is shown |
 | `snipping::success` | `self` | Selection accepted, immediately before `save()` |
-| `snipping::cancelled` | `self, reason` | Selection cancelled (reason: `"mouse_button"`, `"key"`, `"no_selection"`, `"too_small"`, or `"reject_called"`) |
+| `snipping::cancelled` | `self, reason` | Selection canceled (reason: `"mouse_button"`, `"key"`, `"no_selection"`, `"too_small"`, or `"reject_called"`) |
 | `file::saved` | `self, file_path, method` | PNG write attempted. The Cairo status is not checked |
 | `timer::started` | `self` | Auto-save delay timer started |
 | `timer::tick` | `self, remaining` | Timer tick (seconds remaining) |
@@ -144,22 +143,22 @@ s:reject("mouse_button") -- With reason
 
 Writable properties emit `property::<name>` with the new value. Interactive selection also emits `property::selected_geometry`.
 
-## Theme Variables
+## Theme variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `beautiful.screenshot_frame_color` | `"#ff0000"` | Default selection rectangle color |
 | `beautiful.screenshot_frame_shape` | `gears.shape.rectangle` | Default selection shape |
 
-## Interactive Mode Internals
+## Interactive mode internals
 
 `refresh()` captures the image, shows an overlay, and starts mouse and keyboard grabbers. Releasing the accept button or pressing Return crops and saves the selection. Escape or the reject button cancels it.
 
-The overlay displays a saved capture while Clay positions the selection rectangle. See [capture behaviour](../../concepts/screenshots.md) for logical coordinates and output scaling.
+The overlay displays a saved capture while Clay positions the selection rectangle. See [capture behavior](../../concepts/screenshots.md) for logical coordinates and output scaling.
 
 ## Examples
 
-### Programmatic Screenshot
+### Programmatic screenshot
 
 ```lua
 -- Screenshot of a specific screen
@@ -168,7 +167,7 @@ s:refresh()
 s:save("/tmp/screen.png")
 ```
 
-### Client Screenshot
+### Client screenshot
 
 ```lua
 -- Screenshot of the focused client
@@ -178,7 +177,7 @@ s:refresh()
 s:save("/tmp/window.png")
 ```
 
-### Geometry Screenshot
+### Geometry screenshot
 
 ```lua
 -- Screenshot of a specific region
@@ -187,7 +186,7 @@ s:refresh()
 s:save("/tmp/region.png")
 ```
 
-### Widget Integration
+### Widget integration
 
 ```lua
 -- Display screenshot in a wibox
@@ -201,8 +200,8 @@ local popup = awful.popup {
 }
 ```
 
-## See Also
+## See also
 
-- [Screenshots Guide](/docs/next/guides/screenshots) - Practical setup and keybindings
-- [Screenshots Concepts](/docs/next/concepts/screenshots) - How the capture pipeline works
-- [Display Scaling](/docs/next/concepts/display-scaling) - HiDPI and logical vs physical pixels
+- [Screenshots Guide](../../guides/screenshots.md) - Practical setup and keybindings
+- [Screenshots Concepts](../../concepts/screenshots.md) - How the capture pipeline works
+- [Display Scaling](../../concepts/display-scaling.md) - HiDPI and logical vs physical pixels

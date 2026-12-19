@@ -1,5 +1,4 @@
 ---
-sidebar_position: 0
 title: Try SomeWM without logging out
 description: Run a nested SomeWM in a window from your current desktop. No reboot, no logout.
 ---
@@ -8,7 +7,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Try SomeWM without logging out <SomewmOnly />
 
-Run SomeWM in a window, open a terminal inside it, and stop the nested session. You need SomeWM 2.1 and `somewm-client` on your `PATH`, a graphical session, and a terminal emulator such as Alacritty.
+Run SomeWM in a window, open a terminal inside it, and stop the nested session. You need SomeWM and `somewm-client` on your `PATH` (or run directly from a source build using [Testing a custom build without installing](../guides/testing-with-nested-compositor.md#custom-binary)), a graphical session, and a terminal emulator such as Alacritty.
 
 The nested compositor has its own windows and configuration. It still runs as your user and shares your files and services, so it is not a sandbox.
 
@@ -24,7 +23,7 @@ somewm-client test start
 
 On an X11 desktop, use `somewm-client test start --host x11` instead.
 
-A window titled `somewm:test:test` opens. Without `--config`, it uses the normal config search path, including your existing user config. The steps below assume the shipped default. The command prints the instance's PID, socket and log paths, and shortcut handling. Read its `keybinds:` line. If the host cannot forward Super shortcuts, the nested session remaps Mod4 to Mod1 (Alt).
+A window titled `somewm:test:test` opens using your normal config search path (pass `--config NONE` if you already have a custom `rc.lua` and want to follow the default steps below). Check the `keybinds:` line printed in your terminal: if your outer compositor cannot forward Super shortcuts, the nested session remaps Mod4 to Alt (Mod1).
 
 ## Open a terminal
 

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5.5
 title: Try the carousel layout
 description: Your first session with the scrollable tiling carousel
 ---
@@ -67,13 +66,13 @@ awful.keyboard.append_global_keybindings({
 Reload and select carousel again if needed.
 
 1. Press **Mod4+Home** to focus the first column.
-2. Press **Mod4+]** several times. Its width cycles through one-third, one-half, two-thirds, and full viewport width. Narrow columns reveal neighbours.
+2. Press **Mod4+]** several times. Its width cycles through one-third, one-half, two-thirds, and full viewport width. Narrow columns reveal neighbors.
 3. With a column to its right, press **Mod4+Ctrl+]**. A window from that column joins the focused column, stacked vertically.
 4. Focus either stacked window, then press **Mod4+Ctrl+[**. It moves into its own column.
 
 For exact widths and more stacking actions, see [column widths](../guides/carousel-column-widths.md) and [stacking](../guides/carousel-stacking.md).
 
-## Try centring and gestures
+## Try centering and gestures
 
 <span id="6-gesture-scrolling" />
 <span id="7-centering-mode" />
@@ -85,7 +84,7 @@ Add this after the controls:
 beautiful.carousel_center_mode = "always"
 ```
 
-Reload, make a column half-width, and focus it. It should remain centred. The default `"on-overflow"` mode scrolls when part of the focused column is outside the viewport. The theme value overrides `carousel.center_mode`.
+Reload, make a column half-width, and focus it. It should remain centered. The default `"on-overflow"` mode scrolls when part of the focused column is outside the viewport. The theme value overrides `carousel.center_mode`.
 
 If you have a touchpad, add:
 
@@ -93,4 +92,4 @@ If you have a touchpad, add:
 awful.layout.suit.carousel.make_gesture_binding()
 ```
 
-Reload and swipe horizontally with three fingers. The viewport pans, then snaps when the gesture ends. See [gesture scrolling](../guides/carousel-gestures.md) for custom bindings and [centring modes](../guides/carousel-centering.md) for the other modes.
+Reload and swipe horizontally with three fingers. The viewport pans, then snaps when the gesture ends. See [gesture scrolling](../guides/carousel-gestures.md) for custom bindings and [centering modes](../guides/carousel-centering.md) for the other modes.

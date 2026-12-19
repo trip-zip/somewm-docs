@@ -14,23 +14,9 @@ A bar with a handle the pointer can drag. `value` moves between `minimum` and `m
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-slider.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-slider.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a 300 by 24 slider at 40 with one property set.
+<WidgetSource file="widget-slider.lua" summary="Every row is a 300 by 24 slider at 40 with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-slider.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -63,15 +49,15 @@ brightness:connect_signal("property::value", function(_, v) set_brightness(v) en
 | `maximum` | number | `100` | The value at the right. | |
 | `bar_shape` | function | `beautiful.slider_bar_shape`, else rectangle | Shape of the bar. | |
 | `bar_height` | number | `beautiful.slider_bar_height`, else the widget height | Bar thickness. | |
-| `bar_color` | color | `beautiful.slider_bar_color` | Bar fill. A gradient is drawn in the bar's box. | A value that is not solid or a gradient warns once and is transparent. |
-| `bar_active_color` | color | `beautiful.slider_bar_active_color` | Fill of the bar left of the handle. | Same rule. |
+| `bar_color` | color | `beautiful.slider_bar_color` | Bar fill. A gradient is drawn in the bar's box. | [Solid or gradient](../common.md#colors). |
+| `bar_active_color` | color | `beautiful.slider_bar_active_color` | Fill of the bar left of the handle. | [Solid or gradient](../common.md#colors). |
 | `bar_margins` | number or table | `beautiful.slider_bar_margins`, else `{}` | Space between the widget edge and the bar. | |
 | `handle_shape` | function | `beautiful.slider_handle_shape`, else rectangle | Shape of the handle. | |
 | `handle_color` | color | `beautiful.slider_handle_color` | Handle fill. | Unset, the handle takes the bar color and warns once. |
 | `handle_width` | number | `beautiful.slider_handle_width`, else the widget height | Handle width. | Unset with a `bar_height`, it is half the bar height and warns once. |
 | `handle_border_width` | number | `beautiful.slider_handle_border_width`, else `0` | Handle outline. | |
-| `handle_border_color` | color | `beautiful.slider_handle_border_color` | Outline color. | Must be solid or it warns once and is transparent. |
-| `handle_cursor` | string | `"fleur"` | Pointer cursor while dragging. | |
+| `handle_border_color` | color | `beautiful.slider_handle_border_color` | Outline color. | [Solid only](../common.md#colors). |
+| `handle_cursor` | string | `beautiful.slider_handle_cursor`, else `"fleur"` | Pointer cursor while dragging. | |
 
 Setting a property emits `property::<name>`. Dragging emits `property::value` for every change.
 

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Upgrading from 2.0 to 2.1
 description: Identify affected widgets, replace removed APIs, and check a SomeWM 2.0 configuration after upgrading.
 ---
@@ -10,7 +9,7 @@ Upgrading from 1.4: read [Upgrading from 1.4 to 2.0](/docs/2.0/getting-started/u
 
 Custom widgets are still supported. In 2.1, widgets describe their content and sizing, Clay calculates layout, and SomeWM renders the resulting tree.
 
-We removed per-widget `fit`, `layout` and `draw` callbacks so Clay is the single authority for layout. This keeps a single flow, **define state → compute layout → render**, with the renderer using the sizes and positions Clay calculated.
+Per-widget `fit`, `layout` and `draw` callbacks were removed so Clay handles all layout in one pass (**define state → compute layout → render**) before the renderer draws the result.
 
 ## Check your widgets
 
@@ -56,7 +55,7 @@ Check the [removed APIs and their replacements](../reference/deviations.md#remov
 
 <span id="behaviour-that-changed" />
 
-See [other behaviour changes](../reference/deviations.md#layout-rendering-and-client-behaviour) for sizing, stacking and signals.
+See [other behavior changes](../reference/deviations.md#layout-rendering-and-client-behaviour) for sizing, stacking and signals.
 
 ## Check warnings after reloading {#how-to-read-a-warning}
 
@@ -70,9 +69,9 @@ If started from a terminal, read standard error there. Warnings identify omitted
 
 Test widget updates and pointer input. To diagnose sizing or positioning, [inspect the layout](../concepts/reading-the-tree.md).
 
-## Building 2.1
+## Building 2.1 and later {#building-21}
 
-- Development builds use system wlroots without patches. Remove `-Dwlroots_version` and update dependencies using [Installation](installation.md).
+- **2.2 (development) builds** use system wlroots 0.20.2+ without patches. Remove `-Dwlroots_version` and update dependencies using [Installation](installation.md). (Released 2.1 builds download and compile a patched wlroots automatically.)
 - XWayland is always built in. Remove `-Dxwayland` from build commands and install xcb, xcb-icccm and Xwayland.
 - `make install` replaces the installed Lua tree, removing obsolete modules.
 

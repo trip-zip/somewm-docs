@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: Control SomeWM from the command line
 description: Control SomeWM from the command line with somewm-client
 ---
@@ -10,7 +9,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 Run `somewm-client` inside your SomeWM session to inspect or change compositor state. To keep experiments separate from your desktop, use a [nested instance](testing-with-nested-compositor.md).
 
-## Basic Usage
+## Basic usage
 
 ```bash
 somewm-client ping
@@ -20,7 +19,7 @@ somewm-client commands
 
 `ping` returns `PONG`. `commands` lists the commands registered by the running compositor. There is no per-group help command. See the [command reference](../reference/somewm-client.md) for arguments.
 
-## Window (Client) Management
+## Window (client) management
 
 ```bash
 somewm-client client list
@@ -36,7 +35,7 @@ To request that the focused application close:
 somewm-client client close focused
 ```
 
-### Window Properties
+### Window properties
 
 A target alone reads a property. Add `true`/`1` or `false`/`0` to set it:
 
@@ -55,7 +54,7 @@ The same form applies to properties such as `sticky`, `hidden`, `urgent`, `above
 somewm-client eval "local c = client.focus if c then c.floating = not c.floating end"
 ```
 
-## Tag Management
+## Tag management
 
 ```bash
 somewm-client tag list
@@ -66,7 +65,7 @@ somewm-client client movetotag 2
 
 Tag commands take indices on the focused screen, not names. Use `tag list` to find the index. `client movetotag` moves the focused client unless given a client ID.
 
-## Screen Management
+## Screen management
 
 ```bash
 somewm-client screen list
@@ -74,48 +73,21 @@ somewm-client screen scale
 somewm-client screen scale 1 1.5
 ```
 
-The last command sets screen 1 to scale `1.5`. Use two arguments when setting scale to avoid ambiguity. See [fractional scaling](fractional-scaling.md).
+Use two arguments when setting scale to avoid ambiguity. See [fractional scaling](fractional-scaling.md).
 
-## Input Configuration <SomewmOnly />
+## Input, screenshots, and session commands
 
 ```bash
 somewm-client input tap_to_click 1
-somewm-client input natural_scrolling 1
-somewm-client input accel_speed 0.5
-somewm-client input left_handed 0
-somewm-client input scroll_method two_finger
-somewm-client input keyboard_repeat_rate 30
-somewm-client input keyboard_repeat_delay 300
 somewm-client input xkb_layout us
-somewm-client input xkb_variant dvorak
-somewm-client input xkb_options ctrl:nocaps
-```
-
-Omit the value to query a setting. Changes apply at runtime but are not written to `rc.lua`. `scroll_button`, `scroll_button_lock`, `dwtp` and `clickfinger_button_map` must be set through `awful.input` in Lua because the IPC commands do not expose them.
-
-## Screenshots
-
-Create the destination directory, then provide an absolute path:
-
-```bash
-somewm-client screenshot save ~/Pictures/shot.png
-somewm-client screenshot save ~/Pictures/alpha.png --transparent
-somewm-client screenshot screen ~/Pictures/screen.png 1
-somewm-client screenshot client ~/Pictures/window.png
 somewm-client screenshot interactive ~/Pictures/region.png
-```
-
-See [Screenshots](screenshots.md) for capture behaviour and bindings.
-
-## Session Locking <SomewmOnly />
-
-```bash
 somewm-client lock
+somewm-client dpms on
 ```
 
-This calls `awesome.lock()`. Initialise the [lockscreen](lockscreen.md) in `rc.lua` first.
+Omit the value on `input` commands to query a setting (runtime changes are not saved to `rc.lua`), pass absolute paths to `screenshot`, and initialize [lockscreen](lockscreen.md) before running `lock`. See the [somewm-client reference](../reference/somewm-client.md) for the full list of input, screenshot, idle, DPMS, and event-subscription commands.
 
-## Lua Evaluation
+## Lua evaluation
 
 <span id="eval" />
 
@@ -131,7 +103,7 @@ somewm-client eval "return require('awful').screen.focused().index"
 
 C API globals such as `client`, `screen`, `awesome` and `root` are available. Locals from `rc.lua`, including its library imports, are not. Require modules explicitly.
 
-### Eval for Scripting
+### Eval for scripting
 
 Replies start with an `OK` line and end with a blank line. Extract the payload before comparing it:
 
@@ -145,9 +117,9 @@ else
 fi
 ```
 
-This switches the configured layout between `us` and `de`. For cycling within a configured group list, use [Keyboard Layout Switching](keyboard-layouts.md).
+For cycling within a configured group list, see [Switch keyboard layouts](keyboard-layouts.md).
 
-## Exit Codes
+## Exit codes
 
 | Code | Meaning |
 | --- | --- |
@@ -157,11 +129,11 @@ This switches the configured layout between `us` and `de`. For cycling within a 
 
 Use `assert()` to fail an evaluation. Returning `false` is still success.
 
-## Scripting Examples
+## Scripting examples
 
 <span id="scripts" />
 
-### Rofi Window Switcher
+### Rofi window switcher
 
 With a working Rofi installation:
 
@@ -175,7 +147,7 @@ if [ -n "$selected" ]; then
 fi
 ```
 
-### Focus or Launch
+### Focus or launch
 
 Save this as an executable `focus-or-launch.sh`. Pass the exact class from `client list`, followed by the executable and its arguments:
 
@@ -199,15 +171,15 @@ Example: `./focus-or-launch.sh firefox firefox`. The list format is intended for
 
 <span id="errors" />
 
-### Connection Failed
+### Connection failed
 
 Check that SomeWM is running and you are the same user. `SOMEWM_SOCKET` must be unset or point to the intended instance. Test mode uses its own socket, so use `test eval --name NAME` for a named test instance.
 
-### Command Not Found
+### Command not found
 
 Run `somewm-client commands` to check the name. Two-word commands appear with dots, such as `client.list`.
 
-### Eval Syntax Errors
+### Eval syntax errors
 
 Check that the Lua argument is one line and that shell quoting preserves it. For errors about a nil focused client, guard the lookup:
 
@@ -215,7 +187,7 @@ Check that the Lua argument is one line and that shell quoting preserves it. For
 somewm-client eval "return client.focus and client.focus.name or 'none'"
 ```
 
-## See Also
+## See also
 
 - [Command Reference](../reference/somewm-client.md)
 - [Input Reference](../reference/awful/input.md)

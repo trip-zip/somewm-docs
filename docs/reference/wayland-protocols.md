@@ -1,5 +1,4 @@
 ---
-sidebar_position: 12
 title: Wayland protocols
 description: Wayland protocols somewm advertises to clients
 ---

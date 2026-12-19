@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: output
 description: Output (physical monitor connector) object reference
 ---
@@ -10,7 +9,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 An `output` represents a connected monitor or a nested/headless display. It persists across disable/enable cycles until the output is removed. Its [screen](screen.md) exists only while enabled.
 
-## Output vs Screen
+## Output vs screen
 
 | | output | screen |
 |---|--------|--------|
@@ -21,7 +20,7 @@ An `output` represents a connected monitor or a nested/headless display. It pers
 
 A single output can have zero or one screen. When the output is enabled, `output.screen` points to the active screen. When disabled, `output.screen` is nil but the output object remains valid.
 
-## Accessing Outputs
+## Accessing outputs
 
 ```lua
 -- Get output by index (1-based)
@@ -44,7 +43,7 @@ local o = screen.primary.output
 
 ## Properties
 
-### Hardware Identification
+### Hardware identification
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -65,7 +64,7 @@ print(o.serial)          -- "ABC1234" or nil
 print(o.physical_width)  -- 597 (mm)
 ```
 
-### Display State
+### Display state
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -83,7 +82,7 @@ o.scale = 1.5
 
 Mode, transform, and adaptive-sync changes depend on backend and monitor support. A failed commit raises a Lua error.
 
-#### Transform Values
+#### Transform values
 
 The `transform` property accepts both integers (Wayland protocol values) and strings:
 
@@ -100,7 +99,7 @@ The `transform` property accepts both integers (Wayland protocol values) and str
 
 Reading `transform` always returns an integer. Setting it accepts either form.
 
-### Mode Information
+### Mode information
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -123,7 +122,7 @@ if m then
 end
 ```
 
-### Object References
+### Object references
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -142,7 +141,7 @@ After removal, only `o.valid` remains readable. Other property access raises `in
 
 ## Methods
 
-### Class Methods
+### Class methods
 
 ```lua
 -- Count all connected outputs (enabled + disabled)
@@ -159,7 +158,7 @@ local second = output(2)
 for o in output do print(o.name) end
 ```
 
-### Instance Methods
+### Instance methods
 
 ```lua
 -- Connect to instance signals
@@ -171,14 +170,14 @@ o:emit_signal("my-custom-signal")
 
 ## Signals
 
-### Class Signals
+### Class signals
 
 | Signal | Arguments | Description |
 |--------|-----------|-------------|
 | `added` | `o` | Output connected, after initial screen setup. `o.screen` is nil if disabled |
 | `removed` | `o` | Output disconnected. Fires while output is still valid (properties readable). |
 
-### Instance Signals
+### Instance signals
 
 | Signal | Arguments | Description |
 |--------|-----------|-------------|
@@ -194,13 +193,13 @@ Compositor and external output-management changes queue property signals. Lua se
 
 Output-management changes made by tools such as `wlr-randr` also emit property signals. Connecting a class `added` handler immediately calls it for existing outputs as well as future ones.
 
-## Common Patterns
+## Common patterns
 
-### Per-Output Configuration
+### Per-output configuration
 
 See [Multi-monitor setup](../guides/multi-monitor.md) for connector-specific scale, position, tags, and wibars. `request::desktop_decoration` can run before `output.added`, so tag creation must not depend on data first populated in `added`.
 
-### Identify Monitor Hardware
+### Identify monitor hardware
 
 ```lua
 for o in output do
@@ -208,7 +207,7 @@ for o in output do
 end
 ```
 
-### React to External Tool Changes
+### React to external tool changes
 
 ```lua
 output[1]:connect_signal("property::scale", function(o)
@@ -216,7 +215,7 @@ output[1]:connect_signal("property::scale", function(o)
 end)
 ```
 
-### Detect Hotplug
+### Detect hotplug
 
 ```lua
 output.connect_signal("added", function(o)
@@ -228,7 +227,7 @@ output.connect_signal("removed", function(o)
 end)
 ```
 
-### Track Screen Link Changes
+### Track screen link changes
 
 ```lua
 output[1]:connect_signal("property::screen", function(o)
@@ -236,9 +235,9 @@ output[1]:connect_signal("property::screen", function(o)
 end)
 ```
 
-## See Also
+## See also
 
-- [screen Reference](/docs/next/reference/screen) - The logical display object
-- [Multi-Monitor Setup](/docs/next/guides/multi-monitor) - Practical configuration patterns
-- [The Object Model](/docs/next/concepts/object-model) - How output relates to screen, tags, and clients
-- [Display Scaling](/docs/next/concepts/display-scaling) - How output scaling works
+- [screen Reference](./screen.md) - The logical display object
+- [Multi-Monitor Setup](../guides/multi-monitor.md) - Practical configuration patterns
+- [The Object Model](../concepts/object-model.md) - How output relates to screen, tags, and clients
+- [Display Scaling](../concepts/display-scaling.md) - How output scaling works

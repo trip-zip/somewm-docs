@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Start applications at login
 description: Start apps automatically when SomeWM launches
 ---
@@ -8,7 +7,7 @@ description: Start apps automatically when SomeWM launches
 
 Add startup commands near the end of `rc.lua`. Use `awful.spawn` for an executable and arguments, or `awful.spawn.with_shell` when the command needs shell syntax.
 
-## Basic Autostart
+## Basic autostart
 
 <span id="a-typical-block" />
 
@@ -19,7 +18,7 @@ awful.spawn({ "nm-applet" })
 
 This runs on every config load, including a Lua reload. For a background service, use its own single-instance support or a service manager to avoid duplicates.
 
-## Avoid Duplicate Services
+## Avoid duplicate services
 
 <span id="systemd-user-services" />
 
@@ -52,9 +51,9 @@ journalctl --user -u my-app.service
 
 Import only variables set in your session. Tie service shutdown to your session manager if the application should stop on logout.
 
-## Window-Based Spawn Helpers
+## Window-based spawn helpers
 
-`awful.spawn.once` and `awful.spawn.single_instance` track application windows through startup notification or a supplied client matcher. They do not search the process table. They are unsuitable as general duplicate guards for tray apps, agents or shell commands.
+`awful.spawn.once` and `awful.spawn.single_instance` match open windows (via startup notification or a matcher function) rather than running processes, so they cannot deduplicate tray icons, daemons, or shell scripts.
 
 For a windowed application, supply a matcher using the class reported by `somewm-client client list`:
 
@@ -64,9 +63,9 @@ awful.spawn.single_instance("firefox", nil, function(c)
 end)
 ```
 
-`once` also records that it launched a command in the current Lua state. That state is rebuilt on reload, so do not assume it prevents a background service from starting again. `single_instance` permits another launch after the matched window closes. Calling it repeatedly before a window appears can still launch duplicates.
+Because `once` tracks launches in Lua memory, a config reload resets it. `single_instance` allows a fresh launch once the window closes, and rapid calls before the window maps can still start duplicates.
 
-## Shell Commands and Delays
+## Shell commands and delays
 
 Use a shell for redirection, pipes or shell operators:
 
@@ -84,7 +83,7 @@ gears.timer.start_new(2, function()
 end)
 ```
 
-## Environment Variables
+## Environment variables
 
 Pass environment variables to the application you launch:
 
@@ -94,14 +93,41 @@ awful.spawn({ "env", "GTK_THEME=Adwaita:dark", "my-gtk-app" })
 
 Running `export` in a separate shell cannot change SomeWM's environment or that of later launches. Set session-wide variables in the launcher that starts SomeWM. Inherit `DISPLAY` and `WAYLAND_DISPLAY` from the session rather than hardcoding display numbers.
 
-## Choose Session Services
+## Screen sharing and portals
 
-- Start one notification provider. The default config already uses `naughty`.
-- Use a Wayland clipboard manager, or one that explicitly supports your session.
-- Start one Polkit authentication agent at the path supplied by your distribution.
-- Let your session manager initialise SSH and keyring agents when available.
-- Set wallpapers through SomeWM's [wallpaper API](multi-monitor.md#different-wallpaper-per-screen). X11 root-window tools such as `feh` and `nitrogen` do not set the Wayland desktop background.
-- SomeWM renders its own effects. Do not start `picom` for SomeWM windows.
+SomeWM advertises `zwlr_screencopy_manager_v1` and `zwlr_export_dmabuf_manager_v1`. Browsers and OBS use `xdg-desktop-portal-wlr` and PipeWire to capture screens through those protocols.
+
+Install `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, and `pipewire`, then push the session environment to both D-Bus and `systemd --user` before starting user services:
+
+```bash
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=somewm
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+```
+
+Run these in your session wrapper, or chain them sequentially inside one shell command from `rc.lua` rather than separate async `awful.spawn` calls, so services do not start before `WAYLAND_DISPLAY` is set. Verify that the portal is running:
+
+```bash
+systemctl --user status xdg-desktop-portal xdg-desktop-portal-wlr
+```
+
+## Clipboard persistence
+
+On Wayland, copied data disappears when the source application closes unless a clipboard manager holds it. SomeWM supports `zwlr_data_control_manager_v1`, so `wl-clipboard` and `cliphist` work out of the box:
+
+```lua
+awful.spawn.with_shell("pgrep -x wl-paste >/dev/null || wl-paste --watch cliphist store")
+```
+
+Pair this with a launcher binding (for example, `cliphist list | fuzzel --dmenu | cliphist decode | wl-copy`) to pick from clipboard history.
+
+## Choose session services
+
+- **Notifications:** Run only one notification daemon. The default config already uses `naughty`.
+- **Polkit agent:** Start one authentication agent for GUI privilege prompts (for example, `/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1` or your distribution's path, guarded by `pgrep` or a systemd user unit).
+- **Night light / gamma:** Use `wlsunset` or `gammastep` (X11 `redshift` does not work on Wayland).
+- **SSH and keyring agents:** Let your display manager or `systemd --user` session initialize them when available.
+- **Wallpapers:** Use SomeWM's [wallpaper API](multi-monitor.md#different-wallpaper-per-screen). X11 root-window tools such as `feh` and `nitrogen` do not set the Wayland desktop background.
+- **Compositing:** SomeWM renders its own effects; do not start `picom`.
 
 ## Troubleshooting
 
@@ -109,7 +135,7 @@ Running `export` in a separate shell cannot change SomeWM's environment or that 
 
 Run the application in a terminal first. Check its output, then the service log or the terminal that launched SomeWM. For duplicate processes, check both `rc.lua` and your session manager's autostart entries.
 
-## See Also
+## See also
 
 - [CLI Control](cli-control.md)
-- [AwesomeWM Spawn API](https://awesomewm.org/doc/api/libraries/awful.spawn.html)
+- [AwesomeWM Spawn API](https://awesomewm.org/apidoc/libraries/awful.spawn.html)

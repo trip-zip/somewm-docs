@@ -154,6 +154,7 @@ const config: Config = {
             {label: 'Getting Started', to: '/docs/getting-started/installation'},
             {label: 'Tutorials', to: '/docs/tutorials/basics'},
             {label: 'From Scratch', to: '/docs/1.4/tutorials/from-scratch/'},
+            // Update to /docs/reference when 2.2 becomes lastVersion (lua-libraries.md was replaced by reference/index.md).
             {label: 'Reference', to: '/docs/reference/lua-libraries'},
             {label: 'Blog', to: '/blog'},
           ],
@@ -182,7 +183,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['lua', 'bash'],
+      additionalLanguages: ['lua', 'bash', 'nix'],
     },
   } satisfies Preset.ThemeConfig,
 };

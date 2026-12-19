@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: somewm-client
 description: Complete command reference for the somewm-client IPC tool
 ---
@@ -58,7 +57,7 @@ somewm-client --json client visible
 {"result":"id=1 title=\"tmux a\" class=\"com.mitchellh.ghostty\"","status":"ok"}
 ```
 
-## General Commands
+## General commands
 
 | Command | Description |
 |---------|-------------|
@@ -85,7 +84,7 @@ somewm-client eval 'local x = 1 return x + 1'
 somewm-client eval 'return require("beautiful").bg_normal'
 ```
 
-## Client Commands {#client-commands}
+## Client commands {#client-commands}
 
 Client IDs are simple integers (1, 2, 3...) assigned when windows open. IDs increment but don't reuse within a session, and reset when the compositor restarts.
 
@@ -174,7 +173,7 @@ somewm-client client floating focused true   # set
 
 In 2.1.0, `client swap` and `client zoom` call unavailable functions. Use `c1:swap(c2)` or `c:to_primary_section()` from Lua instead.
 
-## Tag Commands
+## Tag commands
 
 | Command | Description |
 |---------|-------------|
@@ -199,7 +198,7 @@ In 2.1.0, `client swap` and `client zoom` call unavailable functions. Use `c1:sw
 3: chat
 ```
 
-## Layout Commands
+## Layout commands
 
 | Command | Description |
 |---------|-------------|
@@ -209,7 +208,7 @@ In 2.1.0, `client swap` and `client zoom` call unavailable functions. Use `c1:sw
 | `layout next` | Cycle to the next layout |
 | `layout prev` | Cycle to the previous layout |
 
-## Screen and Output Commands
+## Screen and output commands
 
 | Command | Description |
 |---------|-------------|
@@ -228,7 +227,7 @@ screen=2 geometry=3840x2160+1920+0 tags=1 layout="tile" focused=true
 
 See [Fractional Scaling](../guides/fractional-scaling.md) for `screen scale` in context.
 
-## Input Commands {#input-commands}
+## Input commands {#input-commands}
 
 Commands for input device configuration.
 
@@ -248,14 +247,14 @@ Twenty-one properties are reachable over IPC. Run `somewm-client input` with no 
 | Keyboard | `keyboard_repeat_rate`, `keyboard_repeat_delay`, `xkb_layout`, `xkb_variant`, `xkb_options`, `xkb_model`, `xkb_rules` |
 
 :::note
-These commands set **global** input defaults. Per-device rules configured via `awful.input.rules` take priority over global settings. See [awful.input Reference](/docs/next/reference/awful/input#input-rules) for details.
+These commands set **global** input defaults. Per-device rules configured via `awful.input.rules` take priority over global settings. See [awful.input Reference](./awful/input.md#input-rules) for details.
 :::
 
 :::caution
 `awful.input` carries four properties the IPC command does not expose: `dwtp`, `scroll_button`, `scroll_button_lock`, and `clickfinger_button_map`. Set those in `rc.lua`. `somewm-client input` rejects them as unknown settings.
 :::
 
-## Mouse Commands
+## Mouse commands
 
 | Command | Description |
 |---------|-------------|
@@ -264,7 +263,7 @@ These commands set **global** input defaults. Per-device rules configured via `a
 | `mousegrabber isrunning` | Whether a mousegrabber is active |
 | `mousegrabber stop` | Stop the active mousegrabber |
 
-## Keybinding and Rule Commands
+## Keybinding and rule commands
 
 | Command | Description |
 |---------|-------------|
@@ -279,7 +278,7 @@ These commands set **global** input defaults. Per-device rules configured via `a
 
 `rule add` needs `lua-cjson` for JSON objects. The built-in fallback does not parse ordinary quoted JSON object keys. Use `ruled.client.append_rule()` through `eval` if the dependency is unavailable.
 
-## Appearance Commands
+## Appearance commands
 
 | Command | Description |
 |---------|-------------|
@@ -293,13 +292,13 @@ These commands set **global** input defaults. Per-device rules configured via `a
 
 Wibar commands only find the bar stored as `s.mywibox` on each screen. They do not enumerate every wibox.
 
-## Clay Tree
+## Clay tree
+
+<span id="clay-commands" />
 
 `somewm-client clay tree [screen]` prints the last solved layout and render commands for all outputs, or one screen index. See [Reading the tree](../concepts/reading-the-tree.md) for fields and sizing labels.
 
-## Screenshot Commands
-
-<span id="clay-commands" />
+## Screenshot commands
 
 | Command | Description |
 |---------|-------------|
@@ -308,7 +307,7 @@ Wibar commands only find the bar stored as `s.mywibox` on each screen. They do n
 | `screenshot screen <path> [<id>]` | Capture one screen |
 | `screenshot interactive <path>` | Capture an interactively selected region |
 
-## Session Commands {#session-commands}
+## Session commands {#session-commands}
 
 | Command | Description |
 |---------|-------------|
@@ -320,7 +319,7 @@ Wibar commands only find the bar stored as `s.mywibox` on each screen. They do n
 | `dpms <on\|off\|status>` | Control display power management |
 | `idle <timeout\|status\|clear>` | Manage idle timeouts |
 
-## Event Subscription {#events}
+## Event subscription {#events}
 
 `--subscribe` holds the connection open and streams events as they happen, one per line:
 
@@ -353,7 +352,7 @@ Each line is the literal word `EVENT`, the event type, and a JSON object. Key or
 Event-type arguments are accepted and ignored. Subscription is a per-connection flag, so every subscriber receives every event. Filter on the client side.
 :::
 
-## Test Mode {#test-mode}
+## Test mode {#test-mode}
 
 Test mode starts a separate compositor under Wayland, X11, or a headless backend. Each instance has a name, defaulting to `test`. Other `test` commands target that name.
 
@@ -437,7 +436,7 @@ Test mode is inspired by [AWMTT](https://github.com/serialoverflow/awmtt), a sim
 
 See [CLI control](../guides/cli-control.md) for client, tag, input, and screenshot examples.
 
-## Exit Codes
+## Exit codes
 
 | Code | Meaning |
 |------|---------|
@@ -447,6 +446,6 @@ See [CLI control](../guides/cli-control.md) for client, tag, input, and screensh
 
 Code 1 also covers local argument errors, so it does not prove the compositor is running.
 
-## See Also
+## See also
 
-- [CLI Control Guide](/docs/next/guides/cli-control)
+- [CLI Control Guide](../guides/cli-control.md)

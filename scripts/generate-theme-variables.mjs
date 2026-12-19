@@ -48,7 +48,7 @@ const EXTRA_LUA_ROOT_FILES = ['somewmrc.lua'];
 // Undocumented (Used in Code) section.
 const BEAUTIFUL_NON_VARIABLES = new Set([
   'init', 'gtk', 'theme_assets', 'xresources',  // submodules
-  'get', 'get_font', 'get_merged_font', 'get_font_height',  // functions
+  'get', 'get_font', 'get_merged_font', 'get_font_height', 'load_font',  // functions
   'mt',  // metatable
 ]);
 
@@ -142,7 +142,7 @@ async function main() {
       for (const key of defaults.matchAll(/^\s*(\w+)\s*=\s*(?!nil\b)\S/gm))
         refs.push({ name: `lockscreen_${key[1]}`, file: f.rel, line });
     }
-    allRefs.push(...refs.filter((r) => r.name !== 'lockscreen_'));
+    allRefs.push(...refs.filter((r) => !r.name.endsWith('_')));
   }
 
   for (const fname of EXTRA_LUA_ROOT_FILES) {
@@ -254,7 +254,7 @@ async function main() {
     '',
     '- [Theme Tutorial](../../tutorials/theme.md) – Build a custom theme',
     '- [Key Names](../key-names.md) – Common keybinding key names',
-    '- [beautiful (AwesomeWM upstream docs)](https://awesomewm.org/apidoc/libraries/beautiful.html) – Full upstream API',
+    '- [beautiful (AwesomeWM upstream docs)](https://awesomewm.org/apidoc/theme_related_libraries/beautiful.html) – Full upstream API',
     '',
     `<!-- generator: scripts/generate-theme-variables.mjs | source ref: ${ref} @ ${shortSha} | regenerate with \`npm run generate:reference\` -->`,
   ].join('\n');

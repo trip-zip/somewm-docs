@@ -56,9 +56,9 @@ function Features() {
       title: 'Restart without losing your session',
       description: (
         <>
-          On Wayland, a compositor restart kills your apps.{' '}
+          Because restarting a Wayland compositor closes every open window,{' '}
           <code>awesome.restart()</code> hot-reloads the Lua runtime
-          in-process. Clients stay put.
+          in-process while keeping your running apps open.
         </>
       ),
     },
@@ -66,8 +66,8 @@ function Features() {
       title: 'Scriptable from the outside',
       description: (
         <>
-          <code>somewm-client</code>: ~45 commands plus event subscription,
-          from your shell or any script.
+          Control windows, tags, layouts, and events from your shell or
+          scripts with <code>somewm-client</code>.
         </>
       ),
     },
@@ -94,8 +94,9 @@ function BuildSomething() {
         <h2>Build something in SomeWM 2.1</h2>
         <p>
           Start with a clock you can see and click, then put it in your bar.
-          Build reusable widgets with your own data and behaviour, or write
-          Clay descriptions for new content and sizing rules.
+          Build reusable widgets with your own data and behavior, or write{' '}
+          <Link to="/docs/concepts/how-somewm-draws">Clay</Link> descriptions
+          for new content and sizing rules.
         </p>
         <div className={styles.kilnLinks}>
           <Link className={styles.btnPrimary} to="/docs/tutorials/widgets">

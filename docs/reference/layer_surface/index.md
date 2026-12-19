@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: layer_surface
 description: Layer shell surface API reference
 ---
@@ -10,7 +9,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 `layer_surface` exposes surfaces created by external layer-shell applications, such as panels and launchers. Session locking uses the separate [Lock API](../lock.md).
 
-## Class Methods
+## Class methods
 
 | Method | Returns | Description |
 |--------|---------|-------------|
@@ -87,7 +86,7 @@ ruled.layer_surface.append_rule {
 - Restores focus to previous client when surface closes
 - Click-to-refocus on layer surfaces
 
-## See Also
+## See also
 
-- [Signals Reference](/docs/next/reference/signals) - Layer surface signals
+- [Signals Reference](../signals.md) - Layer surface signals
 - [wlr-layer-shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1)

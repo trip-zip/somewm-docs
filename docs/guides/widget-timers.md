@@ -1,5 +1,4 @@
 ---
-sidebar_position: 8
 title: Update widgets from timers and commands
 description: Keep widgets updated with timers and signals
 ---
@@ -8,7 +7,7 @@ description: Keep widgets updated with timers and signals
 
 Use a timer for periodic data and a signal when the producer can report changes. Built-in property setters request layout and rendering updates. Keep command execution asynchronous so a slow command does not block the compositor.
 
-## Basic Timer
+## Basic timer
 
 <span id="timers" />
 
@@ -26,11 +25,9 @@ local timer = gears.timer {
 }
 ```
 
-Add `clock` to your wibar. `timeout` is in seconds, `autostart` starts periodic updates and `call_now` runs the callback immediately. Use `wibox.widget.textclock()` if you only need a standard clock.
+Add `clock` to your wibar (or use `wibox.widget.textclock()` if you only need a standard clock). Call `timer:stop()` when removing a dynamically created widget; `timer:start()` resumes it and `timer:again()` restarts its countdown.
 
-Call `timer:stop()` when removing a dynamically created widget. `timer:start()` starts a stopped timer, and `timer:again()` restarts its countdown.
-
-## One-Shot Timer
+## One-shot timer
 
 ```lua
 gears.timer.start_new(3, function()
@@ -41,11 +38,7 @@ end)
 
 Returning `false` stops a timer created by `start_new`. Alternatively, construct a `gears.timer` with `single_shot = true` and `autostart = true`.
 
-## Choosing Update Intervals
-
-Match the interval to the data. Battery readings may only need a check every 30 seconds. CPU usage needs two samples over a shorter interval. Network services may impose rate limits. Avoid starting another command while the previous read is still running.
-
-## Async Updates
+## Async updates
 
 <span id="commands" />
 <span id="a-battery-widget" />
@@ -102,7 +95,7 @@ Require `widgets.battery` and add the returned widget to your bar. The example d
 
 Do not use `io.popen`, `os.execute` or sleeps for slow work in a widget callback. For commands that require pipes or redirection, use `awful.spawn.easy_async_with_shell`.
 
-## Signal-Based Updates
+## Signal-based updates
 
 <span id="signals" />
 
@@ -119,7 +112,7 @@ A producer would call `awesome.emit_signal("volume::changed", percent)` after re
 
 Built-in signals such as client `focus`, tag `property::selected` and screen `property::workarea` can update widgets without polling.
 
-## Caching and Debouncing
+## Caching and debouncing
 
 For several rapid events, restart one timer and update after the events settle:
 
@@ -152,8 +145,8 @@ When removing this widget, stop the timer and disconnect these handlers. For exp
 
 For custom content, use a [widget composition, Clay description or image surface](custom-widgets.md). Widget `draw`, `fit` and `layout` callbacks are not supported in 2.1.
 
-## See Also
+## See also
 
 - [Widgets Tutorial](../tutorials/widgets.md)
 - [Signals](../concepts/signals.md)
-- [AwesomeWM Timer API](https://awesomewm.org/doc/api/libraries/gears.timer.html)
+- [AwesomeWM Timer API](https://awesomewm.org/apidoc/core_components/gears.timer.html)

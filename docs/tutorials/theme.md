@@ -1,12 +1,11 @@
 ---
-sidebar_position: 4
 title: Make a theme
 description: Customize SomeWM colors, fonts, and appearance
 ---
 
 # Make a theme
 
-Create a theme that changes the default desktop's colours, font, borders, and gaps. Start with the default 2.1 `rc.lua`.
+Create a theme that changes the default desktop's colors, font, borders, and gaps. Start with the default 2.1 `rc.lua`.
 
 ## Create the theme
 
@@ -64,7 +63,7 @@ beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/custom.lua")
 
 The menu's built-in theme switcher writes a theme name for the original loader. With this fixed custom path, its selections no longer change the loaded theme.
 
-Keep this before widget modules and lockscreen initialisation. Widgets that copy theme values during construction need those values available at that point.
+Keep this before widget modules and lockscreen initialization. Widgets that copy theme values during construction need those values available at that point.
 
 Reload with **Mod4+Ctrl+r**. Check the dark background, yellow active border, and larger gaps with two tiled windows. If the theme fails to load, check the notification, the file path, and the final `return theme`.
 
@@ -82,7 +81,7 @@ theme.tasklist_bg_focus = colors.selected
 theme.tasklist_fg_focus = colors.fg
 ```
 
-Reload and switch tags to see the selected tag's colours. Explicit properties in a widget declaration override its theme defaults.
+Reload and switch tags to see the selected tag's colors. Explicit properties in a widget declaration override its theme defaults.
 
 `dpi(28)` scales the number using the configured DPI when the theme loads. It does not follow later DPI changes or infer a scale from the monitor's resolution. SomeWM's output scaling is separate. See [fractional scaling](../guides/fractional-scaling.md).
 
@@ -98,4 +97,4 @@ theme.wallpaper = os.getenv("HOME") .. "/Pictures/wallpaper.jpg"
 
 The default `request::wallpaper` handler reads this property when `wallpaper_colors` is unset. This tutorial inherits the shipped `default` theme, which has no `wallpaper_colors`. If you instead inherit a gradient theme, also set `theme.wallpaper_colors = nil`. Save and reload to see the image. Substitute a path that exists on your machine.
 
-For more settings, use the [theme variables reference](../reference/beautiful/theme-variables.md). Continue with [Widgets](widgets.md) to use the theme in your own clock.
+For more settings, use the [theme variables reference](../reference/beautiful/theme-variables.md). Continue with [Try the carousel layout](carousel.md).

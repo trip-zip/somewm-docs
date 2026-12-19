@@ -1,14 +1,15 @@
 ---
-sidebar_position: 9
 title: Switch keyboard layouts
 description: Configure multiple keyboard layouts and switch between them
 ---
 
-# Switch keyboard layouts
+import SomewmOnly from '@site/src/components/SomewmOnly'
+
+# Switch keyboard layouts <SomewmOnly />
 
 Configure a comma-separated list of layouts in `rc.lua`, then register a keybinding to cycle through them.
 
-## Setting Your Layout
+## Setting your layout
 
 ```lua
 local awful = require("awful")
@@ -19,7 +20,7 @@ awful.input.xkb_options = "ctrl:nocaps,compose:ralt"
 
 Variant positions correspond to layout positions. Here, only German uses a variant. For one layout, set `xkb_layout = "us"` and leave `xkb_variant` empty.
 
-## Switching Layouts
+## Switching layouts
 
 <span id="switch-with-a-key" />
 
@@ -37,9 +38,9 @@ awful.keyboard.append_global_keybindings({
 })
 ```
 
-Press **Alt+Shift+Space** to advance through the configured layouts. Group indices start at zero.
+Group indices start at zero. List available layout and variant names with `localectl list-x11-keymap-layouts` or `/usr/share/X11/xkb/rules/base.lst`.
 
-## Displaying Current Layout
+## Displaying current layout
 
 <span id="show-it-in-the-bar" />
 
@@ -51,7 +52,7 @@ local keyboard_layout = awful.widget.keyboardlayout()
 
 The widget updates when the active group changes. Clicking it also cycles layouts.
 
-## XKB Options That Work
+## XKB options that work
 
 Static mappings can be combined in `xkb_options`, as in the first example:
 
@@ -64,7 +65,7 @@ Static mappings can be combined in `xkb_options`, as in the first example:
 
 Choose one Caps Lock mapping. Each assignment replaces the whole option string.
 
-## See Also
+## See also
 
 - [Input Device Configuration](input-devices.md)
 - [Input Reference](../reference/awful/input.md)

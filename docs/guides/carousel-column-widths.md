@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2.6
 title: "Carousel: set column widths"
 description: Resize, cycle, and customize carousel column widths
 ---
@@ -10,7 +9,9 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 Set column sizes as fractions of the effective viewport, after peek space is removed. For the vertical carousel, the same settings control row height.
 
-## Change the Default Width
+These examples assume `awful`, `ruled`, and `modkey` from `rc.lua` and that `awful.layout.suit.carousel` is enabled in `request::default_layouts` (see [Try the carousel layout](../tutorials/carousel.md)).
+
+## Change the default width
 
 New columns default to `1.0`. Set a different fraction before creating tags:
 
@@ -31,7 +32,7 @@ ruled.client.append_rule {
 
 This property takes priority over the default when carousel creates the client's column. It does not continuously resize an existing column.
 
-## Cycle Through Presets
+## Cycle through presets
 
 Add this binding to `rc.lua`:
 
@@ -45,7 +46,7 @@ awful.keyboard.append_global_keybindings({
 
 The default presets are `{ 1/3, 1/2, 2/3, 1.0 }`. Each press advances the focused column to the next value, wrapping at the end. A width outside the list cycles to the first preset.
 
-## Customize the Preset List
+## Customize the preset list
 
 ```lua
 awful.layout.suit.carousel.width_presets = { 0.5, 0.75, 1.0 }
@@ -53,7 +54,7 @@ awful.layout.suit.carousel.width_presets = { 0.5, 0.75, 1.0 }
 
 Use positive fractions. Values above `1.0` create columns wider than the viewport.
 
-## Adjust Width Incrementally
+## Adjust width incrementally
 
 Call these from your own callbacks:
 
@@ -65,7 +66,7 @@ carousel.adjust_column_width(-0.05)
 
 Each call adds to the focused column's fraction and clamps the result to `0.1`–`2.0`.
 
-## Set an Exact Width
+## Set an exact width
 
 ```lua
 awful.layout.suit.carousel.set_column_width(1/3)
@@ -73,7 +74,7 @@ awful.layout.suit.carousel.set_column_width(1/3)
 
 This also clamps to `0.1`–`2.0`.
 
-## Maximize a Column
+## Maximize a column
 
 ```lua
 awful.layout.suit.carousel.maximize_column()
@@ -81,7 +82,7 @@ awful.layout.suit.carousel.maximize_column()
 
 This sets the fraction to `1.0`. These operations require a focused client on the focused screen's carousel layout.
 
-## See Also
+## See also
 
 - [Carousel API](../reference/awful/carousel.md)
 - [Stacking](carousel-stacking.md)

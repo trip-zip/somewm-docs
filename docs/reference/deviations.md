@@ -1,12 +1,11 @@
 ---
-sidebar_position: 100
 title: AwesomeWM compatibility
-description: Supported behaviour, platform differences and compatibility limits in SomeWM 2.1.
+description: Supported behavior, platform differences and compatibility limits in SomeWM 2.1.
 ---
 
 # AwesomeWM compatibility
 
-SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarantee identical behaviour. The reference for this version defines the supported API.
+SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarantee identical behavior. The reference for this version defines the supported API.
 
 <span id="looking-for" />
 
@@ -25,7 +24,7 @@ SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarante
 
 ## Platform differences {#architectural-differences}
 
-| Area | SomeWM behaviour |
+| Area | SomeWM behavior |
 | --- | --- |
 | System tray | `wibox.widget.systray` uses StatusNotifierItem over D-Bus. XEmbed-only tray applications do not appear. |
 | Clipboard | Wayland clipboard and primary-selection protocols replace X selections. See [protocol support](wayland-protocols.md). |
@@ -37,11 +36,11 @@ SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarante
 
 ### Drawing and shapes
 
-Widgets describe elements in one tree per output. `declare.c` declares the tree. `render.c` owns visible scene changes. Custom painter widgets are omitted with a warning. See [How SomeWM draws](../concepts/how-somewm-draws.md) and [widget compatibility](../getting-started/upgrading-from-2.0.md#what-you-will-see).
+Widgets describe elements in one Clay layout tree per output, and SomeWM's renderer reconciles the solved commands into the wlroots scene. Custom painter widgets are omitted with a warning. See [How SomeWM draws](../concepts/how-somewm-draws.md) and [widget compatibility](../getting-started/upgrading-from-2.0.md#what-you-will-see).
 
 `client.shape` controls client corners. The mask properties `shape_bounding`, `shape_clip` and `shape_input` are ignored and warn. The corresponding `client_shape_*` getters return `nil`. Wibox masks are also ignored. Use its `shape` property. See [rounded corners](../guides/rounded-corners.md) and [wibox](wibox/index.md).
 
-`client.content_radius`, `client.content_background_color` and titlebar `corner_padding` are SomeWM additions. See [Client corners](client-corners.md) for independent content rounding, corner fill and titlebar insets.
+`client.content_radius`, `client.content_background_color` and titlebar `corner_padding` are SomeWM additions (2.2 / unreleased). See [Client corners](client-corners.md) for independent content rounding, corner fill and titlebar insets.
 
 Client geometry excludes the border. Titlebars occupy space inside the decorated client geometry. The border surrounds the content and titlebars. Together they form the [client frame](../concepts/object-model.md#client).
 
@@ -53,7 +52,7 @@ Modules holding GLib sources or D-Bus registrations must release them on `exit` 
 
 ## X-property APIs {#stubbed-apis}
 
-| API | Behaviour |
+| API | Behavior |
 | --- | --- |
 | `awesome.register_xproperty(name, type)` | Accepts the declaration but registers no X11 property. |
 | `awesome.get_xproperty`, `awesome.set_xproperty` | Not defined. Calling either raises a Lua error. |
@@ -83,15 +82,15 @@ The `grp:*` XKB toggle options do not reliably switch the compositor's keyboard 
 
 Native Wayland clients provide an application ID, exposed as `client.class`. X11 `instance`, `machine` and `icon_name` metadata is unavailable for native clients. Match rules by `class` instead. XWayland clients can supply X11 metadata.
 
-| Property | Behaviour |
+| Property | Behavior |
 | --- | --- |
 | `client.id` | Compositor-assigned client identifier, also used by `somewm-client`. |
 | `client.aspect_ratio` | Width-to-height constraint. `0` or `nil` disables it. |
 | `client.xdg_fullscreen` | Read-only fullscreen state scheduled for an XDG client. Falls back to `client.fullscreen` for other clients. |
-| `client.xdg_maximized` | Read-only maximised state scheduled for an XDG client. Falls back to `client.maximized` for other clients. |
+| `client.xdg_maximized` | Read-only maximized state scheduled for an XDG client. Falls back to `client.maximized` for other clients. |
 | `client.shadow` | Per-client shadow configuration. See [shadows](shadows.md). |
 
-Client-drawn maximise and minimise buttons request the same Lua state changes as configuration actions. `awful.permissions` handles the resulting geometry requests. Protocol state can differ from Lua state. The `xdg_*` properties expose that distinction.
+Client-drawn maximize and minimize buttons request the same Lua state changes as configuration actions. `awful.permissions` handles the resulting geometry requests. Protocol state can differ from Lua state. The `xdg_*` properties expose that distinction.
 
 ## Signals
 
@@ -156,7 +155,7 @@ These limits concern X11 applications running through XWayland, not native Wayla
 
 ## Changes from 2.0 {#changes-from-20}
 
-For upgrade steps, see [Upgrading from 2.0 to 2.1](../getting-started/upgrading-from-2.0.md). These tables list removed APIs and changed behaviour.
+For upgrade steps, see [Upgrading from 2.0 to 2.1](../getting-started/upgrading-from-2.0.md). These tables list removed APIs and changed behavior.
 
 ### Removed APIs and properties
 
@@ -206,48 +205,48 @@ Gone with the properties that read them: `slider_bar_border_color`, `slider_bar_
 
 ### Widget restrictions
 
-These values produce one warning naming the class, property and resulting behaviour:
+These values produce one warning naming the class, property and resulting behavior:
 
 | You set | What happens |
 | --- | --- |
 | `bgimage` to a function | `wibox.drawable: bgimage functions are not drawn`. A surface or a file path still draws, once at its own size in the top-left corner. To cover a bar, prepare the image at the bar's size ([Put a PNG texture on your wibar](../guides/wibar-background-image.md)). |
-| a `shape` function that does more than trace a path | only the path is taken. A colour it sets or anything it paints is dropped. `gears.shape.rounded_rect` and the other `gears.shape` functions are fine. |
+| a `shape` function that does more than trace a path | only the path is taken. A color it sets or anything it paints is dropped. `gears.shape.rounded_rect` and the other `gears.shape` functions are fine. |
 | a widget tree of more than 4096 nodes in one wibox | the wibox shows nothing and warns once that it is over the output's element budget. |
 | a textbox with more than one line under a `rotate` or `mirror` | left out with a warning. Rotated text is one line. |
 | a `wibox.container.scroll` under a `rotate` or `mirror`, or a rotate inside a rotate | left out with a warning. |
 | a grid with `superpose`, or a row span | a widget added over another is refused. A span occupies its first row and warns. |
 | a padding, gap or border width below 0 | it is 0, with a warning. |
-| a colour that is not a solid or a gradient (a surface or mesh pattern) | transparent, with a warning naming the property. |
+| a color that is not a solid or a gradient (a surface or mesh pattern) | transparent, with a warning naming the property. |
 
 A textbox with `ellipsize = "none"` wraps at words; with it set, the default, it keeps one line per newline and is cut with an ellipsis instead. `wrap = "char"` warns that character wrapping is not applied. `wibox.container.tile` draws one copy of its widget and warns that tiling is not applied.
 
-### Layout, rendering and client behaviour
+### Layout, rendering and client behavior {#layout-rendering-and-client-behaviour}
 
 | Area | 2.1 |
 | --- | --- |
 | Client shape | Changing `c.shape` emits `property::shape` and arranges the screen. |
-| Entrance input | Widgets receive pointer events during their wibox or popup’s entrance animation. |
+| Entrance input | Widgets receive pointer events during their wibox or popup's entrance animation. |
 | Bordered popups | Content larger than the slot is clipped while the popup keeps its slot geometry. |
 | Popup placement | A popup placed next to a widget takes the first entry of `preferred_positions` and of `preferred_anchors`, whether or not it fits, and nothing keeps it on screen. 2.0 tried each entry in turn. The default order starts with `"right"`, so a popup opened from a top wibar sits beside its widget, over the bar, and can run past the screen edge. Set `preferred_positions = "bottom"` and `preferred_anchors = "back"` to open it below the widget, right-aligned. |
 | Popup geometry | `move_next_to` declares an attachment and the frame solves it. Until then a popup's `x`, `y`, `width` and `height` hold their earlier values, 1x1 at 0,0 for a popup not yet shown, so don't read them straight after the call. |
-| Size-hint signals | `property::size_hints` fires when a Wayland client’s committed bounds change. |
+| Size-hint signals | `property::size_hints` fires when a Wayland client's committed bounds change. |
 | Layout leaves | A leaf placed and sized with grow, fit or percent on one axis is omitted with a warning naming the client. |
 | Fractional dimensions | Padding, gaps, offsets and border widths round to the nearest whole pixel. |
-| Screenshot overlay | Interactive selection covers the pointer’s screen. |
+| Screenshot overlay | Interactive selection covers the pointer's screen. |
 | Xwayland geometry | Content-size requests pass through the Clay client frame. Geometry replies use the completed solve. |
 | Render verification | `render_verify` is removed. The verifier runs only in sanitizer and test builds. |
 | Imagebox sizing | An imagebox without a forced size takes its size from an explicit ancestor size, as 2.0's fit did. With none on either axis it declares the image's own size and can overflow a flex or fixed layout. An imagebox forced on one axis scales its image to that axis. |
 | Hotkeys help and menubar | They scroll instead of paging. Hotkeys: one column per group, continued every `beautiful.hotkeys_rows` rows (default 20), PgDn and PgUp scroll by one viewport. Menubar: `left_label` and `right_label` show while items lie beyond that side. |
-| Grid | A non-homogeneous grid no longer sizes its columns to the widest cell across rows. A homogeneous grid inside a content-sized box takes content-sized cells and warns. Border dashes draw solid and gradient border colours are transparent, both with a warning. |
-| Clients under a layout | An ontop, above or below client tiles into its slot, as in AwesomeWM. A client whose protocol minimum exceeds its tiled cell overhangs the cell. The workarea and its neighbours keep their size. A client that draws a size other than the one it was given is drawn at the drawn size, cut at its cell. |
+| Grid | A non-homogeneous grid no longer sizes its columns to the widest cell across rows. A homogeneous grid inside a content-sized box takes content-sized cells and warns. Border dashes draw solid and gradient border colors are transparent, both with a warning. |
+| Clients under a layout | An ontop, above or below client tiles into its slot, as in AwesomeWM. A client whose protocol minimum exceeds its tiled cell overhangs the cell. The workarea and its neighbors keep their size. A client that draws a size other than the one it was given is drawn at the drawn size, cut at its cell. |
 | Max and magnifier | A floating client is above the layout's clients whatever the raise order, and a transient of a max or magnifier client is above every client of that layout. |
 | Size hints | `c.size_hints` reports min and max width and height for Wayland clients, from the toplevel's committed bounds. A Wayland client whose min equals max reports `is_fixed` and floats. |
 | Border width | A client whose rules set no `border_width` draws no border, as in AwesomeWM. 2.0 applied the theme's width from C. `property::border_color` also fires when the focus recolour changes the drawn border. |
 | Overflow scroll signals | `property::scroll_factor` fires once the frame has applied a change, with the applied value, including for the mouse wheel and for a content or viewport change that moves the factor. |
-| Gradients | A slider `bar_color` gradient, an arcchart `colors` gradient and a separator `color` gradient are drawn in the bar's, the box's and the line's own box. Upstream used the widget's box or a centred square. A slider `bar_active_color` gradient now draws. |
+| Gradients | A slider `bar_color` gradient, an arcchart `colors` gradient and a separator `color` gradient are drawn in the bar's, the box's and the line's own box. Upstream used the widget's box or a centered square. A slider `bar_active_color` gradient now draws. |
 | Rotate | A widget under a rotate receives press coordinates relative to its rotated box. Text under a rotate or mirror draws as one line. |
 | Shapes | `shape_bounding`, `shape_clip` and `shape_input` on a client or a wibox are accepted and never read, and warn by name. A client's corners come from `client.shape` and a wibox's from its `shape`. |
-| Align with `expand = "none"` | An outer widget wider than its half pushes the centre widget off centre instead of being cut at the half. |
+| Align with `expand = "none"` | An outer widget wider than its half pushes the center widget off center instead of being cut at the half. |
 | Stacking | 2.0 kept six fixed scene layers, background to overlay, and moved each client's and wibox's node between them in C. 2.1 has no layers: order is a band the tree declares ([Scene Graph](../concepts/scene-graph.md#bands)). |
 | Layouts | 2.0's `arrange` computed a rectangle per client in Lua. 2.1 declares the layout as a Clay subtree. An `arrange` layout still works, with its numbers marked `legacy` in the dump. |
 | Widget sizing | Clay computes widget geometry, replacing the per-widget `fit` and `layout` calls used in 2.0. |

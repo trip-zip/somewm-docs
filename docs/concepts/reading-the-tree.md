@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Reading the tree
 description: Find which sizing rule makes a widget wrap, grow or leave space by comparing its Lua properties with Clay's calculated geometry.
 ---
@@ -25,7 +24,7 @@ local sample = wibox {
             { widget = wibox.widget.textbox, text = "padded" } },
         { widget = wibox.widget.textbox, text = "told", forced_width = 80 },
         { widget = wibox.container.constraint, width = 60,
-            { widget = wibox.widget.textbox, text = "capped at sixty" } },
+            { widget = wibox.widget.textbox, text = "capped at sixty", ellipsize = "none" } },
     },
 }
 ```
@@ -50,7 +49,7 @@ Read it from the parent down:
 | --- | --- |
 | Constraint: `w=fit<=60 user` | The parent fits its content up to a maximum of 60 pixels. `user` points to a value from the configuration. Here it is the constraint's `width = 60`. |
 | Textbox: `box 250,100 60x48` | Clay allocated the textbox 60 pixels of width and the full 48 pixels of wibox height. |
-| Text: `box 250,110 60x28` | The text occupies two lines within that allocation, centred vertically. |
+| Text: `box 250,110 60x28` | The text occupies two lines within that allocation, centered vertically. |
 
 Exact measurements depend on your font and scale. Here the parent's 60-pixel limit sets the child's width.
 
@@ -75,7 +74,7 @@ The other labels demonstrate two related checks:
 screen.primary.inspector = true
 ```
 
-opens Clay's debug view on that screen: one row per element, the selected element's box, sizing, padding, alignment and colours, and a highlight on the desktop over the element under the pointer. [`somewm.inspector.toggle()`](../reference/screen.md#somewminspector) flips it from a keybinding. Its colours, width and font are the `beautiful.inspector_*` variables ([Theme Variables](../reference/beautiful/theme-variables.md)).
+opens Clay's debug view on that screen: one row per element, the selected element's box, sizing, padding, alignment and colors, and a highlight on the desktop over the element under the pointer. [`somewm.inspector.toggle()`](../reference/screen.md#somewminspector) flips it from a keybinding. Its colors, width and font are the `beautiful.inspector_*` variables ([Theme Variables](../reference/beautiful/theme-variables.md)).
 
 The panel is part of the tree, at band 32765, so the header grows while it is open:
 
@@ -116,18 +115,18 @@ What you write in `rc.lua` declares them:
 | --- | --- |
 | `wibox.layout.fixed` | children fit along the row or column and grow across it. With `fill_space`, the last child also grows along it |
 | `wibox.layout.flex` | children grow on both axes and share the length equally. A child wider than its share keeps its width. `max_widget_size` caps each |
-| `wibox.layout.align` | three slots. `expand = "inside"` (default): outer two fit, middle grows. `"outside"`: middle fits, outer two grow. `"none"`: all three fit, each outer one at its edge of a growing box, so the middle centres in the whole length |
+| `wibox.layout.align` | three slots. `expand = "inside"` (default): outer two fit, middle grows. `"outside"`: middle fits, outer two grow. `"none"`: all three fit, each outer one at its edge of a growing box, so the middle centers in the whole length |
 | `spacing` | the gap, unless a `spacing_widget` is set, which then sits between the children |
 | `wibox.container.margin` | padding from `left`, `right`, `top`, `bottom`. The child fills what is inside |
 | `wibox.container.constraint` | from `width` and `height`: a cap with `strategy = "max"` (default), a floor with `"min"`, an explicit size with `"exact"` |
-| `wibox.container.place` | alignment of its child (`halign`, `valign`, centred by default). The child fits unless `content_fill_*` makes it grow. The place grows where `fill_*` says |
+| `wibox.container.place` | alignment of its child (`halign`, `valign`, centered by default). The child fits unless `content_fill_*` makes it grow. The place grows where `fill_*` says |
 | `wibox.container.background` | no size of its own: a fill, a corner radius and a border around a child that fills it. `border_strategy = "inner"` adds the border width as padding |
 | `forced_width`, `forced_height` | an explicit size. Where the parent makes that axis grow, it becomes a floor instead |
 | a wibar's `height` | an explicit size, from `beautiful.wibar_height` in the bundled config |
 
 ## Where a number comes from
 
-Each `fixed` or `percent` size is labelled with its source:
+Each `fixed` or `percent` size is labeled with its source:
 
 | Word | Source |
 | --- | --- |
@@ -141,9 +140,7 @@ Each `fixed` or `percent` size is labelled with its source:
 
 Bare `fit` and `grow` sizes have no source label. The header's `derived` count tracks sizes SomeWM computed from a previous solve. It is 0 in stock configs.
 
-An explicit size, minus padding, bounds a child that grows across the parent's flow or is its only child. A `fit` ancestor makes this a maximum. A `percent` ancestor stops propagation. Children growing along the flow beside siblings receive no such bound. Clay computes their shares.
-
-For example, a 32-pixel bar sets a square icon's height through its growing ancestors. The icon's aspect ratio then sets its width to 32, shown as `w=fit>=32 theme`.
+When an ancestor has an explicit size (such as a 32-pixel wibar), SomeWM propagates that budget minus padding down to children that either fill the cross-axis or are the sole child along the main axis. For example, a square icon inside a 32-pixel horizontal bar inherits a 32-pixel height and derives a 32-pixel width from its aspect ratio (`w=fit>=32 theme`). Propagation stops at `percent` ancestors, turns into a maximum under `fit` ancestors, and does not apply to siblings sharing a main axis (Clay divides their shares instead).
 
 Clay computes geometry for elements in the flow, including tiled clients, widgets, and bars. Floating elements use a band and explicit geometry: `user` for wiboxes and floating clients, `theme` or `protocol` for the pointer. A popup attached to a widget is sized by its content.
 

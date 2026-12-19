@@ -14,23 +14,9 @@ Reflects its child across one or both axes.
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-mirror.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-mirror.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a textbox in a mirror with one reflection set.
+<WidgetSource file="container-mirror.lua" summary="Every row is a textbox in a mirror with one reflection set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-mirror.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

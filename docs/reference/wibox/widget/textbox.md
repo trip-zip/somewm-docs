@@ -24,23 +24,9 @@ clock.text = os.date("%H:%M")
 
 Each row sets one property. The outline is the box the widget was given, so you can see where the text sits in it and where it was cut.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-textbox.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-textbox.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a stock textbox with one property set; the labels and slots are stock widgets too.
+<WidgetSource file="widget-textbox.lua" summary="Every row is a stock textbox with one property set; the labels and slots are stock widgets too.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-textbox.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

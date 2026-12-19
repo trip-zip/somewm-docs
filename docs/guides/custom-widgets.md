@@ -3,6 +3,8 @@ title: Create or port a custom widget
 description: Build a reusable widget, replace old draw and fit callbacks, or display a Cairo image in SomeWM 2.1.
 ---
 
+import SomewmOnly from '@site/src/components/SomewmOnly'
+
 # Create or port a custom widget
 
 Build custom widgets by combining textboxes, images, backgrounds and layouts, then add your own methods, signals and input handlers. The returned component is a widget that you can put inside another layout, a bar or a popup.
@@ -14,12 +16,12 @@ You can write that composition inline with `wibox.widget { ... }` or return it f
 | Call | What it creates | When to use it |
 | --- | --- | --- |
 | `wibox { ... }` | A window with a position, size and visibility. Its `widget` property holds the content. | Create a place on screen for widgets. An existing wibar or popup already provides one. |
-| `wibox.widget { ... }` | Widgets, containers and layouts assembled from a Lua table. | Build a custom component from existing parts, with any methods or behaviour you need. |
+| `wibox.widget { ... }` | Widgets, containers and layouts assembled from a Lua table. | Build a custom component from existing parts, with any methods or behavior you need. |
 | `wibox.widget.base.make_widget(...)` | A base widget object with signals, button handling and common widget properties. It has no visible content by default. | Implement a new primitive or widget layout, or wrap a child in a proxy widget. |
 
 The composition approach does not require a direct call to `make_widget()`. The built-in constructors create their own widget objects. `make_widget()` is useful when you need that object machinery without choosing an existing component as your starting point. It does not create a window or provide a drawing implementation.
 
-Start with the composition below. [Custom Clay descriptions](#register-a-clay-description) and [Cairo image surfaces](#draw-to-an-image-surface) are additional options when the existing components do not express the content you need. For a widget with its own `fit` or `draw`, the [meter comparison](#register-a-clay-description) keeps its API and behaviour while replacing those methods. The [upgrade checklist](../getting-started/upgrading-from-2.0.md) covers other removed APIs.
+Start with the composition below. [Custom Clay descriptions](#register-a-clay-description) and [Cairo image surfaces](#draw-to-an-image-surface) are additional options when the existing components do not express the content you need. For a widget with its own `fit` or `draw`, the [meter comparison](#register-a-clay-description) keeps its API and behavior while replacing those methods. The [upgrade checklist](../getting-started/upgrading-from-2.0.md) covers other removed APIs.
 
 ## Compose built-in widgets
 
@@ -82,11 +84,11 @@ local sample = wibox {
 }
 ```
 
-This displays a rounded badge. Clicking it changes its text and background colour. The textbox and background setters notify SomeWM of the changes. The badge needs no drawing or sizing callbacks. You can also put `status` in an existing wibar's widget layout instead of creating `sample`.
+The textbox and background setters notify SomeWM automatically, so the badge needs no drawing or sizing callbacks. Put `status` in an existing wibar's widget layout instead of `sample` when you are ready to keep it.
 
-For a 2.0 widget that draws a label on a coloured box, move the text into a textbox and the fill, border and shape into a background container. Keep your data collection, setters and button handlers. Use [timers, signals or asynchronous commands](./widget-timers.md) to call the setters when the data changes.
+For a 2.0 widget that draws a label on a colored box, move the text into a textbox and the fill, border and shape into a background container. Keep your data collection, setters and button handlers. Use [timers, signals or asynchronous commands](./widget-timers.md) to call the setters when the data changes.
 
-## Register a Clay description
+## Register a Clay description <SomewmOnly /> {#register-a-clay-description}
 
 Use this when you need to implement the content or child layout of a new widget directly. For a component built from existing widgets, their descriptions already handle this work.
 
@@ -94,7 +96,7 @@ Use this when you need to implement the content or child layout of a new widget 
 
 This example ports one custom meter while keeping its state, value setter and signals unchanged. Both versions display a green fill on a black background and prefer a size of 120 by 16 logical pixels.
 
-### Shared state and behaviour
+### Shared state and behavior
 
 Start with this code in either version:
 
@@ -132,8 +134,6 @@ function meter:draw(context, cr, width, height)
 end
 ```
 
-`fit` reports the preferred size. Once the widget has an allocation, `draw` receives its width and height. The widget calculates the fill's width and paints both rectangles with Cairo.
-
 ### 2.1: describe the content
 
 Replace the `fit` and `draw` methods with:
@@ -158,7 +158,7 @@ clay.describe_widget(meter, function(self)
 end, "meter")
 ```
 
-The description supplies a black background and a green child whose width is a fraction of its parent. Clay calculates their geometry, and SomeWM's renderer draws them. Keep the shared setter and signals unchanged.
+Instead of measuring and painting in Cairo, the callback returns a declarative node tree that Clay lays out and SomeWM renders. Keep the shared setter and signals unchanged.
 
 ### Display and update the meter
 
@@ -226,7 +226,7 @@ local icon = wibox.widget.imagebox()
 icon.forced_width = 32
 icon.forced_height = 32
 
-local function set_colour(red, green, blue)
+local function set_color(red, green, blue)
     local surface = cairo.ImageSurface.create(cairo.Format.ARGB32, 32, 32)
     local cr = cairo.Context(surface)
     cr:set_source_rgb(red, green, blue)
@@ -235,7 +235,7 @@ local function set_colour(red, green, blue)
     icon.image = surface
 end
 
-set_colour(0.2, 0.7, 0.4)
+set_color(0.2, 0.7, 0.4)
 
 local sample = wibox {
     screen = screen.primary,
@@ -248,9 +248,7 @@ local sample = wibox {
 }
 ```
 
-This displays a green circle. Calling `set_colour` again creates and assigns a new surface. The drawing runs when your code calls it. SomeWM does not call a `draw` method on `icon`.
-
-This approach requires you to choose the image resolution. Scaling the imagebox scales the raster image. It does not rerun the Cairo code at the new allocation. Generate a suitably sized image if you need sharp results at a different size or output scale. If the old widget depends on being handed its final size on every draw, its sizing and update logic also needs to change.
+Because `imagebox` displays a raster surface rather than invoking `draw`, resizing it scales the pixels instead of redrawing. Render the surface at the target logical size multiplied by output scale whenever you need sharp edges.
 
 ## Find a widget that disappeared
 

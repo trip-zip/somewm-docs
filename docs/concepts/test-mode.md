@@ -1,5 +1,4 @@
 ---
-sidebar_position: 12
 title: Test mode
 description: What nested and headless test instances isolate, and how their lifecycle works.
 ---
@@ -21,7 +20,7 @@ The orchestrator sets:
 | `XDG_RUNTIME_DIR` | Per-instance runtime directory under `$XDG_RUNTIME_DIR/somewm-test/<name>/` |
 | `WLR_BACKENDS` | Wayland, X11 or headless backend |
 | `SOMEWM_SOCKET` | Per-instance IPC socket |
-| `SOMEWM_TEST_NAME` | Instance identity used by test-specific behaviour |
+| `SOMEWM_TEST_NAME` | Instance identity used by test-specific behavior |
 
 ## When to reach for it
 
@@ -31,7 +30,7 @@ The orchestrator sets:
 | Exercise widgets, layouts, signals and shortcuts | A nested test instance |
 | Run Lua assertions without a graphical display | `--host headless` |
 | Isolate configuration from personal files | A VM or separate user account |
-| Check physical display modes, input hardware or direct-session behaviour | A session on the relevant hardware |
+| Check physical display modes, input hardware or direct-session behavior | A session on the relevant hardware |
 
 See [Testing with a nested compositor](../guides/testing-with-nested-compositor.md) for commands, or [Try SomeWM](../tutorials/try-somewm-without-installing.md) for a walkthrough.
 
@@ -43,8 +42,6 @@ The headless backend creates virtual outputs without host windows. It still runs
 
 ## Lifecycle
 
-<span id="keybindings" />
-
 `test start` creates the state directory and starts the compositor. It polls for the IPC socket every 50 milliseconds, for up to 30 seconds. A successful connection and ping confirm that IPC is available. They do not prove that the requested configuration loaded, since SomeWM may have fallen back to another config. Read the log for load errors. If the child exits, reports a fatal error or misses the deadline, the log is retained.
 
 `test stop` sends SIGTERM and waits up to five seconds before using SIGKILL. It then removes the instance state directory, including the log.
@@ -52,6 +49,8 @@ The headless backend creates virtual outputs without host windows. It still runs
 `test list` probes instance sockets and marks unreachable entries as stale. `test stop --name <name>` also removes stale state. Named instances have separate sockets, so several can run at once.
 
 ## The keybind problem
+
+<span id="keybindings" />
 
 The host sees keyboard input first and may consume shortcuts such as **Mod4 + Return**.
 

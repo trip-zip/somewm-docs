@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Signals
 description: Signals emitted by SomeWM and the AwesomeWM Lua libraries
 ---
@@ -79,10 +78,12 @@ Each `property::*` fires after the property changes. Read the new value off the 
 | Signal | Notes |
 |--------|-------|
 | `property::shape` | Client shape changed. |
-| `property::content_radius` | Content radii changed, or the property switched between numeric and table forms. See [Client corners](./client-corners.md). |
-| `property::animation` | Animation policy assigned. |
+| `property::content_radius` <SomewmOnly /> | Content radii changed, or the property switched between numeric and table forms. See [Client corners](./client-corners.md). |
+| `property::content_background_color` <SomewmOnly /> | Content corner fill color changed. See [Client corners](./client-corners.md). |
+| `property::shadow` <SomewmOnly /> | Client shadow configuration changed. See [Shadows](./shadows.md#signals). |
+| `property::animation` <SomewmOnly /> | Animation policy assigned. See [Animation](./animation.md). |
 | `property::size_hints` | Size hints changed, including committed Wayland min/max bounds. |
-| `property::border_color` | Border colour changed, including focus recolouring. |
+| `property::border_color` | Border color changed, including focus recoloring. |
 | `property::name` | Title changed. |
 | `property::class` | Class changed (usually at startup). |
 | `property::geometry` | Size or position changed. |
@@ -114,6 +115,8 @@ Each `property::*` fires after the property changes. Read the new value off the 
 |--------|------|-------|
 | `added` | `s` | New output connected. |
 | `removed` | `s` | Output disconnected. Tags on this screen will get `request::screen` next. |
+| `list` | none | Screen list changed (class signal). |
+| `primary_changed` | `s` | Primary screen changed. |
 | `request::desktop_decoration` | `s` | Screen needs tags and wibars. Your handler creates them. See [Tag Persistence](tag-persistence.md). |
 | `request::wallpaper` | `s` | Screen wants its wallpaper drawn. The default handler builds it with `awful.wallpaper`. |
 | `request::focus_restore` | `s` | Something that had focus went away (client closed, layer surface dismissed, session unlocked, monitor disconnected). Default handler: `awful.permissions.focus_restore`, which activates the most recent visible client from focus history. If no handler focuses a client, C tries the topmost eligible client on the monitor. <SomewmOnly /> |
@@ -122,6 +125,33 @@ Each `property::*` fires after the property changes. Read the new value off the 
 | `property::scale` | `s` | Output scale changed. <SomewmOnly /> |
 | `property::inspector` | `s` | Inspector opened or closed. <SomewmOnly /> |
 | `property::outputs` | `s` | Output metadata (model, make, refresh) changed. |
+| `property::index` | `s` | Screen index changed. |
+
+## `output` signals <SomewmOnly />
+
+Connect with `output.connect_signal("name", handler)`. See [output reference](output.md#signals).
+
+| Signal | Args | Notes |
+|--------|------|-------|
+| `added` | `o` | Physical output connected (class signal). Connecting immediately invokes the handler for existing outputs too. |
+| `removed` | `o` | Physical output disconnected (class signal). Fires while properties are still readable. |
+| `property::enabled` | `o` | Output enabled or disabled. |
+| `property::scale` | `o` | Output scale factor changed. |
+| `property::transform` | `o` | Output rotation or flip changed. |
+| `property::mode` | `o` | Output resolution or refresh rate changed. |
+| `property::position` | `o` | Output layout position changed. |
+| `property::adaptive_sync` | `o` | Variable refresh rate (VRR) toggled. |
+| `property::screen` | `o` | Associated screen changed (`nil` to screen, or screen to `nil`). |
+
+## `drawin` and `wibox` signals
+
+| Signal | Args | Notes |
+|--------|------|-------|
+| `property::shadow` <SomewmOnly /> | `d` | Drawin/wibox shadow configuration changed. See [Shadows](./shadows.md#signals). |
+| `property::animation` <SomewmOnly /> | `w` | Wibox or widget animation policy changed. See [Animation](./animation.md). |
+| `mouse::enter` | `w` | Pointer entered the wibox or widget. |
+| `mouse::leave` | `w` | Pointer left the wibox or widget. |
+| `mouse::move` | `w` | Pointer moved within the wibox or widget (coalesced per object). |
 
 ## `tag` signals
 
@@ -177,6 +207,11 @@ See the [naughty reference](naughty/index.md) for the full set.
 | `request::unmanage` | `l, context, hints` | A layer-shell surface is closing. |
 | `request::keyboard` | `l, context, hints` | Layer surface wants keyboard interactivity. |
 | `property::has_keyboard_focus` | `l` | Keyboard focus on the layer surface changed. |
+| `property::layer` | `l` | Layer assignment changed (`background`, `bottom`, `top`, `overlay`). |
+| `property::anchor` | `l` | Anchored edges changed. |
+| `property::exclusive_zone` | `l` | Reserved exclusive zone changed. |
+| `property::keyboard_interactive` | `l` | Keyboard interactivity mode changed. |
+| `property::margin` | `l` | Edge margins changed. |
 
 See [layer_surface reference](layer_surface/index.md) for context.
 
@@ -215,6 +250,17 @@ Global signals on `awesome.*`. Connect with `awesome.connect_signal(...)`.
 | `exit` | `restart` (boolean) | SomeWM is shutting down. `restart` is `true` for a Lua hot reload in the same process. |
 | `refresh` | none | About to redraw. Avoid expensive work in this handler. It fires often. |
 | `debug::error` | `msg` | An uncaught Lua error occurred. Default handler logs to stderr. |
+| `request::display_error` | `message, startup` | Notification hook for startup or runtime Lua errors (used in the default `rc.lua` error handler). |
+| `xkb::map_changed` | none | XKB keymap changed. |
+| `xkb::group_changed` | none | Active XKB keyboard layout group changed. |
+| `spawn::timeout` | `id` | A startup-notification launch timed out. |
+| `spawn::completed` | `id` | A startup-notification launch completed. |
+| `switch::toggle` <SomewmOnly /> | `name, state` | Hardware switch (such as lid or tablet mode) changed state. |
+| `logind::prepare_sleep` <SomewmOnly /> | `sleeping` | System suspend notification from logind (`true` before sleep, `false` on resume). See [Lockscreen guide](../guides/lockscreen.md). |
+| `screen::focus` | `s` | Active screen changed. |
+| `client::map` | `c` | Client surface mapped. |
+| `client::unmap` | `c` | Client surface unmapped. |
+| `client::property::geometry` | `c` | Client geometry changed (global notification). |
 
 ## Example usage
 
@@ -234,4 +280,4 @@ end)
 - [Replacing a default handler](../guides/replace-default-handler.md)
 - [React to client lifecycle](../guides/react-to-client-lifecycle.md)
 - [Defer startup with `request::rules`](../guides/defer-startup-with-request-rules.md)
-- [AwesomeWM signals on `gears.object`](https://awesomewm.org/doc/api/libraries/gears.object.html): the connect/emit/disconnect machinery
+- [AwesomeWM signals on `gears.object`](https://awesomewm.org/apidoc/core_components/gears.object.html): the connect/emit/disconnect machinery

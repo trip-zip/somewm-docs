@@ -1,35 +1,64 @@
 ---
-sidebar_position: 100
 title: FAQ
 description: Short answers on what SomeWM is, config location and reload, restart, AwesomeWM configs and libraries, the systray, screenshots and missing widgets.
 ---
 
 # FAQ
 
-**What is SomeWM?** A Wayland compositor on wlroots running AwesomeWM's Lua configuration model. 2.x develops the API on its own; 1.4 mirrors AwesomeWM master ([AwesomeWM Compatibility](concepts/awesomewm-compat.md)).
+## What is SomeWM?
 
-**Why the name?** If Awesome is great, Some is adequate.
+A Wayland compositor built on wlroots using AwesomeWM's Lua configuration model. The 1.4 line mirrors AwesomeWM master; 2.x retains the Lua configuration model while evolving its APIs independently ([AwesomeWM compatibility](concepts/awesomewm-compat.md)).
 
-**Is it stable?** In active development. [Compatibility reference](reference/deviations.md) is the status list.
+## Why the name?
 
-**Where is the config?** `~/.config/somewm/rc.lua`, then `~/.config/awesome/rc.lua`, then the bundled default ([Launch](getting-started/first-launch.md)).
+If Awesome is great, Some is adequate.
 
-**How do I reload?** Mod4 + Ctrl + r, which calls `awesome.restart()`: the Lua state is rebuilt in process and every client survives. The X11-style exec-self restart is the one thing it cannot do ([Why SomeWM](concepts/why-somewm.md)).
+## Is it ready for daily use?
 
-**Does my AwesomeWM config work?** Usually, after removing X11 tools and the deprecated APIs 2.0 dropped. `somewm --check rc.lua` reports both ([Migrating](getting-started/migrating.md)).
+SomeWM is in active development. The 1.4 line tracks AwesomeWM compatibility; 2.1 is the current release with Clay layout; 2.2 is in development. Check the [compatibility reference](reference/deviations.md) for current platform differences and limits.
 
-**Do AwesomeWM widgets and libraries like bling work?** Those that use current APIs and do not paint with cairo. A widget with its own `draw` method is left out of the tree with a warning ([Upgrading from 2.0 to 2.1](getting-started/upgrading-from-2.0.md#what-you-will-see)); a library needs its own update for that. Removed APIs are listed in [Migrating](getting-started/migrating.md#deprecated-apis-removed-in-somewm-20).
+## Where is the config?
 
-**Why do xdotool, xrandr and xprop do nothing?** They are X11 ([Wayland vs X11](concepts/wayland-vs-x11.md) has the replacements).
+SomeWM checks `~/.config/somewm/rc.lua`, then `~/.config/awesome/rc.lua`, then the installed system defaults ([Launch](getting-started/first-launch.md#configuration)).
 
-**Does the systray work?** Through StatusNotifierItem over D-Bus. XEmbed-only apps show no icon.
+## How does reloading work?
 
-**Screenshots?** `awful.screenshot`, `somewm-client screenshot`, or grim and slurp ([Screenshots](guides/screenshots.md)).
+Press **Mod4+Ctrl+r** (or run `somewm-client reload`) to call `awesome.restart()`. Unlike X11's exec-self restart, this rebuilds the Lua runtime in-process so all open applications stay alive.
 
-**Multi-monitor?** Each monitor is a screen with its own tags and bar ([Multi-Monitor](guides/multi-monitor.md)).
+What resets vs. stays on reload:
+- **Preserved:** Open application windows and compositor process state.
+- **Reset:** Lua globals, timers, signals, and widgets. `rc.lua` runs from the top with `awesome.startup == true`, so guard autostarted services against duplicates ([Start applications at login](guides/autostart.md)).
+- **Not reloaded:** A newly installed `somewm` binary still requires logging out and starting a new session.
 
-**A widget is missing.** Read the log for `wibox.clay: <class> ... is left out of the tree`, then `somewm-client clay tree` shows what was drawn ([Reading the tree](concepts/reading-the-tree.md)).
+## Does my AwesomeWM config work?
 
-**A widget ignores the theme.** Its module was required before `beautiful.init()` ([Troubleshooting](troubleshooting.md#widget-shows-no-theming-unstyled-wrong-font)).
+Usually, after removing X11 tools and the deprecated APIs dropped in 2.0. Run `somewm --check rc.lua` to catch both ([Migrating from AwesomeWM](getting-started/migrating.md)).
 
-**It will not start.** [Troubleshooting](troubleshooting.md).
+## Do AwesomeWM widget libraries like bling work?
+
+Libraries that use current APIs and do not implement custom Cairo `draw`/`fit`/`layout` callbacks work. Any widget defining its own `draw` method is left out of the tree with a warning and needs porting ([Upgrading from 2.0 to 2.1](getting-started/upgrading-from-2.0.md#what-you-will-see)). Removed APIs are listed in [Migrating](getting-started/migrating.md#deprecated-apis-removed-in-somewm-20).
+
+## Why do `xdotool`, `xrandr`, and `xprop` do nothing?
+
+They are X11 tools. See [Wayland vs X11](concepts/wayland-vs-x11.md) and [Migrating](getting-started/migrating.md#x11-tools-and-their-replacements) for Wayland and Lua equivalents.
+
+## Does the systray work?
+
+Yes, through StatusNotifierItem (SNI) over D-Bus. XEmbed-only apps do not display an icon.
+
+## How do I take screenshots or share my screen?
+
+For screenshots, use `awful.screenshot`, `somewm-client screenshot`, or `grim` and `slurp` ([Take screenshots](guides/screenshots.md)). For screen sharing in browsers or OBS, install `xdg-desktop-portal-wlr` and PipeWire ([Screen sharing and portals](guides/autostart.md#screen-sharing-and-portals)).
+
+## Does multi-monitor work?
+
+Yes. Each physical output gets a `screen` with its own tags, bar, and independent output scale ([Set up multiple monitors](guides/multi-monitor.md)).
+
+## Why is a widget missing or unstyled?
+
+- **Missing:** Check the log for `wibox.clay: <class> ... is left out of the tree`, then run `somewm-client clay tree` to inspect what was drawn ([Reading the tree](concepts/reading-the-tree.md)).
+- **Unstyled:** Its module was required before `beautiful.init()` ([Troubleshooting](troubleshooting.md#widget-shows-no-theming-unstyled-wrong-font)).
+
+## SomeWM will not start
+
+See [Troubleshooting](troubleshooting.md).

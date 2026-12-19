@@ -14,23 +14,9 @@ Draws a circle split in proportion to a list of values, one color per slice, wit
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-piechart.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-piechart.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is the same three values with one property set.
+<WidgetSource file="widget-piechart.lua" summary="Every row is the same three values with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-piechart.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -52,13 +38,11 @@ local disk = wibox.widget {
 | --- | --- | --- | --- | --- |
 | `data_list` | table | `{}` | `{ { label, value }, ... }` in drawing order. | |
 | `data` | table | `{}` | `{ label = value }`. The same as `data_list` without an order. | |
-| `colors` | table or nil | `beautiful.piechart_color` | One color per slice, reused in turn when there are more slices. | A color that is not solid or a gradient warns once and is transparent. |
-| `border_width` | number | `1` | Outline of every slice. | |
-| `border_color` | color | `beautiful.piechart_border_color` | Outline color. | Must be solid or it warns once and is transparent. |
+| `colors` | table or nil | `beautiful.piechart_colors` | One color per slice, reused in turn when there are more slices. | [Solid or gradient](../common.md#colors). |
+| `border_width` | number | `beautiful.piechart_border_width`, else `1` | Outline of every slice. | |
+| `border_color` | color | `beautiful.piechart_border_color` | Outline color. | [Solid only](../common.md#colors). |
 | `display_labels` | boolean | `true` | Draw a label with a leader line for each slice. | The leader lines draw as filled polygons, as the figure shows. Labels take the `fg` of the nearest background; a `fg` that is not solid warns once and the labels are not drawn. |
 
 Setting a property emits `property::<name>`.
 
 The [common properties, methods and signals](../common.md) apply.
-
-*Friendly reminder.  Pie charts are the worst and you shouldn't use them.

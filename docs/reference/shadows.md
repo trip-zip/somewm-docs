@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Shadows
 description: Compositor-level shadow support for clients and wiboxes
 ---
@@ -10,11 +9,11 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 The compositor draws shadows around clients and drawins, including wiboxes and popups. Widgets inside a wibox do not get separate compositor shadows.
 
-## Theme Variables
+## Theme variables
 
 Configure global shadow defaults in your `theme.lua`. Shadows are **disabled by default** and must be explicitly enabled.
 
-### Client Shadow Variables
+### Client shadow variables
 
 These control shadows for application windows (clients):
 
@@ -31,22 +30,11 @@ These control shadows for application windows (clients):
 
 `shadow_clip` and per-object `clip_directional` are accepted but have no effect in 2.1. Shadows fade on every side. Content hides the portions behind it.
 
-### Drawin/Wibox Shadow Variables
+### Drawin and wibox shadow variables
 
-These control shadows for drawins and wiboxes (panels, popups, notifications). If not specified, they inherit from the client shadow settings.
+Each client variable has a drawin/wibox override named `shadow_drawin_<field>` (`shadow_drawin_enabled`, `shadow_drawin_radius`, `shadow_drawin_offset_x`, `shadow_drawin_offset_y`, `shadow_drawin_spread`, `shadow_drawin_corner_radius`, `shadow_drawin_opacity`, `shadow_drawin_color`). Unset fields inherit from the corresponding `shadow_<field>` client variable.
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `shadow_drawin_enabled` | boolean | (inherits from `shadow_enabled`) | Enable shadows for drawins/wiboxes |
-| `shadow_drawin_radius` | integer | (inherits from `shadow_radius`) | Blur radius for drawins |
-| `shadow_drawin_offset_x` | integer | (inherits from `shadow_offset_x`) | Horizontal offset for drawins |
-| `shadow_drawin_offset_y` | integer | (inherits from `shadow_offset_y`) | Vertical offset for drawins |
-| `shadow_drawin_spread` | integer | (inherits from `shadow_spread`) | Spread for drawins |
-| `shadow_drawin_corner_radius` | integer | (inherits from `shadow_corner_radius`) | Corner radius for drawins |
-| `shadow_drawin_opacity` | number | (inherits from `shadow_opacity`) | Opacity for drawins |
-| `shadow_drawin_color` | string | (inherits from `shadow_color`) | Color for drawins |
-
-### Theme Example
+### Theme example
 
 ```lua
 local theme = {}
@@ -63,116 +51,48 @@ theme.shadow_color = "#000000"
 theme.shadow_drawin_enabled = false
 ```
 
-## Client Properties
+## Object property: `c.shadow` and `w.shadow` {#client-properties}
 
-### client.shadow
+<span id="drawinwibox-properties" />
 
-The `shadow` property controls shadows on individual clients.
+The `shadow` property works identically on `client` and `drawin` objects (including `wibox` and `awful.popup`).
 
-**Type:** `boolean` or `table`
-
-**Access:** Read/Write
-
-When set to a boolean:
-- `true` - Enable shadow using theme defaults
-- `false` - Disable shadow for this client
-
-Each assignment starts from theme defaults, not the previous override. A table enables the shadow unless `enabled = false`. Assigning `nil` disables it.
+- **Type:** `boolean`, `table`, or `nil` (read/write)
+- **Boolean/nil:** `true` enables the shadow with theme defaults; `false` or `nil` disables it.
+- **Table:** Starts from theme defaults on every assignment (not from the previous override) and enables the shadow unless `enabled = false`.
+- **Readback:** Returns `false` when disabled, or a table of the active settings when enabled.
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `enabled` | boolean | Enable/disable shadow (default: `true` when table is provided) |
+| `enabled` | boolean | Enable or disable shadow (default `true` when passing a table) |
 | `radius` | integer | Blur radius in pixels |
-| `offset_x` | integer | Horizontal offset |
-| `offset_y` | integer | Vertical offset |
-| `spread` | integer | Grow the shadow by this many pixels on every side before the blur |
-| `corner_radius` | integer | Round the shadow's corners by this many pixels |
-| `opacity` | number | Shadow opacity (0.0-1.0) |
-| `color` | string or table | Color as `"#RRGGBB"`/`"#RRGGBBAA"` string or `{r, g, b, a}` table (values 0.0-1.0). Alpha multiplies opacity |
-
-**Examples:**
+| `offset_x` | integer | Horizontal offset in pixels |
+| `offset_y` | integer | Vertical offset in pixels |
+| `spread` | integer | Expansion on every side before blurring, in pixels |
+| `corner_radius` | integer | Shadow corner rounding in pixels |
+| `opacity` | number | Shadow opacity (`0.0` to `1.0`) |
+| `color` | string or table | `"#RRGGBB"` / `"#RRGGBBAA"` string or `{r, g, b, a}` table (`0.0` to `1.0`). Alpha multiplies opacity |
 
 ```lua
--- Enable shadow with theme defaults
+-- Client shadow using theme defaults or partial overrides
 c.shadow = true
+c.shadow = { radius = 8, opacity = 0.5, color = "#FF0000" }
+c.shadow = { color = { 0.5, 0.0, 0.5, 1.0 } }
 
--- Disable shadow
-c.shadow = false
-
--- Custom shadow configuration
-c.shadow = {
-    radius = 8,
-    opacity = 0.5,
-    color = "#FF0000"  -- Red shadow
+-- Wibox or popup shadow
+local popup = awful.popup {
+    widget = wibox.widget.textbox("Popup"),
+    shadow = { radius = 16, opacity = 0.8 },
 }
 
--- Partial override (other values use theme defaults)
-c.shadow = {
-    offset_x = -25,
-    offset_y = -25
-}
-
--- Color as RGBA table
-c.shadow = {
-    color = {0.5, 0.0, 0.5, 1.0}  -- Purple
-}
-```
-
-### Reading Shadow Configuration
-
-Reading `client.shadow` returns `false` when disabled, or a table of the current settings when enabled.
-
-```lua
+-- Inspect active shadow settings
 local s = c.shadow
 if s then
-    print("Shadow enabled with radius:", s.radius)
-    print("Shadow color:", s.color)
-else
-    print("Shadow disabled")
+    print(s.radius, s.color)
 end
 ```
 
-## Drawin/Wibox Properties
-
-### drawin.shadow
-
-The `shadow` property on drawins and wiboxes works identically to the client shadow property.
-
-**Type:** `boolean` or `table`
-
-**Access:** Read/Write
-
-**Examples:**
-
-```lua
--- Wibox with shadow
-local mywibox = wibox {
-    width = 300,
-    height = 50,
-    visible = true,
-    shadow = true
-}
-
--- Popup with custom shadow
-local popup = awful.popup {
-    widget = wibox.widget.textbox("Popup"),
-    shadow = {
-        radius = 16,
-        opacity = 0.8
-    }
-}
-
--- Notification-style glow effect
-local notification_box = wibox {
-    width = 400,
-    height = 100,
-    shadow = {
-        color = "#3399FF",
-        radius = 20,
-        opacity = 0.6
-    }
-}
-```
+See [Add shadows](../guides/shadows.md) for rule and wibox recipes.
 
 ## Signals
 
@@ -189,13 +109,13 @@ client.connect_signal("property::shadow", function(c)
 end)
 ```
 
-## Using Rules
-
-<span id="runtime-control" />
+## Using rules
 
 [Client rules](../guides/client-rules.md) accept a `shadow` property. Rules apply when a client is managed, not every time `floating` or `fullscreen` changes.
 
-## Dynamic Control
+## Dynamic control
+
+<span id="runtime-control" />
 
 `awesome.shadow_reload()` rereads `beautiful.shadow_*` defaults and updates existing shadows. Per-object overrides remain in effect.
 
@@ -205,19 +125,19 @@ beautiful.shadow_enabled = true
 awesome.shadow_reload()
 ```
 
-## Complete Example
+## Complete example
 
 See [Configure shadows](../guides/shadows.md) for theme settings, rules, and runtime changes.
 
-## Technical Notes
+## Technical notes
 
 - The shadow is the window's frame grown by `spread`, moved by the offset, rounded by `corner_radius`, fading out over `radius` pixels on every side
 - It is rendered as a nine-patch (4 corner patches, 4 stretched edge strips, solid interior), so resizing reuses the patches
 - The falloff uses a smoothstep function that visually approximates Gaussian blur
 - Shadow nodes are placed below content in the wlroots scene graph
 
-## See Also
+## See also
 
-- [How-To: Shadows](/docs/next/guides/shadows) - Practical guide for common shadow configurations
-- [Theme Tutorial](/docs/next/tutorials/theme) - Introduction to theming
-- [Beautiful Theme Variables](/docs/next/reference/beautiful/theme-variables) - All theme variables
+- [How-To: Shadows](../guides/shadows.md) - Practical guide for common shadow configurations
+- [Theme Tutorial](../tutorials/theme.md) - Introduction to theming
+- [Beautiful Theme Variables](./beautiful/theme-variables.md) - All theme variables

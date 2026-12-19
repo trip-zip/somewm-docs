@@ -14,23 +14,9 @@ Shows a month or a year as a grid of day cells, with the weekday names, the mont
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-calendar.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-calendar.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a month calendar at a fixed date in a sized box, with one property set.
+<WidgetSource file="widget-calendar.lua" summary="Every row is a month calendar at a fixed date in a sized box, with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-calendar.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -54,9 +40,9 @@ local cal = wibox.widget {
 | `week_numbers` | boolean | `beautiful.calendar_week_numbers`, else `false` | Adds a column with the ISO week number. | |
 | `start_sunday` | boolean | `beautiful.calendar_start_sunday`, else `false` | Starts each week on Sunday instead of Monday. | |
 | `long_weekdays` | boolean | `beautiful.calendar_long_weekdays`, else `false` | Three-letter weekday names instead of two. | On a scaled output some three-letter headers collapse to an ellipsis. |
-| `flex_height` | boolean | `false` | Lets rows grow to fill extra height. | |
+| `flex_height` | boolean | `beautiful.calendar_flex_height`, else `false` | Lets rows grow to fill extra height. | |
 | `fn_embed` | function or nil | `nil` | `function(widget, flag, date)` called for every cell and header; returns the widget to show. `flag` is `"header"`, `"weekday"`, `"weeknumber"`, `"normal"`, `"focus"`, `"month"` or `"monthheader"`. | |
-| `border_width` | number or table | `0` | Grid lines between cells, in pixels. | A dashed border draws solid; a border color that is not solid warns once and is transparent. |
+| `border_width` | number or table | `0` | Grid lines between cells, in pixels. | A dashed border draws solid; [solid only](../common.md#colors). |
 | `border_color` | color or table | `beautiful.fg_normal` | Color of the grid lines. | |
 
 Setting a property emits `property::<name>`.

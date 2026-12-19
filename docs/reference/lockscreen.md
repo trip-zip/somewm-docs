@@ -1,5 +1,4 @@
 ---
-sidebar_position: 6
 title: Lockscreen module
 description: Default lockscreen module reference
 ---
@@ -21,9 +20,11 @@ require("lockscreen").init({
 })
 ```
 
+<span id="double-init-guard" />
+
 Call `init()` once, after `beautiful.init()`. Omit its argument to use theme defaults. Later calls are ignored, including their options.
 
-## Configuration Options
+## Configuration options
 
 | Option | Type | Default | beautiful fallback | Description |
 |--------|------|---------|-------------------|-------------|
@@ -38,16 +39,16 @@ Call `init()` once, after `beautiful.init()`. Omit its argument to use theme def
 | `date_format` | string | `"%A, %B %d"` | `lockscreen_date_format` | Date format (strftime) |
 | `lock_screen` | screen/function/nil | `nil` | none | Screen for interactive UI (nil = primary) |
 
-### Config Resolution Order
+### Config resolution order
 
-For colour and font options, the module checks in order:
+For color and font options, the module checks in order:
 
 1. `opts.option` (passed to `init()`)
 2. `beautiful.lockscreen_option` (theme variable)
 3. Core `beautiful` variable (e.g., `beautiful.bg_normal` for `bg_color`)
 4. Built-in default
 
-## Keyboard Input
+## Keyboard input
 
 | Key | Action |
 |-----|--------|
@@ -59,7 +60,7 @@ For colour and font options, the module checks in order:
 
 Password characters are displayed as bullets (U+25CF) rather than plaintext.
 
-## Status Text
+## Status text
 
 The first matching row applies.
 
@@ -73,7 +74,7 @@ The first matching row applies.
 
 When PAM sends a message with the failure, it replaces `Wrong password`. The count resets when the session locks. The delay and the message come from the configuration of PAM's `login` service.
 
-## Multi-Monitor Behavior
+## Multi-monitor behavior
 
 The lock screen creates two types of surfaces:
 
@@ -85,7 +86,7 @@ On screen hotplug while locked:
 - **Screen added:** A new cover is created and shown immediately.
 - **Interactive screen removed:** The UI migrates to the new primary screen. The cover on that screen is promoted to an interactive surface.
 
-## Signals Used
+## Signals used
 
 The module connects to these signals internally:
 
@@ -96,10 +97,8 @@ The module connects to these signals internally:
 | `screen.added` | Create cover for new screen, show if locked |
 | `screen.removed` | Migrate interactive UI or remove cover |
 
-<span id="double-init-guard" />
+## See also
 
-## See Also
-
-- [Lock, Idle, and DPMS Reference](/docs/next/reference/lock) - Core API
-- [Lockscreen Guide](/docs/next/guides/lockscreen) - Task-oriented examples
-- [Theme Variables](/docs/next/reference/beautiful/theme-variables) - `lockscreen_*` variables
+- [Lock, Idle, and DPMS Reference](./lock.md) - Core API
+- [Lockscreen Guide](../guides/lockscreen.md) - Task-oriented examples
+- [Theme Variables](./beautiful/theme-variables.md) - `lockscreen_*` variables

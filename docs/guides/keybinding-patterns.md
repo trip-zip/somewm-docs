@@ -1,5 +1,4 @@
 ---
-sidebar_position: 24
 title: Organize keybindings
 description: Register media keys, tag keygroups and mouse bindings, and move bindings into modules
 ---
@@ -138,7 +137,7 @@ require("keybindings")(modkey, terminal)
 
 Move the other recipes into this function as needed. Calling it repeatedly appends more bindings and signal handlers.
 
-## See Also
+## See also
 
 - [Keybindings Tutorial](../tutorials/keybindings.md)
 - [Key Names](../reference/key-names.md)

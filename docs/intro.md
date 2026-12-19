@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: Documentation
 description: Build your own Wayland desktop with Lua widgets, window layouts, tags and rules.
 ---

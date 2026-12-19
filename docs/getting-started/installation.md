@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: Installation
 description: Build and install SomeWM on your system
 ---
@@ -37,7 +36,7 @@ SOMEWM_LUA=5.4 yay -S somewm-git
 
 `SOMEWM_LUA` accepts `luajit`, `5.1`, `5.3`, `5.4` and `5.5`. yay still installs LuaJIT, because the AUR lists the default dependencies. Add `--rebuild` if yay already built this version with a different Lua.
 
-#### Manual Build
+#### Manual build
 
 ```bash
 sudo pacman -S --needed base-devel git meson ninja pkgconf luajit lua51-lgi \
@@ -88,7 +87,7 @@ emerge -av gui-wm/somewm
 
 Check the selected ebuild's version. A `9999` ebuild follows development rather than a fixed release.
 
-## Build and Install
+## Build and install
 
 ```bash
 git clone --branch main https://github.com/trip-zip/somewm
@@ -107,7 +106,7 @@ LGI provides Cairo, Pango and GLib bindings. It must match the Lua interpreter u
 
 If startup reports `module 'lgi' not found`, check the interpreter and module paths before installing another Lua version. `somewm -L /path/to/modules` adds a search directory for modules installed elsewhere.
 
-### NixOS
+## NixOS
 
 From the source checkout:
 
@@ -120,7 +119,7 @@ nix build .
 
 The package installs the default configuration and Lua libraries, and wraps the binary with its Lua and typelib paths.
 
-## NixOS Details {#nixos-details}
+### NixOS details {#nixos-details}
 
 <span id="gi_typelib_path-and-third-party-libraries" />
 <span id="extra-lua-modules" />

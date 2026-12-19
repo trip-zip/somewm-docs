@@ -12,25 +12,11 @@ In AwesomeWM this container repeats its child across its box. SomeWM draws one c
 
 ![A single block centered in a wide box](/img/reference/wibox/container-tile.png)
 
-Each row sets one property. The outline is the box the container was given.
+The outline is the box the container was given; only one centered copy is drawn.
 
-<WidgetSource>
-
-Save this as `/tmp/container-tile.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-tile.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. The row is a block in a tile container.
+<WidgetSource file="container-tile.lua" summary="The row is a block in a tile container.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-tile.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

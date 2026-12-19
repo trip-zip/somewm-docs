@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5
 title: Lock, idle and DPMS
 description: Session locking, idle timeouts, and display power management
 ---
@@ -18,7 +17,7 @@ The `awesome` global exposes session locking, idle timeouts, and display power c
 |--------|-----------|--------|-------------|
 | `awesome.lock()` | none | boolean | Lock the session. Returns true on success or if already Lua-locked. Returns false without a registered surface or while ext-session-lock is active |
 | `awesome.unlock()` | none | boolean | Unlock the session. Returns true if already unlocked. While Lua-locked, requires a successful `awesome.authenticate()` call since locking |
-| `awesome.authenticate(password)` | string | boolean | Synchronously verify the current user’s password via PAM. Return success. On failure, emit `lock::auth_failed`. After a failure, return false without checking the password or emitting until PAM’s failure delay ends |
+| `awesome.authenticate(password)` | string | boolean | Synchronously verify the current user's password via PAM. Return success. On failure, emit `lock::auth_failed`. After a failure, return false without checking the password or emitting until PAM's failure delay ends |
 | `awesome.set_lock_surface(wibox)` | wibox | none | Register the interactive lock surface (receives keyboard input when locked) |
 | `awesome.clear_lock_surface()` | none | none | Unregister the lock surface. Does not unlock the session |
 | `awesome.add_lock_cover(wibox)` | wibox | none | Register a cover surface for multi-monitor support (max 16). Idempotent |
@@ -41,13 +40,13 @@ The `awesome` global exposes session locking, idle timeouts, and display power c
 | `lock::deactivate` | none | Session unlocked |
 | `lock::auth_failed` | none | Password authentication failed |
 
-### Security Model
+### Security model
 
 `awesome.unlock()` checks an authentication flag set by PAM verification. Starting a new lock resets the flag. While locked, input is restricted to the registered lock surfaces.
 
 Destroying the registered interactive surface or reloading the configuration forces a Lua unlock. `awesome.clear_lock_surface()` only unregisters it, so a custom lock must register a replacement before returning control to the user.
 
-The PAM helper clears its temporary password buffer. This does not erase the caller’s Lua string.
+The PAM helper clears its temporary password buffer. This does not erase the caller's Lua string.
 
 ### Example
 
@@ -120,10 +119,10 @@ The lock callback requires a registered lock surface. Turning displays off does 
 
 Displays automatically wake on user activity (keyboard/mouse input).
 
-## See Also
+## See also
 
-- [Lockscreen Guide](/docs/next/guides/lockscreen) - Task-oriented examples
-- [Session Locking Concepts](/docs/next/concepts/lockscreen) - Architecture and design
-- [Default Lockscreen Module](/docs/next/reference/lockscreen) - Built-in lockscreen reference
-- [Signals Reference](/docs/next/reference/signals) - All signals
-- [somewm-client Reference](/docs/next/reference/somewm-client) - CLI lock command
+- [Lockscreen Guide](../guides/lockscreen.md) - Task-oriented examples
+- [Session Locking Concepts](../concepts/lockscreen.md) - Architecture and design
+- [Default Lockscreen Module](./lockscreen.md) - Built-in lockscreen reference
+- [Signals Reference](./signals.md) - All signals
+- [somewm-client Reference](./somewm-client.md) - CLI lock command

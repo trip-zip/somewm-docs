@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1.6
 title: awful.layout.suit.carousel
 description: Scrollable tiling layout API reference
 ---
@@ -29,7 +28,7 @@ tag.connect_signal("request::default_layouts", function()
 end)
 ```
 
-## Configuration Properties
+## Configuration properties
 
 Set these on `awful.layout.suit.carousel`. Both orientations share them across all tags.
 
@@ -54,7 +53,7 @@ carousel.width_presets = { 0.5, 0.75, 1.0 }
 carousel.peek_width = 40
 ```
 
-## Theme Variables
+## Theme variables
 
 <span id="direction-and-state" />
 
@@ -64,11 +63,11 @@ These can be set in your `beautiful` theme to override carousel defaults.
 |----------|------|---------|-------------|
 | `beautiful.carousel_default_column_width` | number | `1.0` | Default width fraction for new columns |
 | `beautiful.carousel_peek_width` | number | `0` | Space reserved on each side, in logical pixels |
-| `beautiful.carousel_center_mode` | string | `"on-overflow"` | Centring mode |
+| `beautiful.carousel_center_mode` | string | `"on-overflow"` | Centering mode |
 | `beautiful.carousel_dynamic_peek_width` | number | `-1` | Edge-column margin |
 | `beautiful.layout_carousel` | surface | nil | Layoutbox icon for the carousel layout |
 
-Theme values override the corresponding layout properties. A client’s `carousel_column_width` overrides the default width when that client creates a new column.
+Theme values override the corresponding layout properties. A client's `carousel_column_width` overrides the default width when that client creates a new column.
 
 With `dynamic_peek_width >= 0`, the first and last columns use that margin when focused. This is useful with `"never"` and `"edge"` modes. The theme variable is `carousel_dynamic_peek_width`, including the `_width` suffix.
 
@@ -78,9 +77,9 @@ beautiful.carousel_default_column_width = 0.5
 beautiful.carousel_peek_width = 40
 ```
 
-## Column Width Functions
+## Column width functions
 
-These functions act on the focused column of the selected carousel tag. In the vertical variant, width fractions control column height and clients stack horizontally. Fractions apply to the space inside the carousel viewport’s peek padding. The workarea has an outer gap, and a positive peek adds `peek_width + gap` on each side. Column padding and client borders further reduce the available client content area.
+These functions act on the focused column of the selected carousel tag. In the vertical variant, width fractions control column height and clients stack horizontally. Fractions apply to the space inside the carousel viewport's peek padding. The workarea has an outer gap, and a positive peek adds `peek_width + gap` on each side. Column padding and client borders further reduce the available client content area.
 
 ### `carousel.cycle_column_width()`
 
@@ -124,7 +123,7 @@ Set the focused column's width to 1.0 (full viewport width).
 awful.layout.suit.carousel.maximize_column()
 ```
 
-## Vertical Stacking Functions
+## Vertical stacking functions
 
 These functions move clients between columns, creating or dissolving vertical stacks within a single column.
 
@@ -153,8 +152,8 @@ awful.layout.suit.carousel.expel_window()
 
 Move the focused client in the given direction. The behavior depends on whether the focused client is alone in its column:
 
-- **One client in the column:** Move it into the adjacent column. With no neighbour in that direction, do nothing.
-- **Several clients in the column:** Move the focused client into a new column in that direction, preserving the source column’s width.
+- **One client in the column:** Move it into the adjacent column. With no neighbor in that direction, do nothing.
+- **Several clients in the column:** Move the focused client into a new column in that direction, preserving the source column's width.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -173,7 +172,7 @@ Accepts `"left"`, `"right"`, `"up"`, or `"down"`. Along the scrolling axis it me
 awful.layout.suit.carousel.push_window_bydirection("down")
 ```
 
-## Column Movement
+## Column movement
 
 ### `carousel.move_column(dir)`
 
@@ -188,7 +187,7 @@ awful.layout.suit.carousel.move_column(1)
 awful.layout.suit.carousel.move_column(-1)
 ```
 
-## Edge Focus
+## Edge focus
 
 ### `carousel.focus_first_column()`
 
@@ -203,7 +202,7 @@ awful.layout.suit.carousel.focus_first_column()
 awful.layout.suit.carousel.focus_last_column()
 ```
 
-## Viewport Control
+## Viewport control
 
 ### `carousel.set_center_mode(mode)`
 
@@ -236,7 +235,7 @@ Scrolling uses the shared layout animation duration. Set `beautiful.animation_la
 
 ### `carousel.get()`
 
-Return information for the focused screen’s selected tag, or nil if there is no selected tag. Inspect it after a carousel layout pass.
+Return information for the focused screen's selected tag, or nil if there is no selected tag. Inspect it after a carousel layout pass.
 
 | Field | Value |
 | --- | --- |
@@ -251,7 +250,7 @@ local info = awful.layout.suit.carousel.get()
 if info then print(info.width, info.position) end
 ```
 
-## Centering Modes
+## Centering modes
 
 The centering mode controls how the viewport follows the focused column.
 
@@ -275,7 +274,7 @@ require("beautiful").carousel_center_mode = nil
 awful.layout.suit.carousel.set_center_mode("edge")
 ```
 
-## Gesture Binding
+## Gesture binding
 
 ### `carousel.make_gesture_binding()`
 
@@ -297,7 +296,7 @@ local carousel = awful.layout.suit.carousel
 carousel.vertical.make_gesture_binding()
 ```
 
-## Automatic Behaviors
+## Automatic behaviors
 
 - **Focus auto-scroll.** When focus changes to a client in a different column, the viewport scrolls to bring that column into view. Focus changes within the same column (between stacked clients) do not trigger scrolling.
 - **New window insertion.** New clients are inserted as columns immediately after the focused column. If no column is focused, they are appended to the end of the strip.
@@ -305,12 +304,12 @@ carousel.vertical.make_gesture_binding()
 - **Client list updates.** Each layout pass removes clients that left the tag and adds newly tiled clients.
 - **Strip centering.** If the total strip width is narrower than the viewport, the strip is centered in the available space.
 
-## See Also
+## See also
 
-- **[Scrollable Tiling](/docs/next/concepts/scrollable-tiling)** - How the strip, viewport, and animation model works
-- **[Carousel Tutorial](/docs/next/tutorials/carousel)** - Step-by-step first session with the carousel layout
-- **[Column Widths Guide](/docs/next/guides/carousel-column-widths)** - Resize and customize column widths
-- **[Stacking Guide](/docs/next/guides/carousel-stacking)** - Consume, expel, and push windows between columns
-- **[Gesture Scrolling Guide](/docs/next/guides/carousel-gestures)** - Set up touchpad gesture panning
-- **[Centering Modes Guide](/docs/next/guides/carousel-centering)** - Choose and configure viewport centering
-- **[Layout Protocol Reference](/docs/next/reference/awful/layout)** - The `arrange(p)` contract and built-in layouts
+- **[Scrollable Tiling](../../concepts/scrollable-tiling.md)** - How the strip, viewport, and animation model works
+- **[Carousel Tutorial](../../tutorials/carousel.md)** - Step-by-step first session with the carousel layout
+- **[Column Widths Guide](../../guides/carousel-column-widths.md)** - Resize and customize column widths
+- **[Stacking Guide](../../guides/carousel-stacking.md)** - Consume, expel, and push windows between columns
+- **[Gesture Scrolling Guide](../../guides/carousel-gestures.md)** - Set up touchpad gesture panning
+- **[Centering Modes Guide](../../guides/carousel-centering.md)** - Choose and configure viewport centering
+- **[Layout Protocol Reference](./layout.md)** - The `arrange(p)` contract and built-in layouts

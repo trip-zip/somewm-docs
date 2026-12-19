@@ -14,23 +14,9 @@ Keeps a list of values and draws one bar per value, newest at the right edge. Va
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-graph.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-graph.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a graph of the same 60 values with one property set.
+<WidgetSource file="widget-graph.lua" summary="Every row is a graph of the same 60 values with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-graph.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -50,11 +36,11 @@ cpu:add_value(0.42)
 
 | Property | Type | Default | What it does | In SomeWM |
 | --- | --- | --- | --- | --- |
-| `color` | color | `beautiful.graph_fg` | Bar color. A gradient is drawn in the widget box. | A non-solid, non-gradient value warns once and is transparent. |
-| `background_color` | color | `beautiful.graph_bg` | Fill behind the bars. | Same rule. |
+| `color` | color | `beautiful.graph_fg` | Bar color. A gradient is drawn in the widget box. | [Solid or gradient](../common.md#colors). |
+| `background_color` | color | `beautiful.graph_bg` | Fill behind the bars. | [Solid or gradient](../common.md#colors). |
 | `group_colors` | table | `{ color }` | One color per data group. | |
 | `border_width` | number | `0` | Outline thickness. | |
-| `border_color` | color | `beautiful.graph_border_color` | Outline color. | Must be solid or it warns once and is transparent. |
+| `border_color` | color | `beautiful.graph_border_color` | Outline color. | [Solid only](../common.md#colors). |
 | `max_value` | number | `1` | The value that reaches the top. | |
 | `min_value` | number | `0` | The value at the bottom. | |
 | `scale` | boolean | `false` | Grow `max_value` to the largest value seen. | |
@@ -65,7 +51,7 @@ cpu:add_value(0.42)
 | `step_shape` | function | `gears.shape.rectangle` | Shape of one bar. | |
 | `stack` | boolean | `false` | Draw the data groups on top of one another. | |
 | `nan_indication` | boolean | `true` | Mark NaN values. | |
-| `nan_color` | color | `"#ffff00"` | Color of the NaN mark. | Same rule as `color`. |
+| `nan_color` | color | `"#ffff00"` | Color of the NaN mark. | [Solid or gradient](../common.md#colors). |
 | `capacity` | integer or nil | `nil` | How many values to keep. `nil` keeps as many as fit the width. | |
 
 Setting a property emits `property::<name>`.

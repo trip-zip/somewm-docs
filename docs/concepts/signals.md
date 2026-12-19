@@ -1,5 +1,4 @@
 ---
-sidebar_position: 8
 title: Signals
 description: Connect Lua handlers to events, understand their arguments, and know when they run.
 ---
@@ -68,7 +67,7 @@ Consecutive `mouse::move` events for the same object are combined into the lates
 
 ## Requests and default handlers {#the-request-pattern}
 
-A `request::*` signal asks handlers to do something. Many client requests have a default handler in `awful.permissions`. For example, a `request::activate` handler decides whether to focus or raise a window. Connecting another handler adds behaviour. It does not remove the default.
+A `request::*` signal asks handlers to do something. Many client requests have a default handler in `awful.permissions`. For example, a `request::activate` handler decides whether to focus or raise a window. Connecting another handler adds behavior. It does not remove the default.
 
 To replace a default, disconnect the function that implements it, then connect your replacement. [Replacing a default handler](../guides/replace-default-handler.md) gives complete examples. There is no general cancellation return value for signals: returning `false` from an ordinary handler does not stop the others.
 
@@ -83,7 +82,7 @@ Request arguments vary. `request::activate` supplies a client, a context string 
 3. Existing clients receive `request::manage`.
 4. `client` emits `scanned`, then `awesome` emits `startup`. `ruled.notification` requests notification rules from `startup`.
 
-Connect rule handlers while loading the configuration, before the corresponding startup signal. [Defer startup with request::rules](../guides/defer-startup-with-request-rules.md) shows how to organise this across modules.
+Connect rule handlers while loading the configuration, before the corresponding startup signal. [Defer startup with request::rules](../guides/defer-startup-with-request-rules.md) shows how to organize this across modules.
 
 ## In a handler
 

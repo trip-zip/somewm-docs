@@ -3,13 +3,15 @@ title: Client corners
 description: Client shape and content radius, their defaults, colors and pointer behavior.
 ---
 
+import SomewmOnly from '@site/src/components/SomewmOnly'
+
 # Client corners
 
 `client.shape` supplies the frame's shape. `client.content_radius` supplies an independent rounded rectangle for the [client content](../concepts/object-model.md#client).
 
-## `client.content_radius`
+## `client.content_radius` <SomewmOnly />
 
-SomeWM-only, unreleased. Read/write, `number`, `table` or `nil`, default `nil`. Values use logical pixels.
+Unreleased (2.2 dev). Read/write, `number`, `table` or `nil`, default `nil`. Values use logical pixels.
 
 | Value | Behavior |
 | --- | --- |
@@ -34,23 +36,21 @@ c.content_radius = corners
 
 The read-modify-write example requires the property to be in table form. A positive numeric assignment reads back as a number.
 
-Any positive content radius paints `content_background_color` behind the content, or `border_color` when unset, even with `border_width = 0`. Titlebar colours are independent. Nil, numeric zero and all-zero tables add no backing.
+**Contract:**
+- **Backing fill:** Any positive corner paints `content_background_color` (fallback: `border_color`) behind the content, even when `border_width == 0`. `nil`, `0`, and all-zero tables add no backing. Titlebar colors are independent.
+- **Signals and rules:** Changing stored radii or switching between number and table forms emits `property::content_radius` and updates layout (`nil` and `0` are equivalent; assigning an equivalent value in the same form emits no signal). `ruled.client` accepts both numbers and named corner tables.
+- **Fullscreen and clipping:** Fullscreen suppresses radii until exit without clearing the property. `client.shape` still clips the content (including `{}`). Content radii do not affect shadows or titlebar corners.
+- **Pointer input:** Exposed inner corners belong to the client frame and do not pass pointer events to the application or the window below.
 
-Changing the stored radii or switching between numeric and table forms emits `property::content_radius` and updates the layout. Reassigning equivalent values in the same form emits no signal. Nil and numeric zero are equivalent. `ruled.client` accepts both numbers and named corner tables.
+## `client.content_background_color` <SomewmOnly />
 
-Fullscreen suppresses the radii until exit without clearing the property. The outer shape clips the content, including with an empty table. Content radii do not affect shadows or titlebar corners.
+Unreleased (2.2 dev). Read/write, solid color string or `nil`, default `nil`.
 
-Exposed inner corners belong to the client frame. They do not pass pointer events to the application or the window below.
-
-## `client.content_background_color`
-
-SomeWM-only, unreleased. Read/write, solid colour string or `nil`, default `nil`.
-
-This colour fills the exposed corners of rounded content. Nil follows `border_color`, including changes caused by focus. An explicit colour does not change the border colour or follow titlebar colours automatically. It applies even when `border_width = 0`.
+This color fills the exposed corners of rounded content. Nil follows `border_color`, including changes caused by focus. An explicit color does not change the border color or follow titlebar colors automatically. It applies even when `border_width = 0`.
 
 The property has no effect unless at least one content radius is positive. Fullscreen suppresses the fill without clearing the property. The outer shape clips the fill.
 
-Colour strings accept hex values, including alpha, and named colours supported by `gears.color.parse_color`. Gradients, patterns, tables and invalid colour strings raise an error without changing the property.
+Color strings accept hex values, including alpha, and named colors supported by `gears.color.parse_color`. Gradients, patterns, tables and invalid color strings raise an error without changing the property.
 
 Changing the stored value emits `property::content_background_color`. Assigning the current value again emits no signal. `ruled.client` accepts the property.
 
@@ -68,17 +68,17 @@ Nil clears the shape. Negative numeric radii and values other than numbers, func
 
 `shape_bounding`, `shape_clip` and `shape_input` accept assignments but have no effect and return `nil`. `gears.surface.apply_shape_bounding` assigns `client.shape`.
 
-## Titlebar `corner_padding`
+## Titlebar `corner_padding` <SomewmOnly />
 
-SomeWM-only, unreleased. An option in `awful.titlebar(c, args)`, default `true`. It insets widgets at both ends of a titlebar without moving its background or changing the client's content radius.
+Unreleased (2.2 dev). An option in `awful.titlebar(c, args)`, default `true`. It insets widgets at both ends of a titlebar without moving its background or changing the client's content radius.
 
-| Value | Behaviour |
+| Value | Behavior |
 | --- | --- |
-| `true` or omitted | Use the recognised outer shape radius minus border width, clamped to zero. |
+| `true` or omitted | Use the recognized outer shape radius minus border width, clamped to zero. |
 | `false` | Add no corner inset. |
 | Number from 0 to 65535 | Set both end insets in logical pixels, rounded to the nearest integer. |
 
-For automatic padding on a left or right titlebar, the top and bottom titlebar heights reduce their respective end insets, down to zero. An unrecognised custom shape has no automatic inset; a numeric option supplies one. Invalid types and numbers outside the range raise an error.
+For automatic padding on a left or right titlebar, the top and bottom titlebar heights reduce their respective end insets, down to zero. An unrecognized custom shape has no automatic inset; a numeric option supplies one. Invalid types and numbers outside the range raise an error.
 
 Automatic padding updates when the shape, border width, or top/bottom titlebar size changes. Widget margins are added to these insets. `content_radius` does not affect them.
 

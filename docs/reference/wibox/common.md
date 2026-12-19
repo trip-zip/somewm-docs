@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: Common properties and signals
 description: What every widget, container and layout has, from wibox.widget.base.
 ---
@@ -22,6 +21,13 @@ Every class in `wibox.widget`, `wibox.container` and `wibox.layout` is built on 
 | `animation` | table, false or nil | `nil` | Durations by property for animated changes, `false` to disable animation in this subtree. See the [animation reference](../animation.md#widgets). | |
 
 Setting any property, here or on a class page, emits `property::<name>` with the new value.
+
+## Color values {#colors}
+
+Widget color properties fall into two tiers in SomeWM's renderer:
+
+- **Solid or gradient:** Accepts solid color strings (such as `"#60a5fa"` or `"#60a5fa80"`) and `gears.color` gradients. Any other Cairo pattern logs a warning once and renders transparent.
+- **Solid only:** Accepts solid colors only. A gradient or other pattern logs a warning once and renders transparent.
 
 ## Methods
 

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: screen
 description: Screen (monitor/display) object reference
 ---
@@ -12,15 +11,15 @@ A `screen` is a logical display area with tags, clients, and wibars. Enabling an
 
 ## Deviations from AwesomeWM
 
-SomeWM adds output scaling and an `output` link. DPI properties come from AwesomeWM’s `awful.screen` API.
+SomeWM adds output scaling and an `output` link. DPI properties come from AwesomeWM's `awful.screen` API.
 
 | API | SomeWM behavior | Why |
 |-----|-----------------|-----|
 | `screen.scale` <SomewmOnly /> | Read/write fractional scale (0.1–10.0). | Sets the Wayland output scale. |
-| `screen.output` <SomewmOnly /> | Associated output object. | Configure the connector independently of the screen’s lifetime. |
+| `screen.output` <SomewmOnly /> | Associated output object. | Configure the connector independently of the screen's lifetime. |
 | `property::scale` signal <SomewmOnly /> | Fires when an output scale changes. | Driven by user or `somewm-client screen scale`. |
 
-## Accessing Screens
+## Accessing screens
 
 ```lua
 -- Primary screen
@@ -47,7 +46,7 @@ local count = screen.count()
 
 `screen.valid` is false after removal. On an invalid screen, every other property access raises `invalid object`, and `screen[s]` returns nil. Check `valid` before using a retained screen reference.
 
-### Geometry & Layout
+### Geometry & layout
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -61,12 +60,12 @@ local count = screen.count()
 
 `require("somewm.inspector")` controls the inspector and its shared theme.
 
-| Function | Behaviour |
+| Function | Behavior |
 | --- | --- |
 | `toggle(s)` | Toggle `s.inspector` and return its new value. Defaults to `awful.screen.focused()` |
 | `restyle()` | Re-read [inspector theme variables](beautiful/theme-variables.md#somewm) for open panels. Opening a panel also applies them |
 
-### Output Information
+### Output information
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -75,7 +74,7 @@ local count = screen.count()
 | `content` <SomewmOnly /> | image | read | Captured screen content, used by `awful.screenshot` |
 | `name` | string | read/write | User-assignable screen name |
 
-In 2.1, `outputs` is an array, unlike AwesomeWM’s name-keyed table:
+In 2.1, `outputs` is an array, unlike AwesomeWM's name-keyed table:
 
 ```lua
 -- Example outputs table
@@ -112,7 +111,7 @@ print(screen.primary.dpi)  -- e.g., 144
 
 When you change `scale`, the `geometry` and `workarea` update to reflect logical pixel dimensions. For example, a 3840x2160 display at scale 2.0 reports geometry of 1920x1080.
 
-### Tags & Clients
+### Tags & clients
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
@@ -124,7 +123,7 @@ When you change `scale`, the `geometry` and `workarea` update to reflect logical
 
 ## Methods
 
-### Screen Management
+### Screen management
 
 ```lua
 -- Get total screen count
@@ -139,7 +138,7 @@ local geo = s:get_bounding_geometry({
 if screen[2] then screen[1]:swap(screen[2]) end
 ```
 
-In 2.1, `s:get_bounding_geometry()` honours `honor_workarea` but ignores `honor_padding` and `margins`. It also ignores `tag`, `parent`, and `bounding_rect`, unlike the upstream Lua helper.
+In 2.1, `s:get_bounding_geometry()` honors `honor_workarea` but ignores `honor_padding` and `margins`. It also ignores `tag`, `parent`, and `bounding_rect`, unlike the upstream Lua helper.
 
 ### Virtual screens
 
@@ -173,14 +172,14 @@ Coordinates are in output space. `fake_add` emits `added` and `list` immediately
 | `primary_changed` | `s` | Primary screen changed |
 | `property::geometry` | `s, old_geometry` | Screen geometry changed |
 | `property::workarea` | `s, old_workarea` | Workarea changed (panel added/removed) |
-| `property::scale` | `s` | Output scale changed <SomewmOnly /> |
+| `property::scale` <SomewmOnly /> | `s` | Output scale changed |
 | `property::outputs` | `s` | Output metadata changed |
 | `property::index` | `s` | Screen index changed |
-| `property::inspector` | `s` | Inspector visibility changed |
+| `property::inspector` <SomewmOnly /> | `s` | Inspector visibility changed |
 
 Compositor-generated geometry and scale notifications are queued. Clay updates the workarea after layout and queues `property::workarea`. See [signal dispatch](signals.md#dispatch).
 
-### Example: React to Scale Changes
+### Example: react to scale changes
 
 ```lua
 screen.connect_signal("property::scale", function(s)
@@ -188,33 +187,33 @@ screen.connect_signal("property::scale", function(s)
 end)
 ```
 
-### Example: Handle Monitor Hotplug
+### Example: handle monitor hotplug
 
 Use [multi-monitor configuration](../guides/multi-monitor.md) to create tags and bars in `request::desktop_decoration`. Adding a second tag-creation handler to the default config creates duplicate tags.
 
-## Common Patterns
+## Common patterns
 
-### Auto-Scale Based on Resolution
+### Auto-scale based on resolution
 
 `screen.geometry` is already scaled. For automatic scaling, use output modes or connector names as described in [fractional scaling](../guides/fractional-scaling.md).
 
-### Get Screen Under Mouse
+### Get screen under mouse
 
 ```lua
 local s = mouse.screen
 ```
 
-### Find Screen by Output Name
+### Find screen by output name
 
 ```lua
 local o = output.get_by_name("HDMI-A-1")
 local s = o and o.screen
 ```
 
-## See Also
+## See also
 
-- [Fractional Scaling Guide](/docs/next/guides/fractional-scaling) - Configure HiDPI displays
-- [Multi-Monitor Setup](/docs/next/guides/multi-monitor) - Per-screen configuration
-- [Tag Persistence](/docs/next/concepts/tag-persistence) - How tags survive monitor hotplug
-- [Display Scaling Concepts](/docs/next/concepts/display-scaling) - How scaling works
-- [Object Model](/docs/next/concepts/object-model) - How screens relate to tags and clients
+- [Fractional Scaling Guide](../guides/fractional-scaling.md) - Configure HiDPI displays
+- [Multi-Monitor Setup](../guides/multi-monitor.md) - Per-screen configuration
+- [Tag Persistence](../concepts/tag-persistence.md) - How tags survive monitor hotplug
+- [Display Scaling Concepts](../concepts/display-scaling.md) - How scaling works
+- [Object Model](../concepts/object-model.md) - How screens relate to tags and clients

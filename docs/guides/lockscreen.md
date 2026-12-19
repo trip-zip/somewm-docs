@@ -1,5 +1,4 @@
 ---
-sidebar_position: 9
 title: Set up the lock screen
 description: Set up and customize session locking, idle timeouts, and DPMS
 ---
@@ -8,19 +7,21 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Set up the lock screen <SomewmOnly />
 
-Initialise the bundled lockscreen after `beautiful.init()` in `rc.lua`. The default config already does this:
+Initialize the bundled lockscreen after `beautiful.init()` in `rc.lua` (the default config already does this):
 
 ```lua
 require("lockscreen").init()
 ```
 
+The built-in lock verifies passwords through PAM's `login` service. Before locking a live session for the first time, test your lockscreen in a [nested session](testing-with-nested-compositor.md) or verify that `awesome.authenticate()` succeeds on your system.
+
 With the default bindings, **Mod4+Shift+Escape** locks the session. Enter your password and press Return to unlock.
 
-## Customizing Colors and Fonts
+## Customizing colors and fonts
 
 <span id="appearance-and-placement" />
 
-Add settings to your theme before initialisation:
+Add settings to your theme before initialization:
 
 ```lua
 theme.lockscreen_bg_color = "#000000"
@@ -48,7 +49,7 @@ require("lockscreen").init {
 
 Without `lock_screen`, the interactive UI uses `screen.primary`. The option also accepts a screen object.
 
-## Setting Up Idle Timeouts
+## Setting up idle timeouts
 
 <span id="idle-dpms-suspend" />
 
@@ -72,7 +73,7 @@ awesome.clear_idle_timeout("dpms")
 awesome.clear_all_idle_timeouts()
 ```
 
-## Inhibiting Idle
+## Inhibiting idle
 
 `awesome.idle_inhibit` suppresses idle timeouts requested through Lua. Active Wayland protocol inhibitors can also suppress them. `awesome.idle_inhibited` reports their combined effect.
 
@@ -103,15 +104,15 @@ awesome.connect_signal("property::idle_inhibited", update_idle_widget)
 
 Add `idle_widget` to the existing bar. Inspect `awesome.inhibitors` for protocol-inhibitor details.
 
-## Locking from the Command Line
+## Locking from the command line
 
 ```bash
 somewm-client lock
 ```
 
-The bundled lockscreen must already be initialised. `awesome.lock()` returns true on success or when already Lua-locked. It returns false if no lock surface is registered or an external lock client is active.
+The bundled lockscreen must already be initialized. `awesome.lock()` returns true on success or when already Lua-locked. It returns false if no lock surface is registered or an external lock client is active.
 
-## Locking on Suspend
+## Locking on suspend
 
 ```lua
 awesome.connect_signal("logind::prepare_sleep", function(going_to_sleep)
@@ -121,7 +122,7 @@ end)
 
 Test suspend and resume on your machine after configuring this handler.
 
-## Building a Custom Lockscreen
+## Building a custom lockscreen
 
 <span id="a-custom-lock-ui" />
 
@@ -129,7 +130,7 @@ Use the bundled `lockscreen` module as the implementation example. A complete re
 
 The [lock API](../reference/lock.md) documents those operations. Lua lock surfaces are part of the trusted configuration. Destroying them or rebuilding the Lua state during reload releases the built-in lock, so do not reload while relying on it to secure the session.
 
-## Using an External Lock Client
+## Using an external lock client
 
 SomeWM also supports `ext-session-lock-v1` clients:
 
@@ -143,12 +144,12 @@ Only one locking mechanism can be active at a time. An active external locker bl
 
 <span id="when-it-does-not-lock" />
 
-- **Lock does not activate:** initialise the module once and inspect `awesome.locked` and `awesome.lock_mechanism`.
+- **Lock does not activate:** initialize the module once and inspect `awesome.locked` and `awesome.lock_mechanism`.
 - **Authentication fails:** the built-in lock uses PAM's `login` service. Inspect its authentication log and configuration.
-- **Displays remain off:** inspect `awesome.dpms_state` and try `somewm-client eval "awesome.dpms_on()"`.
+- **Displays remain off:** inspect `awesome.dpms_state` and run `somewm-client dpms on`.
 - **Idle timeouts do not fire:** inspect `awesome.idle_inhibit`, `awesome.idle_inhibited` and `awesome.idle_timeouts`.
 
-## See Also
+## See also
 
 - [Lock, Idle and DPMS API](../reference/lock.md)
 - [Default Lockscreen Module](../reference/lockscreen.md)

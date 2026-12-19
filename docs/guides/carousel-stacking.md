@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2.9
 title: "Carousel: stack windows in a column"
 description: Stack, split, and rearrange windows across carousel columns
 ---
@@ -8,30 +7,30 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Carousel: stack windows in a column <SomewmOnly />
 
-Group windows into columns or move them between columns using the operations below. They act on the focused client and require carousel on the focused screen.
+Group windows into columns or move them between columns using the operations below. They act on the focused client and require `awful.layout.suit.carousel` to be active on the focused screen (see [Try the carousel layout](../tutorials/carousel.md)).
 
-## Consume: Pull a Window In
+## Consume: pull a window in
 
-`consume_window(dir)` takes the first window from a neighbouring column and appends it below the focused column's existing windows. It removes the neighbour if that column becomes empty.
+`consume_window(dir)` takes the first window from a neighboring column and appends it below the focused column's existing windows. It removes the neighbor if that column becomes empty.
 
 Direction `-1` means left and `1` means right. For the vertical variant, they mean up and down, and windows within a row sit side by side.
 
-## Push: Consume or Expel
+## Push: consume or expel
 
 `push_window(dir)` moves the focused window:
 
-- If it is alone, it joins the neighbouring column in that direction. With no neighbour, nothing happens.
+- If it is alone, it joins the neighboring column in that direction. With no neighbor, nothing happens.
 - If it shares a column, it moves into a new column in that direction. The new column inherits its width.
 
-## Expel: Split into a New Column
+## Expel: split into a new column
 
 `expel_window()` moves the focused window into a new column after the current one, retaining its width. A window already alone stays where it is.
 
-## Reorder Columns
+## Reorder columns
 
-`move_column(dir)` swaps the focused column with its neighbour. Focus stays on the moved column, and the viewport follows it.
+`move_column(dir)` swaps the focused column with its neighbor. Focus stays on the moved column, and the viewport follows it.
 
-## Register Keybindings
+## Register keybindings
 
 This example uses arrow keys to avoid the default master-width bindings on `h` and `l`:
 
@@ -61,7 +60,7 @@ awful.keyboard.append_global_keybindings({
 })
 ```
 
-## See Also
+## See also
 
 - [Carousel API](../reference/awful/carousel.md)
 - [Column Widths](carousel-column-widths.md)

@@ -1,9 +1,11 @@
 ---
-title: Customise the systray
+title: Customize the systray
 description: Systray effects with screenshots and complete configuration examples.
 ---
 
-# Customise the systray
+import SomewmOnly from '@site/src/components/SomewmOnly'
+
+# Customize the systray <SomewmOnly />
 
 Each example configures the shared `wibox.widget.systray` widget independently. Theme settings go after `beautiful.init(...)` in `rc.lua`.
 
@@ -40,7 +42,7 @@ beautiful.systray_hover_bg = "#458588"
 wibox.widget.systray.set_base_size(16)
 ```
 
-Both screenshots show the live 2.1.1 tray at 2× size.
+Both screenshots show the live tray at 2x size.
 
 ## Attention highlight
 
@@ -61,9 +63,11 @@ beautiful.systray_urgent_bg = "#cc241d"
 wibox.widget.systray.set_base_size(16)
 ```
 
-The application controls its status. Captured on 2.1.1 with a temporary StatusNotifierItem reporting `Active`, then `NeedsAttention`.
+The application controls its status.
 
-## A different colour for one application
+## A different color for one application {#a-different-color-for-one-application}
+
+<span id="a-different-colour-for-one-application" />
 
 Discord gets a teal hover background and a red background when it reports `NeedsAttention`.
 

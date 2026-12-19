@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: Write client rules
 description: Control where windows appear and how they behave
 ---
@@ -8,7 +7,7 @@ description: Control where windows appear and how they behave
 
 Add rules inside the existing `ruled.client` `request::rules` handler in `rc.lua`. Rules set properties when a window is managed. They do not continuously enforce those properties afterward.
 
-## Find a Window's Identity
+## Find a window's identity
 
 <span id="find-a-windows-class" />
 
@@ -21,7 +20,7 @@ somewm-client client info focused
 
 Use the reported `class`, `instance`, `name` or `type`. Values can differ between application builds and between native Wayland and XWayland windows. Matching is case-sensitive, and string values support Lua patterns.
 
-## Place a Window on a Specific Tag
+## Place a window on a specific tag
 
 This rule sends Firefox to an existing tag named `web`:
 
@@ -39,7 +38,7 @@ When adding this to the default config, put the `append_rule` call in its existi
 
 For a specific screen, add `screen = 2` alongside `tag = "web"`. That screen and tag must exist when the rule runs.
 
-## Make a Window Float
+## Make a window float
 
 The remaining `append_rule` examples belong in the same handler:
 
@@ -57,7 +56,7 @@ ruled.client.append_rule {
 
 For dialogs regardless of application, use `rule = { type = "dialog" }`.
 
-## Set Window Properties
+## Set window properties
 
 <span id="properties" />
 
@@ -75,7 +74,7 @@ ruled.client.append_rule {
 }
 ```
 
-## Match Multiple Conditions
+## Match multiple conditions
 
 <span id="matching" />
 
@@ -103,7 +102,7 @@ ruled.client.append_rule {
 }
 ```
 
-## Set Defaults for All Windows
+## Set defaults for all windows
 
 <span id="a-complete-set" />
 
@@ -124,7 +123,7 @@ ruled.client.append_rule {
 
 Rules are matched before their collected properties are applied. A later condition cannot depend on a property that an earlier rule is about to set.
 
-## Using Callbacks
+## Using callbacks
 
 Use a callback for operations that are not property assignments. For example, add this callback to your existing default rule to move newly managed clients to the end of the tiling order:
 
@@ -143,21 +142,22 @@ See [Master and Stack](../concepts/master-and-stack.md) for how client order aff
 
 <span id="when-a-rule-does-not-match" />
 
-### Rule Isn't Matching
+### Rule isn't matching
 
-Check the actual identity with `client info`. Anchor patterns with `^` and `$` for an exact match. Rule evaluation happens at management time. If an application changes its identity later, handle that property's signal explicitly rather than expecting the rule to run again.
+Check the actual identity with `client info`. Anchor patterns with `^` and `$` for an exact match. Rule evaluation happens at management time. If an application changes its identity later, handle that property's signal explicitly ([React to client lifecycle](react-to-client-lifecycle.md)) rather than expecting the rule to run again.
 
-### Rule Applies to Wrong Windows
+### Rule applies to wrong windows
 
 Add conditions within `rule`, such as `class = "^firefox$", type = "normal"`. Do not combine `rule` and `rule_any` when both conditions must hold.
 
-### Properties Being Overridden
+### Properties being overridden
 
 Check later rules and signal handlers that assign the same property. Reopen a window when testing a rule intended for newly managed clients.
 
-## See Also
+## See also
 
-- [Notifications](notifications.md)
-- [Multi-Monitor Setup](multi-monitor.md)
-- [Shadows](shadows.md)
-- [AwesomeWM Rule API](https://awesomewm.org/doc/api/libraries/ruled.client.html)
+- [React to client lifecycle](react-to-client-lifecycle.md)
+- [Configure notifications](notifications.md)
+- [Set up multiple monitors](multi-monitor.md)
+- [Add shadows](shadows.md)
+- [AwesomeWM Rule API](https://awesomewm.org/apidoc/declarative_rules/ruled.client.html)

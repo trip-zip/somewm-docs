@@ -27,21 +27,32 @@ The [compatibility page](./deviations.md) lists what SomeWM removes, adds and ch
 | [output](./output.md) | The physical connector behind a screen |
 | [layer_surface](./layer_surface/index.md) | External panels and launchers using layer shell |
 
-## Everything else
+## Visuals and behavior
 
 | Page | Covers |
 | --- | --- |
-| [All keysyms](./key-names-all.md) | Every key name SomeWM accepts |
-| [Anatomy of rc.lua](./rc-lua-anatomy.md) | A map of the default config, section by section |
 | [Animation](./animation.md) | Configuration locations, properties, effects, defaults and limits |
-| [AwesomeWM compatibility](./deviations.md) | Removed, added and changed behavior |
-| [Default keybindings](./default-keybindings.md) | Every shortcut in the default config |
-| [Key names](./key-names.md) | Modifiers and the common key names |
-| [Lock, idle and DPMS](./lock.md) | Session locking and display power |
-| [Lockscreen module](./lockscreen.md) | The bundled lock screen module |
 | [Client corners](./client-corners.md) | Frame shapes and independent content radii |
 | [Shadows](./shadows.md) | Shadow properties on clients and wiboxes |
+| [Tag persistence](./tag-persistence.md) | Saved tag state and its signals |
+
+## Input and configuration
+
+| Page | Covers |
+| --- | --- |
+| [Anatomy of rc.lua](./rc-lua-anatomy.md) | A map of the default config, section by section |
+| [Default keybindings](./default-keybindings.md) | Every shortcut in the default config |
+| [Key names](./key-names.md) | Modifiers and the common key names |
+| [All keysyms](./key-names-all.md) | Every key name SomeWM accepts |
+
+## Session and platform
+
+| Page | Covers |
+| --- | --- |
+| [Lock, idle and DPMS](./lock.md) | Session locking and display power |
+| [Lockscreen module](./lockscreen.md) | The bundled lock screen module |
 | [Signals](./signals.md) | Every signal by object, with its arguments |
 | [somewm-client](./somewm-client.md) | Every IPC command |
-| [Tag persistence](./tag-persistence.md) | Saved tag state and its signals |
+| [Memory](./memory.md) | Compositor and Lua memory statistics (`somewm.memory.stats`) |
 | [Wayland protocols](./wayland-protocols.md) | Protocols and versions SomeWM advertises |
+| [AwesomeWM compatibility](./deviations.md) | Removed, added and changed behavior |

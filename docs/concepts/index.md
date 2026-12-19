@@ -18,15 +18,15 @@ Concept pages explain how a part of SomeWM works and the reasons behind it. None
 
 ## Layout and rendering
 
-In order; each builds on the one before.
+Start with How SomeWM draws, then read in order or jump directly to the layer you need.
 
 | Page | Explains |
 | --- | --- |
 | [How SomeWM draws](how-somewm-draws.md) | From a property change to pixels |
 | [How widgets are laid out](widgets-in-the-tree.md) | What a widget declares, and why an old `draw` widget disappears |
-| [Clients and layouts in the same tree](clients-in-the-tree.md) | Window frames and titlebars as part of the layout |
-| [Reading the tree](reading-the-tree.md) | Finding which rule gave a widget its size |
 | [Scene graph](scene-graph.md) | Drawing order: bands and client stacking |
+| [Clients and layouts in the same tree](clients-in-the-tree.md) | Window frames and titlebars as part of the layout |
+| [Reading the tree](reading-the-tree.md) | Inspecting live solved boxes with `somewm-client clay tree` |
 
 ## Windows and tags
 

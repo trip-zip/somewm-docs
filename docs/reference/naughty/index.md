@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: naughty
 description: Notification system
 ---
@@ -25,7 +24,7 @@ Notifications use the standard D-Bus service on Wayland. The widget and rule API
 | `naughty.action` | Notification action (clickable button) |
 | `ruled.notification` | Rule-based notification configuration |
 
-## Display Handler
+## Display handler
 
 <span id="naughtynotification" />
 
@@ -62,8 +61,8 @@ naughty.notification {
 | `position` | string | `"top_right"` | Screen position (see [Positions](#positions)) |
 | `icon` | string | `nil` | Path to icon image |
 | `icon_size` | number | `nil` | Icon size in pixels |
-| `bg` | string | theme default | Background colour |
-| `fg` | string | theme default | Foreground colour |
+| `bg` | string | theme default | Background color |
+| `fg` | string | theme default | Foreground color |
 | `actions` | table | `{}` | List of `naughty.action` objects |
 | `ignore_suspend` | boolean | `false` | Show even when notifications are suspended |
 | `category` | string | `nil` | Notification category (e.g., `"email.arrived"`) |
@@ -113,15 +112,15 @@ naughty.config.spacing = 4  -- Gap between stacked notifications
 | Value | Location |
 |-------|----------|
 | `"top_left"` | Top-left corner |
-| `"top_middle"` | Top centre |
+| `"top_middle"` | Top center |
 | `"top_right"` | Top-right corner (default) |
 | `"bottom_left"` | Bottom-left corner |
-| `"bottom_middle"` | Bottom centre |
+| `"bottom_middle"` | Bottom center |
 | `"bottom_right"` | Bottom-right corner |
 
-## Urgency Presets
+## Urgency presets
 
-Legacy D-Bus notifications use `naughty.config.presets` by urgency. Connecting `ruled.notification`’s `request::rules` handler replaces this preset matching with rules. Use the [notification rules](#notification-rules) below in a modern config.
+Legacy D-Bus notifications use `naughty.config.presets` by urgency. Connecting `ruled.notification`'s `request::rules` handler replaces this preset matching with rules. Use the [notification rules](#notification-rules) below in a modern config.
 
 | Preset | Default Timeout | Description |
 |--------|----------------|-------------|
@@ -137,7 +136,7 @@ naughty.config.presets.critical.fg = "#ffffff"
 naughty.config.presets.critical.timeout = 0
 ```
 
-## Notification Rules
+## Notification rules
 
 `ruled.notification` applies properties to notifications matching specified criteria.
 
@@ -152,7 +151,7 @@ ruled.notification.connect_signal("request::rules", function()
 end)
 ```
 
-### Rule Matching Fields
+### Rule matching fields
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -174,7 +173,7 @@ ruled.notification.append_rule {
 }
 ```
 
-### Rule Settable Properties
+### Rule settable properties
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -185,8 +184,8 @@ ruled.notification.append_rule {
 | `screen` | screen | Target screen |
 | `ignore_suspend` | boolean | Show even when suspended |
 | `ignore` | boolean | Completely ignore this notification |
-| `bg` | string | Background colour |
-| `fg` | string | Foreground colour |
+| `bg` | string | Background color |
+| `fg` | string | Foreground color |
 | `icon` | string | Icon path |
 | `icon_size` | number | Icon size in pixels |
 
@@ -227,7 +226,7 @@ These functions are absent in 2.1. Calling one raises a Lua error.
 
 ## Signals
 
-### Notification Lifecycle
+### Notification lifecycle
 
 | Signal | Arguments | Description |
 |--------|-----------|-------------|
@@ -236,7 +235,7 @@ These functions are absent in 2.1. Calling one raises a Lua error.
 | `added` | `n` | Notification created |
 | `destroyed` | `n, reason` | Notification dismissed or expired |
 
-### Notification Object Signals
+### Notification object signals
 
 | Signal | Arguments | Description |
 |--------|-----------|-------------|
@@ -245,17 +244,17 @@ These functions are absent in 2.1. Calling one raises a Lua error.
 | `property::message` | `n` | Message changed |
 | `property::urgency` | `n` | Urgency changed |
 
-## Theme Variables
+## Theme variables
 
-Notifications are styled via `beautiful` variables. See [Theme Variables: Notifications](/docs/next/reference/beautiful/theme-variables#notifications) for the full list.
+Notifications are styled via `beautiful` variables. See [Theme Variables: Notifications](../beautiful/theme-variables.md#notifications) for the full list.
 
 Key variables:
 
 | Variable | Description |
 |----------|-------------|
-| `notification_bg` | Background colour |
-| `notification_fg` | Foreground colour |
-| `notification_border_color` | Border colour |
+| `notification_bg` | Background color |
+| `notification_fg` | Foreground color |
+| `notification_border_color` | Border color |
 | `notification_border_width` | Border width in pixels |
 | `notification_width` | Default width |
 | `notification_max_width` | Maximum width |
@@ -264,8 +263,8 @@ Key variables:
 | `notification_font` | Font |
 | `notification_shape` | Shape function |
 
-## See Also
+## See also
 
-- **[Notifications Guide](/docs/next/guides/notifications)** - Practical configuration tasks
-- **[Theme Variables](/docs/next/reference/beautiful/theme-variables)** - All theme variables including notifications
+- **[Notifications Guide](../../guides/notifications.md)** - Practical configuration tasks
+- **[Theme Variables](../beautiful/theme-variables.md)** - All theme variables including notifications
 - **[naughty (AwesomeWM docs)](https://awesomewm.org/apidoc/libraries/naughty.html)** - Upstream API reference

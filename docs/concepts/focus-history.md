@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Focus history
 description: How recent focus and client eligibility determine focus restoration.
 ---
@@ -8,7 +7,7 @@ description: How recent focus and client eligibility determine focus restoration
 
 <span id="one-restoration-path" />
 
-`awful.client.focus.history` records clients in most-recently-focused order. A delivered `focus` signal moves its client to the front. Closing a client removes it. There is no fixed history length.
+`awful.client.focus.history` keeps an unbounded list of clients ordered by most recent focus: each delivered `focus` signal moves its client to the front, and closing a client removes it.
 
 Assuming A, B and C remain visible and focusable on one screen, and each focus event has been delivered:
 
@@ -18,7 +17,7 @@ Assuming A, B and C remain visible and focusable on one screen, and each focus e
 | Close C | B, A |
 | Close B | A |
 
-The history and [visual stack](client-stack.md) are independent. Focusing updates history without explicitly raising. Raising changes the stack without changing history.
+Focus history is independent of the [visual stack](client-stack.md): focusing updates history without raising the client, and `c:raise()` reorders the stack without updating history.
 
 ## Signal timing
 

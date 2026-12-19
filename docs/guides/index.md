@@ -15,7 +15,7 @@ Each guide solves one task on a configuration that already works. It gives the s
 | [Update widgets from timers and commands](widget-timers.md) | Timers, shell commands and signals as sources of change |
 | [Put a PNG texture on your wibar](wibar-background-image.md) | A background image at the bar's size |
 | [Configure notifications](notifications.md) | Position, timeout, look and rules for naughty |
-| [Customise the systray](customise-systray.md) | Per-application styles, hover and attention backgrounds, and badges |
+| [Customize the systray](customise-systray.md) | Per-application styles, hover and attention backgrounds, and badges |
 | [Animate clients, popups and widgets](animation.md) | Entrance, exit and property animations |
 
 ## Windows and layouts
@@ -25,7 +25,7 @@ Each guide solves one task on a configuration that already works. It gives the s
 | [Write client rules](client-rules.md) | Where windows open and how they behave |
 | [Control where focus goes](focus.md) | Recent windows, fallback on close, utility windows |
 | [React to client lifecycle](react-to-client-lifecycle.md) | Code on open, focus, state change and close |
-| [Round client corners](rounded-corners.md) | A radius by rule, without the square border |
+| [Round client corners](rounded-corners.md) | Round frames with `shape`, or round client content independently (2.2) |
 | [Add shadows](shadows.md) | Compositor shadows on windows and wiboxes |
 | [Write a client layout](custom-layouts.md) | Your own tiling layout |
 | [Carousel: set column widths](carousel-column-widths.md) | Resize and cycle column widths |
@@ -39,7 +39,7 @@ Each guide solves one task on a configuration that already works. It gives the s
 | --- | --- |
 | [Organize keybindings](keybinding-patterns.md) | Media keys, tag groups, mouse bindings, modules |
 | [Switch keyboard layouts](keyboard-layouts.md) | Several layouts and a switch key |
-| [Configure input devices](input-devices.md) | Pointer and keyboard settings at runtime |
+| [Configure input devices](input-devices.md) | Pointer, touchpad, keyboard, and cursor theme settings at runtime |
 
 ## Displays
 

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Client stacking
 description: How visual stacking differs from focus and tiling order.
 ---

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5
 title: Tag persistence
 description: Signals and state structure for tag save/restore across hotplug
 ---
@@ -37,7 +36,7 @@ Fired when a new screen is created and needs tags and wibars.
 
 The default handler checks for saved state matching `s.output.name`. If found, it restores saved tags. Otherwise, it creates the five default tags: `dev`, `web`, `chat`, `files`, and `media`.
 
-## Saved State Structure
+## Saved state structure
 
 Each tag is saved as a table with these fields:
 
@@ -51,24 +50,24 @@ Each tag is saved as a table with these fields:
 | `gap` | number | Spacing between tiled clients in pixels |
 | `clients` | table | Array of client objects that were on this tag |
 
-`awful.permissions.saved_tags[connector_name]` is an array of these records, in save order. For example, `awful.permissions.saved_tags["HDMI-A-1"]` holds the disconnected HDMI output’s tags.
+`awful.permissions.saved_tags[connector_name]` is an array of these records, in save order. For example, `awful.permissions.saved_tags["HDMI-A-1"]` holds the disconnected HDMI output's tags.
 
-## Restore Behavior
+## Restore behavior
 
 The restore handler uses a two-pass approach so that clients on multiple tags keep their full tag list:
 
 1. **Pass 1:** For each saved tag entry, `awful.tag.add()` creates the tag with the saved properties. Valid clients are collected into a per-client tag list.
 2. **Pass 2:** Each client is moved to the screen once via `c:move_to_screen(s)`, then assigned all its tags at once via `c:tags(tags)`.
 
-The connector’s saved state is cleared during restoration. Restored memberships replace the client’s current tags, including changes made while the output was disconnected. `column_count` and other properties absent from the saved record are not restored.
+The connector's saved state is cleared during restoration. Restored memberships replace the client's current tags, including changes made while the output was disconnected. `column_count` and other properties absent from the saved record are not restored.
 
-## Default Implementation
+## Default implementation
 
 `awful.permissions.tag_screen` saves tags on `request::screen`. The `request::desktop_decoration` handler in the default `somewmrc.lua` restores them before creating the wibar. A custom config must supply the restore handler.
 
 See [Tag persistence](../guides/tag-persistence.md) for the complete save and restore code.
 
-## Related Properties
+## Related properties
 
 The default key is `output.name`. A custom handler can use other identifiers:
 
@@ -79,12 +78,12 @@ The default key is `output.name`. A custom handler can use other identifiers:
 | `output.model` | string or nil | Monitor model |
 | `output.serial` | string or nil | Monitor serial number |
 
-See the [output reference](/docs/next/reference/output) for the full property list.
+See the [output reference](./output.md) for the full property list.
 
-## See Also
+## See also
 
-- **[Tag Persistence Concepts](/docs/next/concepts/tag-persistence)** - Why this feature exists and its limitations
-- **[Tag Persistence Guide](/docs/next/guides/tag-persistence)** - Customize save/restore behavior
-- **[Multi-Monitor Setup](/docs/next/guides/multi-monitor)** - General multi-monitor configuration
-- **[screen Reference](/docs/next/reference/screen)** - Screen object API
-- **[Signals Reference](/docs/next/reference/signals)** - All signal types
+- **[Tag Persistence Concepts](../concepts/tag-persistence.md)** - Why this feature exists and its limitations
+- **[Tag Persistence Guide](../guides/tag-persistence.md)** - Customize save/restore behavior
+- **[Multi-Monitor Setup](../guides/multi-monitor.md)** - General multi-monitor configuration
+- **[screen Reference](./screen.md)** - Screen object API
+- **[Signals Reference](./signals.md)** - All signal types

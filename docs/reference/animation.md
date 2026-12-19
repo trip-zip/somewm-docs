@@ -12,11 +12,11 @@ SomeWM animates client geometry, panel visibility and selected widget properties
 | Object | Setting | What it does |
 | --- | --- | --- |
 | Wibox, popup or wibar | [`panel.animation.visible`](#wiboxes-popups-and-wibars) | Animates the panel's frame when it appears, disappears, moves or resizes. |
-| Widget, container or layout | [`widget.animation`](#widgets) | Animates selected property changes, such as a background colour or requested width. |
+| Widget, container or layout | [`widget.animation`](#widgets) | Animates selected property changes, such as a background color or requested width. |
 | Application window | [`c.animation`](#clients) | Animates events such as opening, closing, changing focus or moving between tiled positions. |
 | All objects | [`somewm.animation.enabled`](#global-settings) | Enables or disables animation globally. |
 
-Properties select **what changes**. Effects select **how an object appears or disappears**. Neither sets the target size, position or colour; those values still come from the object's properties and layout.
+Properties select **what changes**. Effects select **how an object appears or disappears**. Neither sets the target size, position or color; those values still come from the object's properties and layout.
 
 For working examples, see [Animate clients, popups and widgets](../guides/animation.md).
 
@@ -58,7 +58,7 @@ On an already drawn wibox, this animates its width from the displayed value to 3
 
 **Additional accepted fields**
 
-| Field | Type | Default | Behaviour on panels |
+| Field | Type | Default | Behavior on panels |
 | --- | --- | --- | --- |
 | `exit_duration` | number | `duration` | No separate timing effect. Exits use `duration`. |
 | `tag_duration` | number | `duration` | No separate timing effect. Tag-departure timing applies only to client declarations. |
@@ -84,16 +84,16 @@ These rows describe each selector used alone. A list combines them; `{ "position
 
 | Value | Animated properties | What it does |
 | --- | --- | --- |
-| `"background"` | Frame background colour | Blends from the old fill colour to the new one. Does not affect a background drawn separately inside the frame. |
-| `"border"` | Border colour and thickness | Blends the outline colour and thickens or thins the outline together. |
-| `"border_color"` | Border colour | Blends from the old outline colour to the new one. Thickness changes apply immediately. |
-| `"border_width"` | Border thickness | Thickens or thins the outline to its new width. Colour changes apply immediately. |
+| `"background"` | Frame background color | Blends from the old fill color to the new one. Does not affect a background drawn separately inside the frame. |
+| `"border"` | Border color and thickness | Blends the outline color and thickens or thins the outline together. |
+| `"border_color"` | Border color | Blends from the old outline color to the new one. Thickness changes apply immediately. |
+| `"border_width"` | Border thickness | Thickens or thins the outline to its new width. Color changes apply immediately. |
 
 Custom shapes restrict these animations; see [Panel limits](#colour-and-border-limits).
 
 **Unsupported values**
 
-| Value | Behaviour |
+| Value | Behavior |
 | --- | --- |
 | `"bg"` | Invalid. Background widgets use [`widget.animation.bg`](#widgets). |
 | `"corner_radius"` | Accepted with a warning. Radius changes are immediate. |
@@ -120,8 +120,8 @@ An explicit `properties` list restricts `grow` to the selected dimensions. Slide
 
 | Property | Limit |
 | --- | --- |
-| Background colour | `"background"` does not animate `panel.bg` when the background is drawn separately from the frame. A background widget can animate its own `bg`. |
-| Border colour and thickness | Custom shape paths change these immediately. Path-shaped panel borders also render nonzero red, green and blue channels at full intensity. For example, `#83a598` renders white. |
+| Background color | `"background"` does not animate `panel.bg` when the background is drawn separately from the frame. A background widget can animate its own `bg`. |
+| Border color and thickness | Custom shape paths change these immediately. Path-shaped panel borders also render nonzero red, green and blue channels at full intensity. For example, `#83a598` renders white. |
 | Width and height | Resizing does not keep the contents at a fixed size. The [viewport example](../guides/animation.md#animate-a-viewport) supplies that constraint. Borders follow the changing frame size, including custom shapes. |
 
 ## Effects {#effects}
@@ -141,7 +141,7 @@ Accepted by panel `enter` and `exit`, client `appear`, `disappear` and `tag`, an
 | --- | --- | --- |
 | `"collapse"` | Same as `"grow"`. | Same as `"grow"`. |
 | `"grow"` | Expands the frame from zero to its target size. | Contracts the frame to zero size. |
-| `"scale"` | Enlarges the entire image from zero around its centre. | Shrinks the image into its centre. |
+| `"scale"` | Enlarges the entire image from zero around its center. | Shrinks the image into its center. |
 | `"scale_bottom"` | Enlarges the image with its bottom edge's midpoint fixed. | Shrinks the image into its bottom edge's midpoint. |
 | `"scale_left"` | Enlarges the image with its left edge's midpoint fixed. | Shrinks the image into its left edge's midpoint. |
 | `"scale_right"` | Enlarges the image with its right edge's midpoint fixed. | Shrinks the image into its right edge's midpoint. |
@@ -160,7 +160,7 @@ Accepted by panel `enter` and `exit`, client `appear`, `disappear` and `tag`, an
 
 **Effect lists**
 
-| Combination | Behaviour |
+| Combination | Behavior |
 | --- | --- |
 | One slide, one size effect and `fade` | Run together with one duration. Any subset is accepted. |
 | Repeated effect | No additional effect. |
@@ -181,8 +181,8 @@ Here `box` is a `wibox.container.background` that has already been drawn. The fi
 
 | Property | Available on | What it does |
 | --- | --- | --- |
-| `bg` | `wibox.container.background` | Blends the solid fill from its previous colour to the newly assigned `bg`. |
-| `border_color` | `wibox.container.background` | Blends the outline from its previous colour to the newly assigned `border_color`. |
+| `bg` | `wibox.container.background` | Blends the solid fill from its previous color to the newly assigned `bg`. |
+| `border_color` | `wibox.container.background` | Blends the outline from its previous color to the newly assigned `border_color`. |
 | `border_width` | `wibox.container.background` | Thickens or thins the outline to the newly assigned `border_width`. |
 | `forced_height` | Supported widgets, containers and layouts | Expands or contracts the widget vertically when its requested height changes, subject to the surrounding layout's sizing rules. |
 | `forced_width` | Supported widgets, containers and layouts | Expands or contracts the widget horizontally when its requested width changes, subject to the surrounding layout's sizing rules. |
@@ -190,7 +190,7 @@ Here `box` is a `wibox.container.background` that has already been drawn. The fi
 
 ### Widget limits
 
-| Condition | Behaviour |
+| Condition | Behavior |
 | --- | --- |
 | First appearance | Immediate. Animation applies to later changes. |
 | Multiple properties drawn as one item | All use the longest configured duration, including properties assigned `0`. A progressbar or slider's fill can have a separate duration. |
@@ -218,16 +218,16 @@ Applies to application windows. Also accepted as `animation` in a client rule's 
 c.animation = { layout = 0.15, focus = 0.1 }
 ```
 
-This client moves and resizes over 0.15 seconds when its layout changes. Focus border colours blend over 0.1 seconds if the configuration changes them.
+This client moves and resizes over 0.15 seconds when its layout changes. Focus border colors blend over 0.1 seconds if the configuration changes them.
 
 | Event | Accepted value | Description |
 | --- | --- | --- |
 | `appear` | Duration, effect, effect list or `false` | First appearance. Requires an effect to animate. |
 | `disappear` | Duration, effect, effect list or `false` | Closing. Requires an effect to animate. The remaining frame, including the border and titlebars, can animate. The client content disappears on the first frame. |
 | `floating` | Duration | Moves and resizes the window to its new geometry when switching between floating and tiled states. |
-| `focus` | Duration | Focus changes. Animates border colour if the configuration changes it. |
+| `focus` | Duration | Focus changes. Animates border color if the configuration changes it. |
 | `layout` | Duration | Moves and resizes tiled windows into their new positions, including tiled resizing and carousel scrolling. |
-| `maximize` | Duration | Moves and resizes the window when entering or leaving maximised or fullscreen states. |
+| `maximize` | Duration | Moves and resizes the window when entering or leaving maximized or fullscreen states. |
 | `tag` | Duration, effect, effect list or `false` | Visibility changes on tag/view changes. Default effect is `grow`. |
 
 **Values for `appear`, `disappear` and `tag`**
@@ -244,19 +244,19 @@ Nested tables such as `appear = { duration = 0.3 }` are invalid. Simultaneous ge
 
 Fields on the table returned by `theme.lua`, or on `beautiful` after loading the theme. Apply to clients, not panels or widgets.
 
-| Variable | Type | Default | What it does |
+| Variable | Type | Default | Scope |
 | --- | --- | --- | --- |
-| `animation_appear` | string or nonempty list | Unset | Selects how a new window appears, such as fading in or sliding in from an edge. |
-| `animation_appear_duration` | number | Unset | Sets how many seconds the appearance effect takes. Requires an appearance effect. |
-| `animation_disappear` | string or nonempty list | Unset | Selects how a closing window's remaining frame disappears. |
-| `animation_disappear_duration` | number | Unset | Sets how many seconds the disappearance effect takes. Requires a disappearance effect. |
-| `animation_duration` | number | Unset | Supplies a duration in seconds for client events without a more specific duration. |
-| `animation_floating_duration` | number | Unset | Sets how long the window moves and resizes when switching between floating and tiled states. |
-| `animation_focus_duration` | number | Unset | Sets how long the border blends to its new colour when focus changes. |
-| `animation_layout_duration` | number | Unset | Sets how long tiled windows move and resize after a layout change or carousel scroll. |
-| `animation_maximize_duration` | number | Unset | Sets how long the window moves and resizes when entering or leaving maximised or fullscreen states. |
-| `animation_tag` | string or nonempty list | `"grow"` | Selects how windows enter and leave the view when switching tags. |
-| `animation_tag_duration` | number | Unset | Sets how many seconds the tag appearance and disappearance effects take. |
+| `animation_duration` | number (s) | `nil` | Fallback duration for all client events. |
+| `animation_appear` | string or nonempty list | `nil` | Entrance [effect](#effects) for newly managed clients. |
+| `animation_appear_duration` | number (s) | `nil` | Duration for `appear` (requires an appear effect). |
+| `animation_disappear` | string or nonempty list | `nil` | Exit [effect](#effects) for a closing client's frame. |
+| `animation_disappear_duration` | number (s) | `nil` | Duration for `disappear` (requires a disappear effect). |
+| `animation_floating_duration` | number (s) | `nil` | Geometry transition when toggling `floating`. |
+| `animation_focus_duration` | number (s) | `nil` | Border color transition on focus change. |
+| `animation_layout_duration` | number (s) | `nil` | Geometry transition for tiled rearrangements and carousel scroll. |
+| `animation_maximize_duration` | number (s) | `nil` | Geometry transition when toggling `maximized` or `fullscreen`. |
+| `animation_tag` | string or nonempty list | `"grow"` | Visibility [effect](#effects) on tag/view switches. |
+| `animation_tag_duration` | number (s) | `nil` | Duration for `tag` transitions. |
 
 All durations are in seconds. An unset duration uses the next fallback below; an effect alone does not enable animation.
 
@@ -282,7 +282,7 @@ Requiring the deprecated `somewm.layout_animation` module sets `layout_duration`
 
 ## Assignment and disabling {#updating-and-disabling-policies}
 
-| Assignment | Behaviour |
+| Assignment | Behavior |
 | --- | --- |
 | `object.animation = table` | Copies and applies valid settings. Emits `property::animation` and requests an update. |
 | `object.animation = false` | Disables the object and all widgets inside it, including a client's titlebar widgets. |
@@ -295,7 +295,7 @@ Reading a valid `.animation` settings table returns a copy. Changing that copy h
 
 Available on an element in a [custom widget or client-layout description](../guides/custom-widgets.md). Accepts the same [fields](#transition-fields), [properties](#transition-property-selectors) and [effects](#effects) as `panel.animation.visible`.
 
-| Setting or condition | Behaviour |
+| Setting or condition | Behavior |
 | --- | --- |
 | Changes to `w`, `h`, `bg` and other selected fields | Supply new values for that element's animation. |
 | Element identity | Must remain stable between descriptions to animate the same element. |

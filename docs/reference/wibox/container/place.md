@@ -14,23 +14,9 @@ Puts a child that is smaller than the container at one of nine positions, or str
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-place.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-place.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is an 80 by 24 block in a place container with one property set.
+<WidgetSource file="container-place.lua" summary="Every row is an 80 by 24 block in a place container with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-place.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

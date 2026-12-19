@@ -1,15 +1,11 @@
 ---
-sidebar_position: 6
 title: Session locking
-description: Built-in and external session locks, input routing and failure behaviour.
+description: Built-in and external session locks, input routing and failure behavior.
 ---
 
 import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Session locking <SomewmOnly />
-
-<span id="what-c-guarantees" />
-<span id="idle-and-dpms" />
 
 SomeWM supports a built-in Lua lockscreen and external lockers using `ext-session-lock-v1`. The compositor controls which surfaces are visible and receive input while locked.
 
@@ -17,9 +13,9 @@ SomeWM supports a built-in Lua lockscreen and external lockers using `ext-sessio
 
 A fullscreen application window alone is not a session lock. The compositor must keep ordinary applications from receiving input or appearing over the lock surfaces.
 
-## Two Lock Mechanisms
+## Two lock mechanisms
 
-### Lua Lock API
+### Lua lock API
 
 The `lockscreen` module builds widgets for the clock, password entry and status. It registers an interactive lock surface and cover surfaces for other outputs. `awesome.lock()` activates them, and SomeWM renders them in the lock bands above ordinary desktop content.
 
@@ -33,9 +29,11 @@ An external locker creates protocol lock surfaces and performs its own authentic
 
 Lua locking and an external session lock cannot be active together.
 
-## Lock Enforcement {#security-guarantees}
+## Lock enforcement {#security-guarantees}
 
-| Mechanism | Behaviour |
+<span id="what-c-guarantees" />
+
+| Mechanism | Behavior |
 | --- | --- |
 | Authentication | `awesome.unlock()` requires successful authentication since the latest Lua lock |
 | Input routing | Ordinary client input and compositor shortcuts are blocked while locked |
@@ -44,9 +42,11 @@ Lua locking and an external session lock cannot be active together.
 | Lock surface destruction | Destroying the registered Lua lock surface forces an unlock |
 | Lua reload | Reloading while Lua-locked forces an unlock before rebuilding the UI |
 
-The last two behaviours are recovery paths, not guarantees that the session stays locked after UI failure. They differ from an external lock client's disconnect behaviour.
+The last two behaviors are recovery paths, not guarantees that the session stays locked after UI failure. They differ from an external lock client's disconnect behavior.
 
-## Idle and DPMS Integration
+## Idle and DPMS integration
+
+<span id="idle-and-dpms" />
 
 Named idle timers run callbacks after their configured inactivity period. The configuration chooses whether a callback locks, dims or turns off displays. Locking and DPMS are separate actions, so switching displays off does not by itself lock the session.
 
@@ -58,9 +58,9 @@ SomeWM's lock, idle and DPMS APIs run in the compositor. AwesomeWM configuration
 
 ## Limitations
 
-The built-in UI can be replaced with custom lockscreen widgets, but the registered surfaces must cover the outputs correctly. The compositor does not treat arbitrary Lua configuration as untrusted code. Idle timers are held in memory and must be configured again after the compositor process restarts.
+The built-in UI can be replaced with custom lockscreen widgets, provided the registered surfaces cover every output. Idle timers are held in memory and must be configured again after the compositor process restarts.
 
-## See Also
+## See also
 
 - [Lock, Idle and DPMS Reference](../reference/lock.md)
 - [Default Lockscreen Module](../reference/lockscreen.md)

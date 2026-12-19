@@ -1,5 +1,4 @@
 ---
-sidebar_position: 22
 title: React to client lifecycle
 description: Run code when clients appear, gain focus, change state, or close
 ---
@@ -12,7 +11,7 @@ Use `client.connect_signal` for lifecycle and property changes. Use a rule callb
 
 <span id="a-new-client" />
 
-Add this rule inside your existing `ruled.client` `request::rules` handler to centre floating windows after rule properties have been applied:
+Add this rule inside your existing `ruled.client` `request::rules` handler to center floating windows after rule properties have been applied:
 
 ```lua
 ruled.client.append_rule {
@@ -52,7 +51,7 @@ This assigns the window to a tag. A show/hide toggle needs a separate binding.
 
 <span id="focus" />
 
-For focused and unfocused border colours, set `beautiful.border_color_active` and `beautiful.border_color_normal` in your theme. The default border handler already responds to focus changes.
+For focused and unfocused border colors, set `beautiful.border_color_active` and `beautiful.border_color_normal` in your theme. The default border handler already responds to focus changes.
 
 For another action, connect to `focus` or `unfocus`:
 

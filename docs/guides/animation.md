@@ -1,5 +1,4 @@
 ---
-sidebar_position: 11
 title: Animate clients, popups and widgets
 description: Configure layout, client, popup and widget animations.
 ---
@@ -24,7 +23,7 @@ Animate client layout changes, including resize, tag layout changes and carousel
 theme.animation_layout_duration = 0.15   -- seconds
 ```
 
-`somewm.animation.layout_duration` sets the duration from code. Theme values `animation_layout_duration` and `animation_duration` take precedence. The deprecated `somewm.layout_animation` module sets it to 0.15 when required. A client’s first frame after enabling it or reloading does not animate. Appearance and disappearance use separate triggers below.
+`somewm.animation.layout_duration` sets the duration from code. Theme values `animation_layout_duration` and `animation_duration` take precedence. The deprecated `somewm.layout_animation` module sets it to 0.15 when required. A client's first frame after enabling it or reloading does not animate. Appearance and disappearance use separate triggers below.
 
 <AnimationDemo name="layout" title="Layout resize and swap">
   Tiled windows ease into their new geometry when the master width changes and when the windows swap places.
@@ -32,58 +31,20 @@ theme.animation_layout_duration = 0.15   -- seconds
 
 ## Clients
 
-A client reads its durations and effects from `c.animation`, a table with one key per event, and falls back to the theme.
+Set client triggers (`appear`, `disappear`, `tag`, `focus`, `layout`, `maximize`, `floating`) globally in your theme or per client via `c.animation`. `theme.animation_duration` provides a fallback duration for any trigger without its own. See [Client animation triggers](../reference/animation.md#clients) and [Theme variables](../reference/animation.md#theme-defaults-and-precedence) for the full property table and precedence order.
 
-<div style={{overflowX: 'auto', marginBottom: '1rem'}} tabIndex={0} role="region" aria-label="Client animation triggers">
-
-| Event | What animates | Theme duration | Theme effect |
-| --- | --- | --- | --- |
-| `appear` | The chosen effect brings a newly opened window into view. | `animation_appear_duration` | `animation_appear` |
-| `disappear` | The chosen effect removes a closing window's remaining frame. Its client content disappears immediately. | `animation_disappear_duration` | `animation_disappear` |
-| `tag` | Windows enter or leave the view when switching tags. | `animation_tag_duration` | `animation_tag`, default `grow` |
-| `focus` | The border blends to its new focus colour if the configuration changes it. | `animation_focus_duration` | None |
-| `layout` | Tiled windows move and resize into new positions, including during carousel scrolling. | `animation_layout_duration` | None |
-| `maximize` | The window moves and resizes when entering or leaving maximised or fullscreen states. | `animation_maximize_duration` | None |
-| `floating` | The window moves and resizes when switching between floating and tiled states. | `animation_floating_duration` | None |
-
-</div>
-
-`theme.animation_duration` is the duration for every trigger that has none of its own, layout included.
-
-<AnimationDemo name="window-states" title="Maximise, restore, float and tile">
-  The same window moves between maximised, tiled and floating states, with a different duration for each transition.
+<AnimationDemo name="window-states" title="Maximize, restore, float and tile">
+  The same window moves between maximized, tiled and floating states, with a different duration for each transition.
 </AnimationDemo>
 
-Choose an entrance effect:
-
-| Effect | Behaviour |
-| --- | --- |
-| `grow` | Increases the frame’s layout size from zero. |
-| `scale`, `scale_top`, `scale_bottom`, `scale_left`, `scale_right` | Scales the rendered image around its centre or an edge midpoint. Layout size stays unchanged. See [Scale](#scale). |
-| `slide_left`, `slide_right`, `slide_up`, `slide_down` | Slides from that screen edge. |
-| `fade` | Increases opacity from transparent. |
-
-Exits reverse the effect.
-
-A list runs several effects together in one transition, with one duration:
+Combine up to one slide (`slide_left`/`right`/`up`/`down`), one size effect (`grow` or `scale*`), and `fade` in a list (exits reverse the effect, and `"none"` disables an entrance or exit):
 
 ```lua
 theme.animation_appear = { "fade", "slide_left" }
+theme.animation_appear_duration = 0.2
 ```
 
-- One slide, one size effect (`grow` or one of the scale words) and `fade` combine, in any order.
-- A second slide direction, or a second size effect, warns once and the first one named stays.
-- A repeated word counts once. `collapse` is another name for `grow`.
-
-`{ "slide_left", "slide_right" }` logs:
-
-```
-transition.enter: slide_left + slide_right conflict; slide_right is ignored, slide_left remains active
-```
-
-`none` names no entrance. Beside another effect it warns the same way. An explicit `disappear = "none"` closes the client without an animation instead of using the tag exit.
-
-From a rule:
+Override effects per application in a client rule:
 
 ```lua
 ruled.client.append_rule {
@@ -92,7 +53,7 @@ ruled.client.append_rule {
 }
 ```
 
-The `appear`, `disappear` and `tag` triggers accept an effect name, a list of effects, or a duration. Other triggers accept durations. Effects use their trigger’s theme duration, falling back to `theme.animation_duration`. The duration must be above 0.
+See [Effects and combinations](../reference/animation.md#effects) for conflict handling and `scale` anchor variants (or [Scale](#scale) below).
 
 <AnimationDemo name="fade" title="Fade">
   A client fades in and out, followed by a popup using the same entrance and exit style.
@@ -125,7 +86,7 @@ Tag transitions default to `grow`. Override the effect with `c.animation.tag` or
 
 <AnimationComparison />
 
-`scale` transforms the client content, border and titlebars together. Its directional variants keep the named edge’s midpoint fixed. Layout and configure sizes stay unchanged, so neighbours stay in place and clients need not redraw. Pointer events follow the scaled image, including `mouse::enter`.
+`scale` transforms the client content, border and titlebars together. Its directional variants keep the named edge's midpoint fixed. Layout and configure sizes stay unchanged, so neighbors stay in place and clients need not redraw. Pointer events follow the scaled image, including `mouse::enter`.
 
 ```lua
 ruled.client.append_rule {
@@ -233,38 +194,19 @@ box.animation = { bg = 0.3 }
 box.bg = "#ff0000"       -- eases over 0.3 s once the box has been drawn
 ```
 
-A widget's first frame never animates, so the change eases only once the widget has been drawn with `animation` set.
+A widget's first frame never animates, so changes ease only after the widget has been drawn with `animation` set. Animatable properties include `bg`, `border_color`, and `border_width` on `wibox.container.background`, `value` on `progressbar`/`slider`, and `forced_width`/`forced_height` (see [Widget animation properties](../reference/animation.md#widgets) for the full list and limits).
 
-Properties that animate:
-
-<div style={{overflowX: 'auto', marginBottom: '1rem'}} tabIndex={0} role="region" aria-label="Animated widget properties">
-
-| Widget | Properties | What animates |
-| --- | --- | --- |
-| `wibox.container.background` | `bg`, `border_color`, `border_width` | The fill and outline blend to their new colours; the outline thickens or thins to its new width. |
-| Supported widgets, containers and layouts | `forced_width`, `forced_height` | The widget expands or contracts to its new size, subject to its surrounding layout's sizing rules. |
-| `wibox.widget.progressbar` | `value` | The filled portion lengthens or shortens to represent the new value. |
-| `wibox.widget.slider` | `value` | The filled portion lengthens or shortens. The handle moves to the new value immediately. |
-
-</div>
-
-Any other property in the table warns once and that property snaps. On a `wibox.container.background` whose shape is not a rounded rectangle, `bg`, `border_color` and `border_width` snap and warn once. A widget's position inside its layout always snaps, so a spacing change moves it in one frame while its own size eases.
-
-For a single change:
+For a single one-off change:
 
 ```lua
 box:animate { bg = "#ff0000", duration = 0.3 }
 ```
 
-It sets each named property and eases it once. Later plain assignments use the persistent `.animation` policy, or snap if none is set.
+It sets each named property and eases it once, leaving any persistent `.animation` policy unchanged (when animation is disabled, the values still apply immediately).
 
 <AnimationDemo name="widgets" title="Widget timing and pulse">
-  Three widgets change size and colour at different speeds. The heart then grows and shrinks twice to make a gentle pulse.
+  Three widgets change size and color at different speeds. The heart then grows and shrinks twice to make a gentle pulse.
 </AnimationDemo>
-
-When animation is disabled, `:animate{}` still applies its values immediately.
-
-Each output keeps 200 transition records, including configured records that are currently idle. When the budget is exhausted, the output warns once and the remaining nodes snap.
 
 ## Updating a policy
 
@@ -280,7 +222,7 @@ Assigning an edited policy notifies `property::animation` observers and schedule
 
 ## Disabling animation
 
-Assign `.animation = false` to disable an object and its descendants, including a client’s titlebar widgets. This overrides descendant policies. Assign `nil` to remove the override. Theme defaults and descendant policies then apply, unless an ancestor still disables them.
+Assign `.animation = false` to disable an object and its descendants, including a client's titlebar widgets. This overrides descendant policies. Assign `nil` to remove the override. Theme defaults and descendant policies then apply, unless an ancestor still disables them.
 
 Disable all transitions with:
 
@@ -288,6 +230,4 @@ Disable all transitions with:
 require("somewm.animation").enabled = false
 ```
 
-Active transitions finish on the next rendered frame, including retained exits. Setting `enabled = true` enables future changes. It does not restart completed transitions or alter stored policies. A running `mousegrabber` also suppresses transitions during a drag.
-
-See [Clients in the Tree](../concepts/clients-in-the-tree.md) for the geometry these transitions change.
+Active transitions finish on the next rendered frame, and re-enabling applies only to future changes. See [Validation and runtime limits](../reference/animation.md#validation-and-limits) for the per-output transition budget and `mousegrabber` rules, and [Clients and layouts in the same tree](../concepts/clients-in-the-tree.md) for the geometry these transitions animate.

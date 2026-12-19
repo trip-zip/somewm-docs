@@ -2903,8 +2903,8 @@ See [Key names](key-names.md) for modifiers, mouse buttons, and binding examples
 
 ## See Also
 
-- [Key Names](/docs/next/reference/key-names) – Curated reference for everyday bindings
-- [Keybindings Tutorial](/docs/next/tutorials/keybindings) – Learn how to bind keys
+- [Key Names](./key-names.md) – Curated reference for everyday bindings
+- [Keybindings Tutorial](../tutorials/keybindings.md) – Learn how to bind keys
 - [xkbcommon documentation](https://xkbcommon.org/doc/current/group__keysyms.html) – Upstream API reference
 
 <!-- generator: scripts/generate-keysyms.mjs | header: /usr/include/xkbcommon/xkbcommon-keysyms.h | regenerate with `npm run generate:reference` -->

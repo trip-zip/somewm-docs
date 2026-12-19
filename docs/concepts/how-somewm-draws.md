@@ -1,12 +1,11 @@
 ---
-sidebar_position: 2
 title: How SomeWM draws
 description: How widget properties become sizes, positions and pixels on the screen.
 ---
 
 # How SomeWM draws
 
-SomeWM 2.1 uses Clay to calculate sizes and positions from widget descriptions. Its renderer draws the resulting tree. Changing a textbox's text can therefore resize its containers and move neighbouring widgets.
+SomeWM uses [Clay](https://github.com/nicbarker/clay) (a C layout library) to calculate sizes and positions from widget and client descriptions, and its renderer draws the resulting tree. Changing a textbox's text can therefore resize its containers and move neighboring widgets.
 
 This also applies to wibars, popups, notifications and window frames. Applications draw their own [client content](./object-model.md#client). SomeWM places that content, titlebars and borders on the screen.
 
@@ -15,6 +14,15 @@ This also applies to wibars, popups, notifications and window frames. Applicatio
 The objects in a configuration form a tree: a bar contains layouts, layouts contain widgets, and containers wrap other widgets. Each parent supplies rules for placing its children. A horizontal layout puts them side by side. A margin container reserves padding around its child.
 
 The built-in widgets convert their properties into *declarations*, tables describing content and sizing rules. The function doing this is called a *describer*. Clay takes the combined declarations and calculates a rectangle for each element. The docs and the tree dump call those calculated rectangles *solved boxes*.
+
+Four distinct trees participate in a frame:
+
+| Tree | Owned by | Role |
+| --- | --- | --- |
+| Widget tree | Lua (`rc.lua`, `wibox`) | Nested widgets, containers, and layouts you construct |
+| Surface tree | Wayland client | Application-drawn main surface and subsurfaces |
+| Clay layout tree | C (`declare.c` / `clay.h`) | Combined per-output geometry declarations solved each pass |
+| Scene graph | wlroots (`render.c`) | Retained rectangles, buffers, and client surfaces presented on screen |
 
 For example, if a textbox changes from `"9%"` to `"100%"`:
 
@@ -25,7 +33,7 @@ For example, if a textbox changes from `"9%"` to `"100%"`:
 
 Client layouts use the same calculation. A wibar reserves space on its edge of the output. The remaining workarea contains the tiled windows. In the tile layout, `tag.master_width_factor` sets the master's share of the available width. Changing that value changes the client rectangles at the next layout pass. See the [client layout example](./clients-in-the-tree.md#see-it).
 
-Custom client layouts using `arrange` can still supply rectangles computed in Lua. The dump labels these sizes `legacy`. Custom widgets need compositions or descriptions instead of the old widget `fit`, `layout` and `draw` callbacks. [Widgets in SomeWM 2.1](./widgets-in-the-tree.md) explains the distinction.
+Custom client layouts using `arrange` can still supply rectangles computed in Lua. The dump labels these sizes `legacy`. Custom widgets need compositions or descriptions instead of the old widget `fit`, `layout` and `draw` callbacks. [How widgets are laid out](./widgets-in-the-tree.md) explains the distinction.
 
 ## When an update reaches the screen {#a-defined-stage-in-the-main-loop}
 
@@ -33,7 +41,7 @@ Property changes mark an output as needing an update. SomeWM first delivers queu
 
 ![Queued notifications and Lua declarations feed Clay layout. The resulting drawing commands update the scene before presentation.](/img/architecture/clay-frame-pipeline.svg)
 
-Descriptions can be cached for widgets whose inputs have not changed. When layout is needed, Clay still calculates the complete output tree, not just the changed widget. This lets a change in one widget affect its neighbours.
+Descriptions can be cached for widgets whose inputs have not changed. When layout is needed, Clay still calculates the complete output tree, not just the changed widget. This lets a change in one widget affect its neighbors.
 
 Changes made during a layout pass request another pass. They do not recursively restart the one in progress. Animations request further frames until they finish. [Signals](./signals.md#dispatch) explains which handlers run immediately and which wait for the main loop.
 
@@ -74,22 +82,7 @@ The normal update follows these stages:
 
 ## What Clay is
 
-Clay calculates sizes and positions from a tree of elements. It is a single-header library, vendored unmodified in `third_party/clay.h`. `third_party/README.clay.md` records its version and checksum. SomeWM re-declares the tree each layout pass. Clay retains identities, scroll positions and transitions between passes.
-
-Dump labels map to these Clay definitions:
-
-| In the dump | In clay.h |
-| --- | --- |
-| `fit`, `grow`, `fixed(N)`, `percent(N)` | `CLAY_SIZING_FIT`, `GROW`, `FIXED`, `PERCENT` |
-| `fit>=32`, `grow<=200` | `min` and `max` on `Clay_SizingMinMax` |
-| `row`, `column` | `CLAY_LEFT_TO_RIGHT`, `CLAY_TOP_TO_BOTTOM` |
-| `pad l,r,t,b`, `gap N` | `Clay_Padding`, `childGap` |
-| `clip` | `Clay_ClipElementConfig` |
-| `attach ROOT`, `PARENT`, `OUTPUT` or `ELEMENT` | `CLAY_ATTACH_TO_ROOT`, `CLAY_ATTACH_TO_PARENT`, `CLAY_ATTACH_TO_ELEMENT_WITH_ID` (the last two names say which element) |
-| `offset x,y`, `band N` | the floating element's `offset` and `zIndex` |
-| the eight-hex id | `Clay_ElementId.id`, stable while the widget exists |
-| `transition` | `Clay_TransitionData`. Clay animates the box, SomeWM declares only the target |
-| the inspector | Clay's own debug view, `Clay_SetDebugModeEnabled`, styled from `beautiful.inspector_*` |
+Clay is a single-header C layout library, vendored unmodified in `third_party/clay.h` (`third_party/README.clay.md` records its version and checksum). SomeWM re-declares the tree each layout pass while Clay retains element identities, scroll positions, and transitions between passes. See [Reading the tree](./reading-the-tree.md#sizing) for how dump labels (`fit`, `grow`, `fixed`, `percent`, `attach`, `band`, `transition`) map to layout rules.
 
 Configured limits:
 
@@ -101,6 +94,6 @@ Configured limits:
 
 ## What SomeWM adds
 
-- **Size sources.** Each `fixed` or `percent` size is labelled `user`, `theme`, `output`, `protocol`, `legacy`, `transition` or `scroll` ([list](./reading-the-tree.md#where-a-number-comes-from)). The header's `derived` counter is checked by the tests and should be 0. The [dump reference](./reading-the-tree.md#header) explains the counters.
+- **Size sources.** Each `fixed` or `percent` size is labeled `user`, `theme`, `output`, `protocol`, `legacy`, `transition` or `scroll` ([list](./reading-the-tree.md#where-a-number-comes-from)). The header's `derived` counter is checked by the tests and should be 0. The [dump reference](./reading-the-tree.md#header) explains the counters.
 - **Bands.** Everything outside the output's flow floats at a z-index assigned from state: wallpaper -4, normal client 20, pointer 32767 ([table](./scene-graph.md#bands)).
 - **Describers.** Every stock `wibox` class has a function that turns its properties into declarations ([what each declares](./widgets-in-the-tree.md)).

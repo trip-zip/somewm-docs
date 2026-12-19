@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: awful.input
 description: Runtime input device configuration
 ---
@@ -23,7 +22,7 @@ awful.input.natural_scrolling = 1
 print(awful.input.accel_speed)
 ```
 
-## Pointer Properties
+## Pointer properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -48,7 +47,7 @@ print(awful.input.accel_speed)
 
 The table lists initial `awful.input` values before configuration. For 0/1 settings, `-1` leaves the device setting untouched. It does not undo a value already applied. Unsupported settings depend on the device and installed libinput version.
 
-### Button Maps
+### Button maps
 
 The `tap_button_map` and `clickfinger_button_map` settings control which mouse button is triggered by multi-finger taps/clicks:
 
@@ -57,7 +56,7 @@ The `tap_button_map` and `clickfinger_button_map` settings control which mouse b
 | `"lrm"` | Left | Right | Middle |
 | `"lmr"` | Left | Middle | Right |
 
-### Scroll Button
+### Scroll button
 
 `scroll_button` uses Linux evdev button codes, not `awful.button` numbers:
 
@@ -68,7 +67,7 @@ The `tap_button_map` and `clickfinger_button_map` settings control which mouse b
 | 275 | Side/thumb button (`BTN_SIDE`) |
 | 278 | Back button (`BTN_BACK`) |
 
-### Scroll Methods
+### Scroll methods
 
 | Value | Method |
 |-------|--------|
@@ -78,14 +77,14 @@ The `tap_button_map` and `clickfinger_button_map` settings control which mouse b
 | `"edge"` | Edge scrolling |
 | `"button"` | Button scrolling |
 
-### Acceleration Profiles
+### Acceleration profiles
 
 | Value | Profile |
 |-------|---------|
 | `"adaptive"` | Adaptive (accelerates with speed) |
 | `"flat"` | Flat (constant speed) |
 
-## Keyboard Properties
+## Keyboard properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -99,7 +98,7 @@ The `tap_button_map` and `clickfinger_button_map` settings control which mouse b
 
 Repeat rate and delay are sent to clients. They do not override the keymap's per-key repeat flag. See [Key Repeat](../../concepts/wayland-vs-x11.md#key-repeat-is-client-side).
 
-### Common XKB Options
+### Common XKB options
 
 | Option | Effect |
 |--------|--------|
@@ -110,14 +109,16 @@ Repeat rate and delay are sent to clients. They do not override the keymap's per
 | `grp:win_space_toggle` | Super+Space switches layouts |
 
 :::warning Layout switching in 2.1
-SomeWM 2.1 does not switch layout groups through `grp:*` options. Use explicit keybindings instead. See [Keyboard Layout Switching](/docs/next/guides/keyboard-layouts) for workarounds.
+SomeWM 2.1 does not switch layout groups through `grp:*` options. Use explicit keybindings instead. See [Keyboard Layout Switching](../../guides/keyboard-layouts.md) for workarounds.
 :::
 
-## Input Rules
+## Input rules
 
-Per-device input configuration using the same `{ rule, properties }` pattern as [client rules](/docs/next/guides/client-rules). Rules let you apply different settings to different devices, for example enabling natural scrolling on your touchpad but not your mouse.
+Per-device input configuration using the same `{ rule, properties }` pattern as [client rules](../../guides/client-rules.md). Rules let you apply different settings to different devices, for example enabling natural scrolling on your touchpad but not your mouse.
 
-### How Rules Work
+### How rules work
+
+<span id="precedence" />
 
 Each rule has a **condition** that matches devices and **properties** to apply. Rules are evaluated in order. Later matches override earlier ones per property. Properties absent from matching rules retain their global settings.
 
@@ -130,7 +131,7 @@ awful.input.rules = {
 }
 ```
 
-### Rule Conditions
+### Rule conditions
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -139,7 +140,7 @@ awful.input.rules = {
 
 Both fields are optional. An empty `rule` matches all pointer devices. When both fields are present, both must match.
 
-### Finding Device Names
+### Finding device names
 
 Device names are listed by:
 
@@ -147,11 +148,11 @@ Device names are listed by:
 libinput list-devices
 ```
 
-### Rule Properties
+### Rule properties
 
 Rules accept any [pointer property](#pointer-properties) listed above. Keyboard properties are not per-device and cannot be used in rules.
 
-### Per-Device Override
+### Per-device override
 
 ```lua
 awful.input.rules = {
@@ -162,9 +163,7 @@ awful.input.rules = {
 }
 ```
 
-<span id="precedence" />
-
-### Clearing Rules
+### Clearing rules
 
 Assigning `rules` reapplies settings to connected devices and affects newly connected devices. Set it to `nil` to remove all rules:
 
@@ -172,12 +171,12 @@ Assigning `rules` reapplies settings to connected devices and affects newly conn
 awful.input.rules = nil
 ```
 
-## Example Configuration
+## Example configuration
 
 See [Input devices](../../guides/input-devices.md) for a complete configuration and [Keyboard layouts](../../guides/keyboard-layouts.md) for layout switching and NumLock. `numlock` is not an `awful.input` property in 2.1.
 
-## See Also
+## See also
 
-- [Input Device Configuration Guide](/docs/next/guides/input-devices)
-- [Client Rules Guide](/docs/next/guides/client-rules) - Same `{ rule, properties }` pattern for windows
-- [somewm-client input commands](/docs/next/reference/somewm-client)
+- [Input Device Configuration Guide](../../guides/input-devices.md)
+- [Client Rules Guide](../../guides/client-rules.md) - Same `{ rule, properties }` pattern for windows
+- [somewm-client input commands](../somewm-client.md)

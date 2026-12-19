@@ -1,5 +1,4 @@
 ---
-sidebar_position: 6
 title: Take screenshots
 description: Taking screenshots with SomeWM
 ---
@@ -44,9 +43,9 @@ The `file::saved` signal reports that saving was attempted, but 2.1 does not che
 
 Drag a rectangle to select the crop. Accepting the selection saves it. Escape cancels. Without `directory`, the default destination is `$HOME`.
 
-The capture and selection use logical pixels at every output scale. See [capture behaviour](../concepts/screenshots.md).
+The capture and selection use logical pixels at every output scale. See [capture behavior](../concepts/screenshots.md).
 
-### Delayed Capture
+### Delayed capture
 
 To wait three seconds before selection:
 
@@ -73,11 +72,9 @@ somewm-client screenshot client ~/Pictures/window.png
 somewm-client screenshot interactive ~/Pictures/region.png
 ```
 
-`interactive` waits until you accept or cancel the selection. Cancellation returns an error status.
+`client` captures the focused window unless you pass an ID from `somewm-client client list`, and `interactive` blocks until you accept or cancel (canceling exits non-zero).
 
-`save` captures the combined desktop. `screen` takes a screen index. `client` uses the focused window unless you append a client ID from `client list`.
-
-Use absolute paths. Relative paths are resolved in the compositor's working directory. A shell expands unquoted `~`, but an `awful.spawn` argument table does not:
+Always pass an absolute path because relative paths resolve against the compositor's working directory. In Lua, expand `HOME` explicitly since `awful.spawn` argument tables do not invoke a shell:
 
 ```lua
 awful.spawn({ "somewm-client", "screenshot", "save",
@@ -105,9 +102,9 @@ grim - | wl-copy
 grim -g "$(slurp)" - | wl-copy
 ```
 
-Use `wlr-randr` to find output names. `grim -l` sets PNG compression level, so it is not an output-listing command.
+List output connector names with `somewm-client output list`.
 
-### Keybinding Setup
+### Keybinding setup
 
 <span id="a-module-on-keys" />
 
@@ -130,13 +127,13 @@ awful.keyboard.append_global_keybindings({
 
 For a pipeline, use `awful.spawn.with_shell`, such as `awful.spawn.with_shell('grim -g "$(slurp)" - | wl-copy')`. A geometry crop captures what is visible in that rectangle, including overlapping windows. Use `screenshot client` when you want the client's own content.
 
-## Screenshot with Delay
+## Screenshot with delay
 
 ```bash
 sleep 3 && grim ~/Pictures/screenshot.png
 ```
 
-## Annotating Screenshots
+## Annotating screenshots
 
 With `swappy` installed:
 
@@ -147,11 +144,11 @@ grim -g "$(slurp)" - | swappy -f -
 ## Troubleshooting
 
 - **Capture fails:** check the command's error output, destination directory and `WAYLAND_DISPLAY`.
-- **No output with the requested name:** check the current connector names with `wlr-randr`.
+- **No output with the requested name:** check the current connector names with `somewm-client output list`.
 - **Clipboard is empty:** test `printf 'test' | wl-copy`, then `wl-paste`.
 - **Wrong dimensions or missing areas:** see [Screenshots](../concepts/screenshots.md) for the built-in capture's logical-coordinate and output-layout limits.
 
-## See Also
+## See also
 
 - [Screenshot API](../reference/awful/screenshot.md)
 - [CLI Control](cli-control.md)

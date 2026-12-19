@@ -1,7 +1,6 @@
 ---
-sidebar_position: 1
 title: Configure input devices
-description: Configure pointer and keyboard settings at runtime
+description: Configure pointer, touchpad, keyboard, and cursor theme settings at runtime
 ---
 
 import SomewmOnly from '@site/src/components/SomewmOnly'
@@ -10,7 +9,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 Set pointer and keyboard defaults through `awful.input` in `rc.lua`. Use per-device rules when a mouse and touchpad need different settings.
 
-## Global Settings
+## Global settings
 
 ```lua
 local awful = require("awful")
@@ -25,7 +24,7 @@ awful.input.keyboard_repeat_delay = 300
 
 For on/off pointer settings, `0` disables, `1` enables and `-1` leaves the current device setting unchanged. Acceleration speed instead ranges from `-1.0` to `1.0`. Keyboard repeat rate is in keys per second and delay is in milliseconds.
 
-## Per-Device Configuration with Rules
+## Per-device configuration with rules
 
 <span id="per-device" />
 
@@ -46,25 +45,20 @@ awful.input.rules = {
 }
 ```
 
-`touchpad` matches devices that support tapping. `pointer` matches other pointing devices. `name` is a case-sensitive substring match. When a rule specifies both fields, both must match.
+Rules override the global baseline in list order, so the last matching rule wins for any property. Assigning `awful.input.rules` replaces the entire list, and features a device does not support are ignored.
 
-Global settings supply the baseline. Matching rules override individual properties in list order, with the last matching value winning. Assigning `awful.input.rules` replaces the entire rule list. Unsupported device features have no effect.
+- `type = "touchpad"` matches devices that support tapping; `type = "pointer"` matches other pointing devices.
+- `name` is a case-sensitive substring match. When both `type` and `name` are set, both must match.
 
-Find device names with:
+List device names with `sudo libinput list-devices` (or without `sudo` if your user is in the `input` group).
 
-```bash
-libinput list-devices
-```
-
-This command may require permission to read input devices.
-
-## All Properties
+## All properties
 
 See the [input reference](../reference/awful/input.md) for settings such as scroll method, three-finger drag and button mapping. Three-finger drag requires a supporting libinput build and device.
 
-## Cursor Theming {#cursor-theming}
+## Cursor theming {#cursor-theming}
 
-### Setting the Cursor Theme
+### Setting the cursor theme
 
 Set these variables in the environment that launches SomeWM:
 
@@ -76,7 +70,7 @@ somewm
 
 A display manager may not read your interactive shell's startup files. Use its session configuration or a launcher script in that case.
 
-### Runtime Cursor Theme Changes <SomewmOnly />
+### Runtime cursor theme changes <SomewmOnly />
 
 ```lua
 root.cursor_theme("Adwaita")
@@ -101,7 +95,7 @@ root.cursor("left_ptr")
 
 For a panel, set its `cursor` property, such as `s.mywibox.cursor = "hand1"` after creating the wibar. Common names include `left_ptr`, `hand1`, `watch`, `xterm`, `fleur` and `crosshair`.
 
-### Theme Variables
+### Theme variables
 
 ```lua
 theme.cursor_mouse_move = "fleur"
@@ -110,7 +104,7 @@ theme.cursor_mouse_resize = "cross"
 
 For temporary pointer enlargement, locator rings and reduced motion, see [awful.accessibility](../reference/awful/accessibility.md).
 
-## See Also
+## See also
 
 - [Keyboard Layout Switching](keyboard-layouts.md)
 - [Input Reference](../reference/awful/input.md)

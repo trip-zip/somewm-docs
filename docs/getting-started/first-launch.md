@@ -1,18 +1,21 @@
 ---
-sidebar_position: 2
 title: Launch
 description: Start SomeWM from a display manager or a TTY, where it looks for rc.lua, the five keybindings that get you through the first session, and what to read when it does not start.
 ---
 
 # Launch
 
-After installation, select SomeWM in your display manager. From a TTY, start it with a session bus:
+After installation, select SomeWM in your display manager, or start it from a TTY with a session bus:
 
 ```bash
 dbus-run-session somewm
 ```
 
-To try it inside your current desktop, use [a nested session](../tutorials/try-somewm-without-installing.md).
+If you installed from source with the default `/usr/local` prefix, the session `.desktop` file lands under `/usr/local/share/wayland-sessions/`. Display managers such as GDM and SDDM usually scan only `/usr/share/wayland-sessions/`, so install with `PREFIX=/usr` or copy the `.desktop` file there if SomeWM does not appear in your login menu.
+
+When launched through `somewm-session` (a systemd user session wrapper), logs are available via `journalctl --user -u somewm.service -f` instead of terminal stderr.
+
+To try SomeWM inside your current desktop, use [a nested session](../tutorials/try-somewm-without-installing.md).
 
 ## Configuration
 

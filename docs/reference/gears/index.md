@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: gears
 description: Utility functions and helpers
 ---
@@ -12,20 +11,20 @@ description: Utility functions and helpers
 - [theme_related_libraries](https://awesomewm.org/apidoc/theme_related_libraries/gears.shape.html) - shape, color
 - [utility_libraries](https://awesomewm.org/apidoc/) - timer, filesystem, string, table
 
-## Key Modules
+## Key modules
 
 | Module | Purpose |
 |--------|---------|
-| `gears.timer` | Periodic and one-shot timers |
-| `gears.shape` | Drawing shapes (rounded rectangles, circles, etc.) |
-| `gears.color` | Color parsing and manipulation |
-| `gears.surface` | Cairo surface helpers |
-| `gears.filesystem` | File and directory utilities |
-| `gears.string` | String manipulation |
-| `gears.table` | Table utilities |
-| `gears.math` | Math helpers |
+| [`gears.timer`](https://awesomewm.org/apidoc/core_components/gears.timer.html) | Periodic and one-shot timers (upstream) |
+| [`gears.shape`](https://awesomewm.org/apidoc/theme_related_libraries/gears.shape.html) | Drawing shapes (rounded rectangles, circles, etc.) (upstream) |
+| [`gears.color`](https://awesomewm.org/apidoc/theme_related_libraries/gears.color.html) | Color parsing and manipulation (upstream) |
+| [`gears.surface`](https://awesomewm.org/apidoc/theme_related_libraries/gears.surface.html) | Cairo surface helpers (upstream) |
+| [`gears.filesystem`](https://awesomewm.org/apidoc/utility_libraries/gears.filesystem.html) | File and directory utilities (upstream) |
+| [`gears.string`](https://awesomewm.org/apidoc/utility_libraries/gears.string.html) | String manipulation (upstream) |
+| [`gears.table`](https://awesomewm.org/apidoc/utility_libraries/gears.table.html) | Table utilities (upstream) |
+| [`gears.math`](https://awesomewm.org/apidoc/utility_libraries/gears.math.html) | Math helpers (upstream) |
 
-## Common Patterns
+## Common patterns
 
 ### Timers
 
@@ -76,6 +75,6 @@ local w, h = gsurface.get_size(img)                        -- pixel dimensions
 - A path that fails to load is **not an error**: an error is printed to the log and an empty 0x0 surface is returned, which draws nothing. If an image silently does not appear, check the log.
 - Passing an existing cairo surface returns it unchanged, so APIs built on `gears.surface` accept either a path or a surface.
 
-## Behavioral Notes
+## Behavioral notes
 
-`gears.wallpaper` is unavailable. Use `awful.wallpaper` for wallpapers. The Cairo utilities use the AwesomeWM API. See [deviations](../deviations.md) for compositor-specific behaviour, including wallpaper rendering.
+`gears.wallpaper` is unavailable. Use `awful.wallpaper` for wallpapers. The Cairo utilities use the AwesomeWM API. See [deviations](../deviations.md) for compositor-specific behavior, including wallpaper rendering.

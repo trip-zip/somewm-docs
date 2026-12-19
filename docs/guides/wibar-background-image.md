@@ -1,5 +1,4 @@
 ---
-sidebar_position: 9
 title: Put a PNG texture on your wibar
 description: Prepare a background image at the bar's size and assign it with bgimage.
 ---
@@ -10,7 +9,7 @@ Set `bgimage` to an image path or surface. SomeWM draws it once at its natural s
 
 ## Set it
 
-Inside your screen decoration handler, replace the bar constructor with:
+Inside your screen decoration handler, add `bg` and `bgimage` to your existing `awful.wibar` call:
 
 ```lua
 local awful = require("awful")
@@ -21,6 +20,9 @@ s.mywibox = awful.wibar {
     position = "top", screen = s,
     bg = "#222222",        -- shows wherever the image does not
     bgimage = texture,
+    widget = {
+        -- keep your existing bar layout and widgets here
+    },
 }
 ```
 
@@ -41,7 +43,7 @@ Assign the prepared image to the existing bar:
 s.mywibox.bgimage = gsurface.load(os.getenv("HOME") .. "/.config/somewm/theme/bar-background.png")
 ```
 
-The bar's tree then holds one image element the bar's size:
+Running `somewm-client clay tree` then shows one image element at the bar's size:
 
 ```
 WIBAR screen 1 1280x32+0+0 converted: 33 nodes, 4 images, radius 8 clip w=grow h=fixed(32) theme row box 0,0 1280x32
@@ -50,7 +52,7 @@ WIBAR screen 1 1280x32+0+0 converted: 33 nodes, 4 images, radius 8 clip w=grow h
 
 The image's pixels are logical pixels, so one file covers the bar at any output scale.
 
-## If the bar stays a solid colour
+## If the bar stays a solid color
 
 - The path: absolute, not `~`. The log has the load error.
 - The image is small and under the first widget. Try a bright test image or remove the widgets for a moment.

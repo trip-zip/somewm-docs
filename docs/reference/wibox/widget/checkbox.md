@@ -14,23 +14,9 @@ A square that fills when `checked` is true. It has no size of its own: give it `
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-checkbox.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-checkbox.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a 28 by 28 checkbox with one property set.
+<WidgetSource file="widget-checkbox.lua" summary="Every row is a 28 by 28 checkbox with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-checkbox.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -53,12 +39,12 @@ box:connect_signal("button::press", function(self) self.checked = not self.check
 | --- | --- | --- | --- | --- |
 | `checked` | boolean | `false` | Whether the inner mark is drawn. | |
 | `color` | color | `beautiful.checkbox_color`, else `beautiful.fg_normal` | The outline, and the mark unless `check_color` is set. | A value that is not solid warns once; the outline is black and the mark transparent. |
-| `check_color` | color | `color` | The mark. | |
-| `bg` | color | none | Fill of the outer box. | A non-solid, non-gradient value warns once and is transparent. |
-| `shape` | function | `gears.shape.rectangle` | Shape of the outer box and of the mark. | |
+| `check_color` | color | `beautiful.checkbox_check_color`, else `color` | The mark. | |
+| `bg` | color | `beautiful.checkbox_bg`, else none | Fill of the outer box. | [Solid or gradient](../common.md#colors). |
+| `shape` | function | `beautiful.checkbox_shape`, else `gears.shape.rectangle` | Shape of the outer box and of the mark. | |
 | `border_width` | number | `beautiful.checkbox_border_width`, else `1` | Outline thickness. | |
-| `border_color` | color | `color` | Outline color. | Must be solid or the outline warns once and is transparent. |
-| `paddings` | number or table | `0` | Space between the outline and the mark. | A negative value warns once and is 0. |
+| `border_color` | color | `beautiful.checkbox_border_color`, else `color` | Outline color. | [Solid only](../common.md#colors). |
+| `paddings` | number or table | `beautiful.checkbox_paddings`, else `0` | Space between the outline and the mark. | A negative value warns once and is 0. |
 
 Setting a property emits `property::<name>`.
 

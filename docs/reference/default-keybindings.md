@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Default keybindings
 description: Complete list of default keyboard shortcuts
 ---
@@ -22,7 +21,7 @@ These bindings come from the shipped [2.1.0 config](https://github.com/trip-zip/
 | `Mod4 + s` | Show keybinding help |
 | `Mod4 + Shift + i` | Toggle the Clay inspector |
 
-## Window Focus
+## Window focus
 
 | Keybinding | Action |
 |------------|--------|
@@ -31,7 +30,7 @@ These bindings come from the shipped [2.1.0 config](https://github.com/trip-zip/
 | `Mod4 + u` | Focus urgent client |
 | `Mod4 + Tab` | Focus previous client (history) |
 
-## Window Movement
+## Window movement
 
 | Keybinding | Action |
 |------------|--------|
@@ -75,7 +74,7 @@ The default config creates five tags. Bindings for 6–9 do nothing until those 
 | `Mod4 + Ctrl + k` | Focus previous screen |
 | `Mod4 + o` | Move client to next screen |
 
-## Client Actions
+## Client actions
 
 | Keybinding | Action |
 |------------|--------|
@@ -98,7 +97,7 @@ The default config creates five tags. Bindings for 6–9 do nothing until those 
 | `Shift + Print` | Screenshot a selected region with `slurp` and `grim` |
 | `Mod4 + Ctrl + p` | Interactive screenshot (region/window) |
 
-## Media Keys
+## Media keys
 
 | Keybinding | Action |
 |------------|--------|
@@ -120,7 +119,7 @@ Audio shortcuts require `wpctl`, brightness shortcuts require `brightnessctl`, P
 | `Mod4 + Ctrl + r` | Reload configuration |
 | `Mod4 + Shift + q` | Quit SomeWM |
 
-## Mouse Bindings
+## Mouse bindings
 
 | Binding | Action |
 |---------|--------|
@@ -134,13 +133,13 @@ Audio shortcuts require `wpctl`, brightness shortcuts require `brightnessctl`, P
 | `Right Click` on tag | Toggle tag view |
 | `Mod4 + Right Click` on tag | Toggle focused client on tag |
 | `Scroll on taglist` | Cycle tags |
-| Left-click tasklist entry | Activate client, or minimise it if focused |
+| Left-click tasklist entry | Activate client, or minimize it if focused |
 | Right-click tasklist | Client menu |
 | Scroll on tasklist | Previous/next client |
 | Left/right-click layoutbox | Next/previous layout |
 | Scroll up/down on layoutbox | Previous/next layout |
 
-## See Also
+## See also
 
-- [Keybindings Tutorial](/docs/next/tutorials/keybindings)
-- [AwesomeWM Key Docs](https://awesomewm.org/doc/api/libraries/awful.key.html)
+- [Keybindings Tutorial](../tutorials/keybindings.md)
+- [AwesomeWM Key Docs](https://awesomewm.org/apidoc/input_handling/awful.key.html)

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 title: Wibar properties
 description: Wibar configuration options reference
 ---
@@ -8,7 +7,7 @@ description: Wibar configuration options reference
 
 `awful.wibar` attaches a wibox to a screen edge. By default it reserves workarea space, so tiled clients do not cover it. Constructor arguments override `beautiful.wibar_*` theme values.
 
-## Basic Properties
+## Basic properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -63,11 +62,11 @@ local margins = {
 |----------|------|---------|-------------|
 | `widget` | widget | - | The widget tree to display |
 
-If no thickness is supplied by the arguments or theme, it is `ceil(1.5 * beautiful.get_font_height(font))`. A horizontal bar’s width or a vertical bar’s height sets its length and disables stretching by default. At construction, length can be a percentage string when `screen` is explicitly supplied.
+If no thickness is supplied by the arguments or theme, it is `ceil(1.5 * beautiful.get_font_height(font))`. A horizontal bar's width or a vertical bar's height sets its length and disables stretching by default. At construction, length can be a percentage string when `screen` is explicitly supplied.
 
 ## Examples
 
-### Basic Wibar
+### Basic wibar
 
 ```lua
 local awful = require("awful")
@@ -81,21 +80,21 @@ local bar = awful.wibar {
 }
 ```
 
-### Floating Wibar
+### Floating wibar
 
 `margins = 8` leaves space around the bar. A shape changes its outline. See the [wibar tutorial](../../tutorials/wibar.md) for composition examples.
 
-### Transparent Wibar
+### Transparent wibar
 
-Use a colour with alpha, such as `bg = "#222222cc"`, or set `opacity` to affect all its fills. Overlapping fills blend separately in 2.1. Appending alpha to an arbitrary theme value is unsafe because colours can already include alpha or be Cairo patterns.
+Use a color with alpha, such as `bg = "#222222cc"`, or set `opacity` to affect all its fills. Overlapping fills blend separately in 2.1. Appending alpha to an arbitrary theme value is unsafe because colors can already include alpha or be Cairo patterns.
 
-### Vertical Sidebar
-
-<span id="visibility" />
+### Vertical sidebar
 
 Use `position = "left"` or `"right"` and specify `width` for thickness.
 
-## Controlling Visibility
+## Controlling visibility
+
+<span id="visibility" />
 
 ```lua
 bar.visible = not bar.visible
@@ -103,7 +102,7 @@ bar.visible = not bar.visible
 
 Changing `visible` schedules layout. Clay then updates the reserved workarea and queues `property::workarea`. A read immediately after the assignment can still return the old workarea.
 
-## Background Image
+## Background image
 
 `bgimage` paints an image on top of the background color. It accepts these values:
 
@@ -119,7 +118,7 @@ A path or surface is painted once at native size, from the top-left corner. It i
 
 See [wibar background images](../../guides/wibar-background-image.md) for tiled and stretched images.
 
-## Theme Variables
+## Theme variables
 
 These `beautiful` variables provide defaults for wibars:
 
@@ -137,7 +136,7 @@ These `beautiful` variables provide defaults for wibars:
 | `wibar_border_color` | Default border color |
 | `wibar_border_width` | Default border width |
 
-## See Also
+## See also
 
-- [Wibar Tutorial](/docs/next/tutorials/wibar) - Learn how to build wibars
+- [Wibar Tutorial](../../tutorials/wibar.md) - Learn how to build wibars
 - [awful.wibar (AwesomeWM docs)](https://awesomewm.org/apidoc/classes/awful.wibar.html) - Complete API reference

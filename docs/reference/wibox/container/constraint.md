@@ -14,23 +14,9 @@ Limits the child's size on one or both axes. The limit is a maximum by default; 
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-constraint.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-constraint.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a background-filled textbox in a constraint with one property set.
+<WidgetSource file="container-constraint.lua" summary="Every row is a background-filled textbox in a constraint with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-constraint.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

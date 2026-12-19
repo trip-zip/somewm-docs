@@ -1,12 +1,11 @@
 ---
-sidebar_position: 23
 title: "Defer startup with request::rules"
 description: Register startup rules from modules and control their order
 ---
 
 # Defer startup with request::rules
 
-Connect to `request::rules` when a module adds startup rules. Require the module from `rc.lua` so its handler is registered before startup reaches that stage.
+Split client and notification rules across separate Lua modules by connecting to `request::rules` instead of calling `append_rule()` at the top level of each module. Top-level calls run as soon as a file is required (often before your default rules, theme, or tags are ready), whereas `request::rules` waits until `rc.lua` finishes loading all modules and startup reaches the rule-registration phase. Require each rule module from `rc.lua` so its handler is connected before startup reaches that stage.
 
 ## The pattern
 
@@ -48,9 +47,7 @@ These are separate startup events. `ruled.client` requests rules during `client.
 
 ## Multiple handlers compose
 
-Each module can register a handler. Rules are appended when those handlers run, so separate handlers do not make overlapping rules independent of order. Later matching rules replace earlier values for the same property.
-
-Keep defaults before exceptions. When order must be explicit, append those rules together in one handler. Deferring registration does not make conflicting rules independent of order.
+Multiple modules can connect to `request::rules`, and later matching rules override earlier values for the same property. Require base default modules before override modules, or append order-sensitive rules inside one handler.
 
 ## Add rules at runtime
 

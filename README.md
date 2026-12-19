@@ -13,7 +13,7 @@ The docs aim to provide a complete reference for SomeWM users. The [Diátaxis fr
 | Configuration changes between releases | The destination version's `getting-started/upgrading-from-*.md` guide |
 | Architectural reasons | The selected version's `concepts/` pages |
 
-`docs/` is 2.1 development documentation. `versioned_docs/version-2.0/` and `versioned_docs/version-1.4/` describe those releases. Verify behaviour against the matching source version before changing a versioned page. The 1.4 line mirrors AwesomeWM master; 2.x develops independently.
+`docs/` is 2.2 development documentation. `versioned_docs/version-2.1/`, `versioned_docs/version-2.0/` and `versioned_docs/version-1.4/` describe those releases. Verify behaviour against the matching source version before changing a versioned page. The 1.4 line mirrors AwesomeWM master; 2.x develops independently.
 
 Keep existing page URLs and useful anchors when reorganising content. Use relative Markdown links within a version; an absolute `/docs/` link selects the default release. Cross-version links must name the destination release in their label.
 

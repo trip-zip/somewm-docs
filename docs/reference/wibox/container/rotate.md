@@ -14,23 +14,9 @@ Rotates its child. The box turns with it, so a rotated wide widget becomes tall.
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-rotate.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-rotate.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a textbox in a rotate container with one direction set.
+<WidgetSource file="container-rotate.lua" summary="Every row is a textbox in a rotate container with one direction set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-rotate.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 

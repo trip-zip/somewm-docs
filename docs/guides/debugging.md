@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Debug your config
 description: Find and fix errors in your Lua configuration
 ---
@@ -8,13 +7,13 @@ description: Find and fix errors in your Lua configuration
 
 Check the config, reproduce the error in a nested compositor, then inspect its log and runtime state.
 
-## Check Before Loading
+## Check before loading
 
 ```bash
 somewm --check ~/.config/somewm/rc.lua
 ```
 
-The checker parses Lua and scans for recognised compatibility problems and missing imports. It does not execute the config, so a successful check does not prove that widgets, callbacks or application commands work.
+The checker parses Lua and scans for recognized compatibility problems and missing imports. It does not execute the config, so a successful check does not prove that widgets, callbacks or application commands work.
 
 The default exit threshold is `warning`. To return a nonzero status only for critical findings:
 
@@ -22,7 +21,7 @@ The default exit threshold is `warning`. To return a nonzero status only for cri
 somewm --check ~/.config/somewm/rc.lua --check-level=critical
 ```
 
-## Reproduce a Crash in Isolation
+## Reproduce a crash in isolation
 
 ```bash
 somewm-client test start --name debug --config ~/.config/somewm/rc.lua
@@ -31,11 +30,11 @@ somewm-client test logs --name debug -f
 
 Use [test mode](testing-with-nested-compositor.md) to keep a compositor crash separate from your desktop. The test config still runs as your user and can modify your files.
 
-## Read Error Notifications
+## Read error notifications
 
 The default config uses `naughty` to display errors. Start with the file, line number and traceback. If configuration fails before notifications are available, inspect the compositor's terminal output or test log.
 
-## Common Lua Mistakes
+## Common Lua mistakes
 
 <span id="the-usual-mistakes" />
 
@@ -55,7 +54,7 @@ local clock = require("widgets.clock")
 
 Check `client.focus` before reading a focused window's properties because focus can be `nil`.
 
-## Use Log Levels
+## Use log levels
 
 <span id="log-levels" />
 
@@ -96,7 +95,7 @@ end)
 
 Remove temporary handlers when finished. Adding another notification handler alongside the default one can produce duplicate alerts.
 
-## Inspect at Runtime
+## Inspect at runtime
 
 <span id="the-running-compositor" />
 
@@ -104,28 +103,30 @@ Remove temporary handlers when finished. Adding another notification handler alo
 somewm-client client info focused
 somewm-client tag list
 somewm-client screen focused
+somewm-client clay tree
+somewm-client eval "screen.primary.inspector = true"
 somewm-client eval "return type(require('beautiful'))"
 somewm-client eval "return client.focus and client.focus.name or 'none'"
 ```
 
-`eval` accepts one line. Library locals from `rc.lua` are not in scope, so require modules explicitly. See [CLI Control](cli-control.md) for reply formatting and scripting.
+Use `somewm-client clay tree` or `screen.primary.inspector = true` to diagnose missing or mis-sized widgets (see [Reading the tree](../concepts/reading-the-tree.md)). `eval` accepts one line, and `rc.lua` locals are not in scope, so require modules explicitly. See [CLI Control](cli-control.md) for reply formatting and scripting.
 
-## Safe Reload Workflow
+## Safe reload workflow
 
 1. Edit the config and run `somewm --check`.
 2. Load it in the test instance with `somewm-client test reload --name debug`.
 3. Exercise the changed widget, rule or binding and read the log.
-4. Reload your desktop with **Mod4+Ctrl+r** after the test succeeds.
+4. Reload your desktop with `somewm-client reload` (which checks the config first) or **Mod4+Ctrl+r** after the test succeeds.
 
 Reload rebuilds the Lua state. Do not rely on it to keep the old configuration if the new one fails. The config loader may try fallback configurations, so a changed wallpaper or missing custom bindings can indicate fallback.
 
-### Bisecting Errors
+### Bisecting errors
 
 <span id="narrowing-it-down" />
 
-Temporarily disable half the relevant code, reload the test instance and repeat with the half containing the failure. Keep required imports and initialisation in place. If the config is version-controlled, use the [test-mode bisect workflow](testing-with-nested-compositor.md#bisect).
+Temporarily disable half the relevant code, reload the test instance and repeat with the half containing the failure. Keep required imports and initialization in place. If the config is version-controlled, use the [test-mode bisect workflow](testing-with-nested-compositor.md#bisect).
 
-## See Also
+## See also
 
 - [Troubleshooting](../troubleshooting.md)
 - [Migrating from AwesomeWM](../getting-started/migrating.md)

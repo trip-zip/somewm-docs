@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5
 title: Configure notifications
 description: Configure desktop notifications with naughty
 ---
@@ -8,7 +7,7 @@ description: Configure desktop notifications with naughty
 
 Configure `naughty` through notification rules, theme values and the existing `request::display` handler in `rc.lua`. The examples use `local naughty = require("naughty")` and the default config's `awful` and `modkey` locals.
 
-## Filter Notifications by App
+## Filter notifications by app
 
 <span id="rules-per-app" />
 
@@ -34,7 +33,7 @@ end)
 
 Use the app name sent with the notification, which can differ from the window's class. Strings support Lua patterns. See the [naughty reference](../reference/naughty/index.md) for matching fields and properties.
 
-## Set Up Urgency Styles
+## Set up urgency styles
 
 <span id="urgency-presets" />
 
@@ -57,7 +56,7 @@ ruled.notification.append_rule {
 
 A timeout of `0` disables automatic dismissal. With `ruled.notification` enabled, use rules for urgency styling. Its preset handler replaces the legacy urgency presets.
 
-## Set Up Do Not Disturb
+## Set up do not disturb
 
 <span id="do-not-disturb" />
 
@@ -77,7 +76,7 @@ awful.keyboard.append_global_keybindings({
 
 Suspension queues notifications. Notifications marked `ignore_suspend = true` still appear.
 
-### Let Critical Notifications Through
+### Let critical notifications through
 
 Inside the rules handler:
 
@@ -88,7 +87,7 @@ ruled.notification.append_rule {
 }
 ```
 
-### Filter by Message Content
+### Filter by message content
 
 To require both the application and a message pattern, put them together in `rule`:
 
@@ -101,7 +100,7 @@ ruled.notification.append_rule {
 
 Combining `rule = { app_name = ... }` with `rule_any = { message = ... }` would match either condition, including other applications. For several message patterns, append one rule per pattern.
 
-## Theme Notifications
+## Theme notifications
 
 <span id="theme" />
 
@@ -123,7 +122,7 @@ end
 
 See [notification theme variables](../reference/beautiful/theme-variables.md#notifications) for the full list.
 
-## Create a Custom Notification Widget
+## Create a custom notification widget
 
 <span id="a-custom-layout" />
 
@@ -161,7 +160,7 @@ end)
 
 The icon, title, message and action list receive the notification through the template. Compose them with [wibox layouts and containers](../reference/wibox/index.md).
 
-## Send Notifications from Lua
+## Send notifications from Lua
 
 <span id="from-lua" />
 
@@ -187,7 +186,7 @@ dbus-send --session --print-reply \
 
 Run one notification provider per D-Bus session. If another daemon owns the service, stop that daemon and remove its autostart entry before restarting your notification setup. Also check `naughty.suspended` and rules that set `ignore = true`.
 
-## See Also
+## See also
 
 - [Naughty Reference](../reference/naughty/index.md)
 - [Theme Variables](../reference/beautiful/theme-variables.md)

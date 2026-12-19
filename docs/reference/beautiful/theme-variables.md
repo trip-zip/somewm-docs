@@ -8,7 +8,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Theme variables
 
-The `beautiful` table supplies theme defaults to Lua modules. Annotations come from `@beautiful` LDoc tags in the [SomeWM source](https://github.com/trip-zip/somewm/tree/ea3a2a1a9e/lua). Source: `ea3a2a1a9e`. **477 documented**, 88 used-but-undocumented.
+The `beautiful` table supplies theme defaults to Lua modules. Annotations come from `@beautiful` LDoc tags in the [SomeWM source](https://github.com/trip-zip/somewm/tree/ea3a2a1a9e/lua). Source: `ea3a2a1a9e`. **477 documented**, 85 used-but-undocumented.
 
 See the [Theme Tutorial](../../tutorials/theme.md) for how to apply these in a custom theme.
 
@@ -70,7 +70,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | Variable | Type | Description | Source |
 | --- | --- | --- | --- |
 | `accessibility_cursor_finder_animated` <SomewmOnly /> | `boolean` | Animate the locator. With false, rings follow the pointer without shrinking and cursor size changes immediately. | [awful/accessibility.lua:40](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L40) |
-| `accessibility_cursor_finder_color` <SomewmOnly /> | `color` | Solid ring colour. | [awful/accessibility.lua:58](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L58) |
+| `accessibility_cursor_finder_color` <SomewmOnly /> | `color` | Solid ring color. | [awful/accessibility.lua:58](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L58) |
 | `accessibility_cursor_finder_cooldown` <SomewmOnly /> | `number` | Shake cooldown in seconds after deflation begins or the locator stops. | [awful/accessibility.lua:136](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L136) |
 | `accessibility_cursor_finder_deflate_delay` <SomewmOnly /> | `number` | Inactivity in seconds before cursor deflation. | [awful/accessibility.lua:112](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L112) |
 | `accessibility_cursor_finder_deflate_duration` <SomewmOnly /> | `number` | Cursor deflation duration in seconds. Zero snaps. | [awful/accessibility.lua:106](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L106) |
@@ -86,7 +86,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `accessibility_cursor_finder_over_magnification` <SomewmOnly /> | `number` | Additional magnification per repeated activation. | [awful/accessibility.lua:88](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L88) |
 | `accessibility_cursor_finder_radius` <SomewmOnly /> | `number` | Initial outer ring radius in logical pixels. | [awful/accessibility.lua:52](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L52) |
 | `accessibility_cursor_finder_ring_count` <SomewmOnly /> | `integer` | Number of concentric rings. | [awful/accessibility.lua:70](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L70) |
-| `accessibility_cursor_finder_sensitivity` <SomewmOnly /> | `number` | Required travelled-distance to bounding-diagonal ratio. | [awful/accessibility.lua:124](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L124) |
+| `accessibility_cursor_finder_sensitivity` <SomewmOnly /> | `number` | Required traveled-distance to bounding-diagonal ratio. | [awful/accessibility.lua:124](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L124) |
 | `accessibility_cursor_finder_shake_enabled` <SomewmOnly /> | `boolean` | Enable event-driven shake detection for this instance. | [awful/accessibility.lua:76](https://github.com/trip-zip/somewm/blob/main/lua/awful/accessibility.lua#L76) |
 | `calendar_popup_width` <SomewmOnly /> | `number` | The calendar width, when the popup is created without a `width`. With neither, the popup follows the calendar's content. | [awful/widget/calendar_popup.lua:49](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/calendar_popup.lua#L49) |
 | `calendar_style` | `cell_properties` | The generic calendar style table. Each table property can also be defined by `beautiful.calendar_[flag]_[property]=val`. | [awful/widget/calendar_popup.lua:43](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/calendar_popup.lua#L43) |
@@ -225,7 +225,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `tasklist_fg_urgent` | `string\|pattern` | The urgent clients foreground (text) color. | [awful/widget/tasklist.lua:140](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L140) |
 | `tasklist_floating` | `string` | Extra tasklist client property notification icon for clients with the floating property set. | [awful/widget/tasklist.lua:227](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L227) |
 | `tasklist_font` | `string` | The tasklist font. | [awful/widget/tasklist.lua:254](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L254) |
-| `tasklist_font_focus` | `string` | The focused client title alignment. | [awful/widget/tasklist.lua:262](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L262) |
+| `tasklist_font_focus` | `string` | The focused client title font. | [awful/widget/tasklist.lua:262](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L262) |
 | `tasklist_font_minimized` | `string` | The minimized clients font. | [awful/widget/tasklist.lua:270](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L270) |
 | `tasklist_font_urgent` | `string` | The urgent clients font. | [awful/widget/tasklist.lua:278](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L278) |
 | `tasklist_icon_size` | `integer` | The icon size. | [awful/widget/tasklist.lua:381](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/tasklist.lua#L381) |
@@ -396,7 +396,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `checkbox_border_width` | `number` | The outer (unchecked area) border width. | [wibox/widget/checkbox.lua:24](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L24) |
 | `checkbox_check_color` | `number` | The checked part filling color. | [wibox/widget/checkbox.lua:39](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L39) |
 | `checkbox_color` | `color` | The checkbox color. This will be used for the unchecked part border color and the checked part filling color. Note that `check_color` and `border_color` have priority over this property. | [wibox/widget/checkbox.lua:59](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L59) |
-| `checkbox_paddings` | `table\|number` | The padding between the outline and the progressbar. | [wibox/widget/checkbox.lua:50](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L50) |
+| `checkbox_paddings` | `table\|number` | The padding between the outline and the inner mark. | [wibox/widget/checkbox.lua:50](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L50) |
 | `checkbox_shape` | `gears.shape\|function` | The outer (unchecked area) shape. | [wibox/widget/checkbox.lua:44](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/checkbox.lua#L44) |
 | `flex_height` | `boolean` | Allow cells to have flexible height. Flexible height allow cells to adapt their height to fill the empty space at the bottom of the widget. | [wibox/widget/calendar.lua:66](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/calendar.lua#L66) |
 | `graph_bg` | `color` | The graph background color. Used, when the `background_color` property isn't set. | [wibox/widget/graph.lua:239](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/graph.lua#L239) |
@@ -432,7 +432,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `slider_handle_border_color` | `color` | The handle border_color. | [wibox/widget/slider.lua:166](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L166) |
 | `slider_handle_border_width` | `number` | The handle border width. | [wibox/widget/slider.lua:171](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L171) |
 | `slider_handle_color` | `color` | The handle color. | [wibox/widget/slider.lua:181](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L181) |
-| `slider_handle_cursor` | `string` | The cursor icon while grabbing the handle. The available cursor names are: | [wibox/widget/slider.lua:192](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L192) |
+| `slider_handle_cursor` | `string` | The cursor name while grabbing the handle (default `"fleur"`). | [wibox/widget/slider.lua:192](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L192) |
 | `slider_handle_shape` | `gears.shape` | The handle shape. | [wibox/widget/slider.lua:186](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L186) |
 | `slider_handle_width` | `number` | The handle width. | [wibox/widget/slider.lua:176](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/slider.lua#L176) |
 | `systray_hover_bg` <SomewmOnly /> | `string` | The hover background color. | [wibox/widget/systray_icon.lua:43](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/systray_icon.lua#L43) |
@@ -545,7 +545,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `animation_disappear_duration` <SomewmOnly /> | `number` | A client closing, in seconds. Needs an entrance from `animation_disappear` or `c.animation.disappear`. | [somewm/animation.lua:38](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L38) |
 | `animation_duration` <SomewmOnly /> | `number` | The duration for every trigger that has none of its own, in seconds. Applies to layout too. With no duration configured, nothing animates. 0 snaps. | [somewm/animation.lua:15](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L15) |
 | `animation_floating_duration` <SomewmOnly /> | `number` | A client toggling floating, in seconds. | [somewm/animation.lua:29](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L29) |
-| `animation_focus_duration` <SomewmOnly /> | `number` | The border colour easing on a focus change, in seconds. | [somewm/animation.lua:48](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L48) |
+| `animation_focus_duration` <SomewmOnly /> | `number` | The border color easing on a focus change, in seconds. | [somewm/animation.lua:48](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L48) |
 | `animation_layout_duration` <SomewmOnly /> | `number` | Tiled clients moving between slots, in seconds. 0 snaps. Requiring the deprecated `somewm.layout_animation` sets 0.15. | [somewm/animation.lua:20](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L20) |
 | `animation_maximize_duration` <SomewmOnly /> | `number` | A client maximizing or going fullscreen, in seconds. | [somewm/animation.lua:25](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L25) |
 | `animation_tag` <SomewmOnly /> | `string\|table` | The entrance and exit on a tag switch, same words as `animation_appear`. Defaults to `grow`. `c.animation.tag` can override it. | [somewm/animation.lua:63](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L63) |
@@ -567,11 +567,11 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `awesome_icon` | `string\|gears.surface` | The Awesome icon path. | [beautiful/init.lua:142](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L142) |
 | `bg_focus` | `color` | The default focused element background color. | [beautiful/init.lua:105](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L105) |
 | `bg_minimize` | `color` | The default minimized element background color. | [beautiful/init.lua:113](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L113) |
-| `bg_normal` | `color` | The default background color. The background color can be transparent. If there is a compositing manager such as compton, then it will be real transparency and may include blur (provided by the compositor). When there is no compositor, it will take a picture of the wallpaper and blend it. | [beautiful/init.lua:94](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L94) |
+| `bg_normal` | `color` | The default background color. Supports alpha transparency (`#RRGGBBAA`). | [beautiful/init.lua:94](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L94) |
 | `bg_urgent` | `color` | The default urgent element background color. | [beautiful/init.lua:109](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L109) |
 | `fg_focus` | `color` | The default focused element foreground (text) color. | [beautiful/init.lua:121](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L121) |
 | `fg_minimize` | `color` | The default minimized element foreground (text) color. | [beautiful/init.lua:129](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L129) |
-| `fg_normal` | `color` | The default focused element foreground (text) color. | [beautiful/init.lua:117](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L117) |
+| `fg_normal` | `color` | The default unfocused element foreground (text) color. | [beautiful/init.lua:117](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L117) |
 | `fg_urgent` | `color` | The default urgent element foreground (text) color. | [beautiful/init.lua:125](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L125) |
 | `font` | `string` | The default font. | [beautiful/init.lua:90](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L90) |
 | `icon_theme` | `string` | The icon theme name. It has to be a directory in `/usr/share/icons` or an XDG icon folder. | [beautiful/init.lua:137](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L137) |
@@ -579,7 +579,7 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 
 ## Undocumented (Used in Code)
 
-88 theme variables are read in source but lack an `@beautiful` annotation. Their types and accepted values are not annotated.
+85 theme variables are read in source but lack an `@beautiful` annotation. Their types and accepted values are not annotated.
 
 | Variable | Used at |
 | --- | --- |
@@ -627,11 +627,9 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `border_width_new` | [awful/permissions/init.lua:636](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/permissions/init.lua#L636) |
 | `border_width_normal` | [awful/permissions/init.lua:635](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/permissions/init.lua#L635) |
 | `border_width_urgent` | [awful/permissions/init.lua:637](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/permissions/init.lua#L637) |
-| `calendar_` | [awful/widget/calendar_popup.lua:45](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/widget/calendar_popup.lua#L45) |
 | `calendar_flex_height` | [wibox/widget/calendar.lua:422](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/wibox/widget/calendar.lua#L422) |
 | `clock_bg` | [somewmrc.lua:295](https://github.com/trip-zip/somewm/blob/v2.1.0/somewmrc.lua#L295) |
 | `hotkeys_opacity` | [awful/hotkeys_popup/widget.lua:420](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/hotkeys_popup/widget.lua#L420) |
-| `load_font` | [beautiful/init.lua:183](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/beautiful/init.lua#L183) |
 | `lockscreen_bg_color` | [lockscreen.lua:292](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L292) |
 | `lockscreen_border_color` | [lockscreen.lua:292](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L292) |
 | `lockscreen_clock_format` | [lockscreen.lua:292](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L292) |
@@ -643,7 +641,6 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `lockscreen_input_bg` | [lockscreen.lua:292](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L292) |
 | `lockscreen_wallpaper` | [lockscreen.lua:309](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L309) |
 | `lockscreen_wallpaper_overlay` | [lockscreen.lua:292](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/lockscreen.lua#L292) |
-| `notification_` | [naughty/notification.lua:852](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/naughty/notification.lua#L852) |
 | `notification_action` | [naughty/list/actions.lua:209](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/naughty/list/actions.lua#L209), [naughty/list/notifications.lua:190](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/naughty/list/notifications.lua#L190) |
 | `notification_padding` | [naughty/layout/box.lua:82](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/naughty/layout/box.lua#L82) |
 | `opacity_active` | [awful/permissions/init.lua:668](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/awful/permissions/init.lua#L668) |
@@ -672,10 +669,10 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `wallpaper_logo_color` | [somewmrc.lua:91](https://github.com/trip-zip/somewm/blob/v2.1.0/somewmrc.lua#L91), [somewmrc.lua:227](https://github.com/trip-zip/somewm/blob/v2.1.0/somewmrc.lua#L227) |
 | `xresources_dpi` | [gears/xresources.lua:171](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/gears/xresources.lua#L171) |
 
-## See Also
+## See also
 
 - [Theme Tutorial](../../tutorials/theme.md) – Build a custom theme
 - [Key Names](../key-names.md) – Common keybinding key names
-- [beautiful (AwesomeWM upstream docs)](https://awesomewm.org/apidoc/libraries/beautiful.html) – Full upstream API
+- [beautiful (AwesomeWM upstream docs)](https://awesomewm.org/apidoc/theme_related_libraries/beautiful.html) – Full upstream API
 
 <!-- generator: scripts/generate-theme-variables.mjs | source ref: main @ ea3a2a1a9e | regenerate with `npm run generate:reference` -->

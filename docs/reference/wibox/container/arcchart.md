@@ -14,23 +14,9 @@ Draws `value`, or each entry of `values`, as an arc around the edge of its box, 
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-arcchart.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-arcchart.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a 56 by 56 arcchart around a textbox with one property set.
+<WidgetSource file="container-arcchart.lua" summary="Every row is a 56 by 56 arcchart around a textbox with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-arcchart.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -62,13 +48,13 @@ local battery = wibox.widget {
 | `values` | table | `{}` | Several values, drawn one after another clockwise from `start_angle`. Overrides `value`. | |
 | `min_value` | number | `0` | The value where an arc starts. | |
 | `max_value` | number | `1` | The value that closes the circle. | |
-| `colors` | table | `beautiful.arcchart_color` | One color per arc, reused in turn. | A color that is not solid or a gradient warns once and is transparent. A gradient is drawn in the box. |
+| `colors` | table | `beautiful.arcchart_color` | One color per arc, reused in turn. | [Solid or gradient](../common.md#colors). A gradient is drawn in the box. |
 | `thickness` | number or nil | `beautiful.arcchart_thickness`, else `5` | Arc width in pixels. | |
 | `start_angle` | number | `beautiful.arcchart_start_angle`, else `math.pi` | Where the first arc starts, in radians clockwise from the right. `math.pi` is the left. | |
-| `rounded_edge` | boolean | `false` | Round the ends of each arc. | |
-| `bg` | color or nil | `beautiful.arcchart_bg` | A full ring drawn behind the arcs. | Same color rule. |
-| `border_width` | number | `0` | Outline around the ring. | |
-| `border_color` | color | `beautiful.arcchart_border_color` | Outline color. | Must be solid or it warns once and is transparent. |
+| `rounded_edge` | boolean | `beautiful.arcchart_rounded_edge`, else `false` | Round the ends of each arc. | |
+| `bg` | color or nil | `beautiful.arcchart_bg` | A full ring drawn behind the arcs. | [Solid or gradient](../common.md#colors). |
+| `border_width` | number | `beautiful.arcchart_border_width`, else `0` | Outline around the ring. | |
+| `border_color` | color | `beautiful.arcchart_border_color` | Outline color. | [Solid only](../common.md#colors). |
 | `paddings` | number or table | `beautiful.arcchart_paddings`, else `0` | Space between the box edge and the ring. | A negative value warns once and is 0. |
 
 Setting a property emits `property::<name>`.

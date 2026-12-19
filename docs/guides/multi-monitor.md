@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Set up multiple monitors
 description: Configure multiple screens and outputs
 ---
@@ -10,7 +9,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 Use a screen decoration handler to create tags and a wibar for each active screen. Configure physical displays through their `output` objects.
 
-## Screen Detection
+## Screen detection
 
 Inspect the active screens and their connectors:
 
@@ -22,7 +21,7 @@ end
 
 `screen[1]` is the first screen, `screen.primary` is the designated primary screen and `awful.screen.focused()` follows the screen focus policy. Screen indices can change when outputs are added or removed.
 
-## Per-Screen Setup
+## Per-screen setup
 
 The default config already handles `request::desktop_decoration`. Edit that handler rather than registering a second one that creates duplicate tags and bars.
 
@@ -44,7 +43,7 @@ end)
 
 `connect_for_each_screen` calls the function for existing screens and for screens added later. It does not provide the default config's tag restoration logic. Keep that logic when editing the shipped config.
 
-## Moving Windows Between Screens
+## Moving windows between screens
 
 <span id="moving-windows" />
 
@@ -73,25 +72,25 @@ end
 
 Passing a specific screen to `c:move_to_screen(s)` selects that screen. With no argument, the method cycles to the next screen.
 
-## Screen Geometry
+## Screen geometry
 
 `screen.geometry` describes the full logical rectangle. `screen.workarea` excludes panel struts. Both have `x`, `y`, `width` and `height` fields. Screen padding is a separate layout constraint.
 
-## Handling Hotplug
+## Handling hotplug
 
 <span id="hotplug" />
 
 `screen` emits `added` and `removed` as displays become available or unavailable. The default `awful.permissions.tag_screen` handler saves tag state when a screen disappears, and the default decoration handler restores it when the connector returns.
 
-To change that behaviour, use the paired save and restore examples in [Tag Persistence](tag-persistence.md). Client rules run when clients are managed, so an initial `screen` rule alone does not control every later hotplug migration.
+To change that behavior, use the paired save and restore examples in [Tag Persistence](tag-persistence.md). Client rules run when clients are managed, so an initial `screen` rule alone does not control every later hotplug migration.
 
-## Using the Output Object <SomewmOnly />
+## Using the output object <SomewmOnly />
 
 An output survives being disabled and enabled. Unplugging the display invalidates it, so keep persistent preferences by connector name or hardware identity rather than by the object itself.
 
-### Configure by Hardware {#configure-by-output}
+### Configure by hardware {#configure-by-output}
 
-The `added` handler also receives outputs already present when it is connected:
+The `added` handler also receives outputs already present when it is connected. `o.scale` and `s.scale` write the same output property, so configure scale in either this handler or [fractional scaling's `connect_for_each_screen`](fractional-scaling.md#setting-scale-from-lua), not both, and avoid running external output managers such as `kanshi` against the same outputs:
 
 ```lua
 output.connect_signal("added", function(o)
@@ -103,7 +102,7 @@ output.connect_signal("added", function(o)
 end)
 ```
 
-### Set Resolution and Transform
+### Set resolution and transform
 
 Look up the connector and check that it exists before assigning settings:
 
@@ -120,9 +119,9 @@ if portrait then
 end
 ```
 
-Choose a mode supported by the output. Positions are logical coordinates, so account for the neighbouring output's scale. See the [output reference](../reference/output.md) for available modes and configuration properties.
+Choose a mode supported by the output. Positions are logical coordinates, so account for the neighboring output's scale. See the [output reference](../reference/output.md) for available modes and configuration properties.
 
-## Different Configurations Per Screen
+## Different configurations per screen
 
 <span id="per-screen-differences" />
 
@@ -138,7 +137,7 @@ awful.tag(names, s, awful.layout.suit.tile)
 
 Use this in the branch that creates new tags, after checking for saved tags. To show a bar only on the primary screen, wrap the bar creation in `if s == screen.primary then ... end`.
 
-## Different Wallpaper Per Screen
+## Different wallpaper per screen
 
 Edit the existing `request::wallpaper` handler. Use `awful.wallpaper` in 2.1:
 
@@ -164,11 +163,11 @@ Place the images beside `rc.lua`. Each handler uses the screen's current connect
 
 <span id="when-a-screen-is-missing-or-misordered" />
 
-Run `somewm-client screen list` to check active screens, or `wlr-randr` to inspect output configuration. Identify monitors by connector or hardware properties when screen order changes. If windows return to the wrong tags after reconnecting, check the save/restore logic described in [Tag Persistence](tag-persistence.md).
+Run `somewm-client output list` and `somewm-client screen list` to inspect active connectors and screens (or `wlr-randr` if you also use external output-management tools). Identify monitors by connector or hardware properties when screen order changes. If windows return to the wrong tags after reconnecting, check the save/restore logic described in [Tag Persistence](tag-persistence.md).
 
-## See Also
+## See also
 
 - [Output Reference](../reference/output.md)
 - [Object Model](../concepts/object-model.md)
 - [Fractional Scaling](fractional-scaling.md)
-- [AwesomeWM Screen API](https://awesomewm.org/doc/api/classes/screen.html)
+- [AwesomeWM Screen API](https://awesomewm.org/apidoc/core_components/screen.html)

@@ -14,23 +14,9 @@ Draws a ring around its box and fills it clockwise from the top in proportion to
 
 Each row sets one property. The outline is the box the container was given.
 
-<WidgetSource>
-
-Save this as `/tmp/container-radialprogressbar.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/container-radialprogressbar.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is a 56 by 56 radial progress bar around a textbox with one property set.
+<WidgetSource file="container-radialprogressbar.lua" summary="Every row is a 56 by 56 radial progress bar around a textbox with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/container-radialprogressbar.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
@@ -56,8 +42,8 @@ local ring = wibox.widget {
 | `value` | number | `0` | The filled amount between `min_value` and `max_value`. | |
 | `min_value` | number | `0` | The empty value. | |
 | `max_value` | number | `1` | The full value. | |
-| `color` | color | `beautiful.radialprogressbar_color` | Fill of the filled part. | Must be solid or it warns once and is transparent. |
-| `border_color` | color | `beautiful.radialprogressbar_border_color` | The unfilled track. | Same rule. |
+| `color` | color | `beautiful.radialprogressbar_color` | Fill of the filled part. | [Solid only](../common.md#colors). |
+| `border_color` | color | `beautiful.radialprogressbar_border_color` | The unfilled track. | [Solid only](../common.md#colors). |
 | `border_width` | number | `beautiful.radialprogressbar_border_width`, else `2` | Ring thickness. | |
 
 Setting a property emits `property::<name>`.

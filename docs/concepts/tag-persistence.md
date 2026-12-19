@@ -1,5 +1,4 @@
 ---
-sidebar_position: 11
 title: Why tags persist
 description: How the default config restores tags after a monitor reconnects.
 ---
@@ -27,7 +26,7 @@ Restoration recreates all tags first, then assigns each surviving client its sav
 
 - The key is the connector name, such as `HDMI-A-1`, not monitor make, model or serial. Moving the monitor to another connector does not match the saved entry.
 - Saved entries live in Lua memory. A process restart or Lua-state rebuild loses pending entries for disconnected screens. Active tags have a separate reload restoration path.
-- Custom screen-decoration code must include restoration if it wants this behaviour. The permissions library only supplies the save handler.
+- Custom screen-decoration code must include restoration if it wants this behavior. The permissions library only supplies the save handler.
 - Clients that close before reconnection are skipped.
 
-See the [guide](../guides/tag-persistence.md) to customise saving and restoration, or the [reference](../reference/tag-persistence.md) for the saved-state format.
+See the [guide](../guides/tag-persistence.md) to customize saving and restoration, or the [reference](../reference/tag-persistence.md) for the saved-state format.

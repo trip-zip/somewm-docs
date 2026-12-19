@@ -1,5 +1,4 @@
 ---
-sidebar_position: 9
 title: Keep tags across monitor hotplug
 description: Customize tag save and restore across monitor hotplug
 ---
@@ -10,13 +9,13 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 Keep the default save and restore handlers to recover tags when a monitor reconnects. Replace both when you need additional properties or a different monitor key.
 
-## How the Default Config Works
+## How the default config works
 
 `awful.permissions.tag_screen` saves tag state on `request::screen` with context `"removed"`. It stores names, selection, layout, master width and count, gap and client membership in `awful.permissions.saved_tags`, keyed by connector name.
 
 The default `request::desktop_decoration` handler restores that state when the connector returns. This table is in memory only and is lost when the Lua state is rebuilt. Active-tag restoration during hot-reload is separate from this table. See [Tag Persistence](../concepts/tag-persistence.md#limits).
 
-## Save Additional Properties
+## Save additional properties
 
 <span id="save-more-properties" />
 
@@ -94,7 +93,7 @@ end
 
 The two-pass restoration collects every saved tag for each client before assigning membership. Otherwise, a client on several tags would end up on only the last one. Closed clients are skipped. The example restores saved clients even if they moved elsewhere while the output was absent.
 
-## Persist Different Tags Per Output
+## Persist different tags per output
 
 <span id="variations" />
 
@@ -110,7 +109,7 @@ awful.tag(names, s, awful.layout.suit.tile)
 
 This runs only when no saved state exists.
 
-## Match by Monitor Identity Instead of Connector
+## Match by monitor identity instead of connector
 
 Replace `output_key` in the paired example above with:
 
@@ -128,7 +127,7 @@ end
 
 Both save and restore must use the same key. Some monitors omit a serial or report identical identity fields. In that case, use connector names or your own explicit mapping.
 
-## Disable Tag Persistence
+## Disable tag persistence
 
 Disconnect the save handler:
 
@@ -147,7 +146,7 @@ Then replace the restoration branch in your existing decoration handler with ord
 - **State disappears after reload:** entries for disconnected outputs are Lua state and are not preserved.
 - **A client returns to a rule-selected tag:** rules run during management, including after reload.
 
-## See Also
+## See also
 
 - [Tag Persistence Concepts](../concepts/tag-persistence.md)
 - [Tag Persistence Reference](../reference/tag-persistence.md)

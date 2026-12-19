@@ -1,12 +1,11 @@
 ---
-sidebar_position: 21
 title: Replace a default handler
 description: Disconnect and replace the default behavior on request::* signals
 ---
 
 # Replace a default handler
 
-Disconnect the existing function before connecting its replacement. Passing a new function with the same body does not disconnect the old one. Keep the function reference if you will need to remove it later.
+When you connect your own `request::border`, `request::tag`, or `request::activate` handler and see the default policy overwrite or run alongside it, disconnect the default function before connecting your replacement. Passing a new function with the same body does not disconnect the old one, so keep the function reference if you will need to remove it later.
 
 The examples below belong in `rc.lua` after `local awful = require("awful")`.
 
@@ -36,7 +35,7 @@ client.disconnect_signal("request::border", awful.permissions.update_border)
 client.connect_signal("request::border", my_border_handler)
 ```
 
-This replaces the whole border policy, including theme handling for urgency. If only the normal focus colours need changing, set the theme's `border_focus` and `border_normal` instead.
+This replaces the whole border policy, including theme handling for urgency. If only the normal focus colors need changing, set `beautiful.border_color_active` and `beautiful.border_color_normal` in your theme instead.
 
 ## Example 2: pin everything to tag 1
 

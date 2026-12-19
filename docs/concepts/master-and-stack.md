@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Master and stack
 description: How tile assigns clients to primary and secondary areas.
 ---
@@ -11,6 +10,8 @@ The `tile` layout divides the workarea into a master area and a secondary area c
 The first `master_count` eligible clients occupy the master area. The rest occupy the secondary area. With the default settings, master is on the left and the secondary area is on the right. When there are no secondary clients, master fills the workarea.
 
 ## Client order
+
+<span id="new-windows-go-to-master" />
 
 The layout uses visible, non-floating clients in client-list order. Mapping appends to that list. Rules, swaps and section helpers can rearrange it. Keyboard focus and raising do not determine the master client.
 
@@ -24,9 +25,6 @@ The default **Mod4 + Ctrl + Return** binding swaps the target client with the fi
 
 ## Tag properties
 
-<span id="new-windows-go-to-master" />
-<span id="which-layouts-use-it" />
-
 | Property | Default | Effect in `tile` | Default shortcut |
 | --- | --- | --- | --- |
 | `master_count` | 1 | Number of master clients | Mod4+Shift+h adds one, Mod4+Shift+l removes one |
@@ -37,6 +35,8 @@ The default **Mod4 + Ctrl + Return** binding swaps the target client with the fi
 Theme and tag settings can override these defaults. With four secondary clients, `column_count = 2` makes two columns of two clients.
 
 ## Which layouts use the split
+
+<span id="which-layouts-use-it" />
 
 | Layout | Arrangement |
 | --- | --- |

@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Migrating from AwesomeWM
 description: Check an AwesomeWM configuration, replace X11 dependencies and port widgets for SomeWM 2.1.
 ---
@@ -30,9 +29,9 @@ Warnings and critical findings produce a non-zero exit status by default. To fai
 somewm --check ~/.config/awesome/rc.lua --check-level=critical
 ```
 
-A reviewed false positive can be suppressed with `-- somewm:ignore` on that line. Both the checker and startup scan recognise it.
+A reviewed false positive can be suppressed with `-- somewm:ignore` on that line. Both the checker and startup scan recognize it.
 
-The startup scan is advisory. SomeWM still attempts the config. A ten-second timeout interrupts a config that hangs during loading, after which SomeWM attempts a fallback. The timeout does not protect later signal or timer callbacks.
+The startup scan only warns; SomeWM still tries to load your config. If loading hangs for more than ten seconds, SomeWM aborts and falls back to the default config (this timeout applies only during initial load, not to later signal or timer callbacks).
 
 ## X11 tools and their replacements
 
@@ -42,6 +41,9 @@ The startup scan is advisory. SomeWM still attempts the config. A ten-second tim
 | `xprop` | Client properties. Native Wayland clients expose their application ID as `c.class`, while XWayland clients can also supply X11 metadata |
 | `xdotool` | `root.fake_input()` from Lua, or a tool using an input protocol SomeWM supports |
 | `scrot`, `maim`, ImageMagick `import` | [Screenshot APIs](../guides/screenshots.md) or `grim` |
+| `xclip`, `xsel` | `wl-clipboard` (`wl-copy`, `wl-paste`) and `cliphist` ([Clipboard persistence](../guides/autostart.md#clipboard-persistence)) |
+| `feh`, `nitrogen` | `awful.wallpaper` or `theme.wallpaper` ([Wallpapers](../guides/multi-monitor.md#different-wallpaper-per-screen)) |
+| `dmenu`, `rofi` | Wayland launchers such as `fuzzel`, `wofi`, or `rofi-wayland` |
 | `xset r rate` | `awful.input.keyboard_repeat_delay` in milliseconds and `keyboard_repeat_rate` in repeats per second |
 | `xbacklight` | `brightnessctl` as a separate process |
 | `xrdb` | Configure native applications directly. SomeWM's `gears.xresources` reads resource files, not the X server database |
@@ -59,9 +61,9 @@ end
 
 ## GTK and GDK inside the compositor {#gtkgdk-via-lgi}
 
-Display initialisation inside the compositor can deadlock: GTK or GDK waits for a display-server response while SomeWM is still executing that code. Deferring the call to a timer or signal handler does not help because those callbacks use the same thread.
+Display initialization inside the compositor can deadlock: GTK or GDK waits for a display-server response while SomeWM is still executing that code. Deferring the call to a timer or signal handler does not help because those callbacks use the same thread.
 
-SomeWM suppresses GTK initialisation, but this does not make display-dependent GTK operations usable. `Gtk.IconTheme.get_default()` needs an initialised display. Importing `Gdk` can still block through LGI overrides. Run settings windows as separate processes instead of calling `Gtk.main()` or `app:run()` inside the config.
+SomeWM suppresses GTK initialization, but this does not make display-dependent GTK operations usable. `Gtk.IconTheme.get_default()` needs an initialized display. Importing `Gdk` can still block through LGI overrides. Run settings windows as separate processes instead of calling `Gtk.main()` or `app:run()` inside the config.
 
 `GdkPixbuf` decodes images without a display. For icon lookup without GTK:
 
@@ -76,7 +78,7 @@ Native Wayland clients do not provide the X11 window-icon property. SomeWM attem
 
 ## X11 properties {#x11-properties}
 
-| API | SomeWM behaviour |
+| API | SomeWM behavior |
 | --- | --- |
 | `awesome.get_xproperty`, `awesome.set_xproperty` | Undefined. Calling either raises a Lua error |
 | `awesome.register_xproperty` | Accepts the declaration but does nothing |
@@ -99,7 +101,7 @@ somewm-client test start --name migration --config ~/somewm-test/rc.lua
 somewm-client test logs --name migration
 ```
 
-Use `--host x11` on an X11 host. Test shortcuts, widget updates, application rules and reloads. A successful startup ping does not prove your config loaded, because SomeWM may have used a fallback. Read the log.
+Use `--host x11` on an X11 host. Test shortcuts, widget updates, application rules, and reloads. Check the log even if startup succeeds, since SomeWM may have fallen back to the default config.
 
 ```bash
 somewm-client test stop --name migration

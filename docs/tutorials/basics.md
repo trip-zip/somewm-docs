@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 title: Learn the basics
 description: Open and tile windows, switch tags, and change your terminal in SomeWM 2.1.
 ---
@@ -22,7 +21,7 @@ If nothing opens, check that `foot` is installed or change `terminal` as shown b
 
 <span id="layouts" />
 
-Press **Mod4+j** and **Mod4+k** to cycle focus. The focused window gets the active border colour.
+Press **Mod4+j** and **Mod4+k** to cycle focus. The focused window gets the active border color.
 
 With tile selected, press **Mod4+h** to shrink the master area and **Mod4+l** to enlarge it. Press **Mod4+Shift+c** to close the focused window.
 
@@ -49,7 +48,7 @@ You can also click a tag in the bar.
 <span id="the-desktop" />
 <span id="mouse" />
 
-The top **wibar** contains the launcher menu, tags, run prompt, tasklist, tray, clock and layout indicator. The clock sits at the centre of the screen. Click the layout indicator to cycle layouts.
+The top **wibar** contains the launcher menu, tags, run prompt, tasklist, tray, clock and layout indicator. The clock sits at the center of the screen. Click the layout indicator to cycle layouts.
 
 Press **Mod4+r**, type an installed application's command, then press Return. The application opens on the selected tag. Escape cancels the prompt.
 

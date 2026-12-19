@@ -1,18 +1,17 @@
 ---
-sidebar_position: 10
 title: Key names
 description: Modifier keys and key name reference
 ---
 
 # Key names
 
-Names you can pass to `awful.key` and `awful.button`. For the full enumeration of every keysym SomeWM accepts (~2,629 entries including international and dead keys), see **[All Keysyms](/docs/next/reference/key-names-all)**.
+Names you can pass to `awful.key` and `awful.button`. For the full enumeration of every keysym SomeWM accepts (~2,629 entries including international and dead keys), see **[All Keysyms](./key-names-all.md)**.
 
 :::tip Case-insensitive
 SomeWM resolves keys via `xkb_keysym_from_name()` with the case-insensitive flag set. `"Return"`, `"return"`, and `"RETURN"` all resolve to the same keysym.
 :::
 
-## Finding a Key's Name
+## Finding a key's name
 
 Run `wev` inside SomeWM to read keysyms:
 
@@ -26,9 +25,9 @@ Pass the `sym:` value to `awful.key`.
 
 This matters most where the name is not what is printed on the keycap. `,` reports `comma`, `;` reports `semicolon`, and Page Up reports `Prior`.
 
-Install your distribution’s `wev` package if the command is missing.
+Install your distribution's `wev` package if the command is missing.
 
-## Modifier Keys
+## Modifier keys
 
 Pass modifiers as the first argument to `awful.key`.
 
@@ -45,7 +44,7 @@ Pass modifiers as the first argument to `awful.key`.
 | `"Mod5"` | Mod5 | Often AltGr / ISO Level 3 |
 | `"Any"` | wildcard | Matches any modifier combination |
 
-### Combining Modifiers
+### Combining modifiers
 
 | Combination | Modifier table |
 | --- | --- |
@@ -59,7 +58,7 @@ Pass modifiers as the first argument to `awful.key`.
 
 `"Super"` and `"Alt"` are not modifier aliases in 2.1. Use `"Mod4"` and `"Mod1"`.
 
-## Common Key Names
+## Common key names
 
 | Key | Lua Name |
 |-----|----------|
@@ -81,7 +80,7 @@ Pass modifiers as the first argument to `awful.key`.
 | Num Lock | `"Num_Lock"` |
 | Scroll Lock | `"Scroll_Lock"` |
 
-## Arrow Keys
+## Arrow keys
 
 | Key | Lua Name |
 |-----|----------|
@@ -90,14 +89,14 @@ Pass modifiers as the first argument to `awful.key`.
 | Up Arrow | `"Up"` |
 | Down Arrow | `"Down"` |
 
-## Function Keys
+## Function keys
 
 | Key | Lua Name |
 |-----|----------|
 | F1 – F12 | `"F1"` through `"F12"` |
 | F13 – F35 | `"F13"` through `"F35"` (available, rarely physical) |
 
-## Letters and Numbers
+## Letters and numbers
 
 | Key | Lua Name |
 |-----|----------|
@@ -139,7 +138,7 @@ Pass modifiers as the first argument to `awful.key`.
 | Keypad Decimal | `"KP_Decimal"` |
 | Keypad Equal | `"KP_Equal"` |
 
-## Media Keys
+## Media keys
 
 | Key | Lua Name |
 |-----|----------|
@@ -161,7 +160,7 @@ Pass modifiers as the first argument to `awful.key`.
 | Mail | `"XF86Mail"` |
 | Browser | `"XF86WWW"` |
 
-## Mouse Buttons
+## Mouse buttons
 
 | Button | Number |
 |--------|--------|
@@ -199,9 +198,9 @@ end)
 
 See [keybinding patterns](../guides/keybinding-patterns.md) for mouse bindings and media keys.
 
-## See Also
+## See also
 
-- [All Keysyms](/docs/next/reference/key-names-all) – Full enumeration of every xkbcommon keysym
-- [Keybindings Tutorial](/docs/next/tutorials/keybindings) – Learn how to create keybindings
-- [Default Keybindings](/docs/next/reference/default-keybindings) – Built-in shortcuts
-- [awful.key (AwesomeWM docs)](https://awesomewm.org/apidoc/libraries/awful.key.html) – Complete API reference
+- [All Keysyms](./key-names-all.md) – Full enumeration of every xkbcommon keysym
+- [Keybindings Tutorial](../tutorials/keybindings.md) – Learn how to create keybindings
+- [Default Keybindings](./default-keybindings.md) – Built-in shortcuts
+- [awful.key (AwesomeWM docs)](https://awesomewm.org/apidoc/input_handling/awful.key.html) – Complete API reference

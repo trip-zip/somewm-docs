@@ -1,5 +1,4 @@
 ---
-sidebar_position: 9
 title: Screenshots
 description: How desktop, screen and client captures use the rendered scene and logical coordinates.
 ---

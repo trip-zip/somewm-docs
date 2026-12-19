@@ -1,5 +1,4 @@
 ---
-sidebar_position: 3
 title: Add keybindings
 description: Add custom keyboard shortcuts to SomeWM
 ---
@@ -25,9 +24,9 @@ awful.keyboard.append_global_keybindings({
 })
 ```
 
-Reload with **Mod4+Ctrl+r**, then press **Mod4+b**. Firefox should open. Press **Mod4+s** and find “open browser” in the launcher group.
+Reload with **Mod4+Ctrl+r**, then press **Mod4+b** to open Firefox. Press **Mod4+s** and find "open browser" in the launcher group.
 
-`awful.key` creates a binding. `append_global_keybindings` registers it. The arguments specify modifiers, key, callback, and help text. `{}` means no modifiers, and `{ modkey, "Shift" }` requires both keys.
+Each `awful.key` entry takes a modifier list (`{}` for none, or `{ modkey, "Shift" }` for combinations), a key name, a callback function, and metadata for the **Mod4+s** help popup.
 
 ## Add a shortcut for the focused window
 
@@ -46,8 +45,8 @@ Reload, focus a window, and press **Mod4+Shift+o** twice. The window should beco
 
 The unmodified **Mod4+o** already moves a window to another screen, so this example adds Shift to avoid that conflict.
 
-For another key, use the `sym:` name reported by `wev` on Wayland. See [key names](../reference/key-names.md) and [default bindings](../reference/default-keybindings.md) before assigning a shortcut.
+For another key, install `wev` (a Wayland event viewer) and use the `sym:` name it prints when you press the key. See [key names](../reference/key-names.md) and [default bindings](../reference/default-keybindings.md) before assigning a shortcut.
 
 If a shortcut does nothing, check the key name, reload the saved file, and look for duplicate bindings or an error notification. Test the application command in a terminal too.
 
-To move bindings into a separate module, see [Keybinding Patterns](../guides/keybinding-patterns.md).
+Continue with [Make a theme](theme.md), or see [Organize keybindings](../guides/keybinding-patterns.md) to split bindings into separate modules.

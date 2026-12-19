@@ -1,16 +1,13 @@
 ---
-sidebar_position: 1
 title: wibox
-description: Every stock widget, container and layout, with a page each.
+description: Reference for wibox widgets, containers, layouts, and wibars.
 ---
 
 # wibox
 
-`wibox` provides the window that shows widgets, and the widgets, containers and layouts that go in it. [The object model](../../concepts/object-model.md#widget) defines the terms.
+`wibox` provides the drawable window class plus built-in widgets, containers, and layouts. See [The object model](../../concepts/object-model.md#widget) for the architecture and [common properties, methods, and signals](./common.md) for members inherited from `wibox.widget.base`.
 
-SomeWM has three layers. **Primitives** are the objects C gives Lua: `wibox`, `client`, `screen`, `tag`, input and signals. **Built-ins** are everything Lua composes from them: the classes on this page, plus `awful.popup`, `awful.wibar`, `awful.menu`, `naughty` and the rest. **Usability widgets** are whole features built from built-ins and wired into the default configuration: the launcher, the hotkeys popup, the notification history. Everything SomeWM ships is built from the same parts you get, so you can take it as is, change it, or leave it out. This reference covers the built-ins in `wibox`.
-
-Each class below has its own page with every property, method and signal, and what SomeWM does differently from AwesomeWM. Properties and signals shared by every class are on the [common page](./common.md). Every widget and container has a page. Layout pages wait for the Clay documentation, since a layout's behavior is a Clay sizing rule; until then the upstream page is the property list and the [compatibility list](../deviations.md) has the SomeWM differences.
+Every widget and container below has a local reference page documenting its properties, methods, signals, and SomeWM differences. Layout classes link to upstream AwesomeWM property lists until dedicated Clay layout pages are added; see [AwesomeWM compatibility](../deviations.md) for SomeWM differences.
 
 The [animation reference](../animation.md) covers frame transitions on wiboxes, popups and wibars, and property animations on their widgets.
 
@@ -59,14 +56,14 @@ Arrange several children.
 
 | Class | Arranges children |
 | --- | --- |
-| `wibox.layout.align` | In three slots: start, middle, end |
-| `wibox.layout.fixed` | In order, each at its own size |
-| `wibox.layout.flex` | In order, all the same size |
-| `wibox.layout.grid` | In rows and columns |
-| `wibox.layout.manual` | At positions you give |
-| `wibox.layout.overflow` | In order, scrolling when they do not fit |
-| `wibox.layout.ratio` | In order, each with a share of the space |
-| `wibox.layout.stack` | On top of one another |
+| [`wibox.layout.align`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.align.html) | In three slots: start, middle, end |
+| [`wibox.layout.fixed`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.fixed.html) | In order, each at its own size |
+| [`wibox.layout.flex`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.flex.html) | In order, all the same size |
+| [`wibox.layout.grid`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.grid.html) | In rows and columns |
+| [`wibox.layout.manual`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.manual.html) | At positions you give |
+| `wibox.layout.overflow` | In order, scrolling when they do not fit (see [overflow signals](../signals.md#overflow-layout-signals)) |
+| [`wibox.layout.ratio`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.ratio.html) | In order, each with a share of the space |
+| [`wibox.layout.stack`](https://awesomewm.org/apidoc/widget_layouts/wibox.layout.stack.html) | On top of one another |
 
 `align`, `fixed`, `flex`, `overflow` and `ratio` come as `.horizontal` and `.vertical`. `grid` has `.horizontal` and `.vertical` too, naming the direction it grows in.
 
@@ -74,6 +71,7 @@ Arrange several children.
 
 | Page | Covers |
 | --- | --- |
+| [`wibox` (upstream)](https://awesomewm.org/apidoc/popups_and_bars/wibox.html) | Drawable compositor window hosting a widget tree |
 | [Wibar properties](./wibar.md) | `awful.wibar`, a wibox on a screen edge |
 
 ## Writing a widget tree

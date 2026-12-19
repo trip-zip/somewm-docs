@@ -14,23 +14,9 @@ Shows one image. Without a size from `forced_width`, `forced_height` or an ances
 
 Each row sets one property. The outline is the box the widget was given.
 
-<WidgetSource>
-
-Save this as `/tmp/widget-imagebox.lua`, then run:
-
-```sh
-somewm-client eval 'dofile("/tmp/widget-imagebox.lua")'
-```
-
-It opens the figure on your focused screen and closes after two minutes. Every row is the same Cairo-drawn 64 by 40 image with one property set.
+<WidgetSource file="widget-imagebox.lua" summary="Every row is the same Cairo-drawn 64 by 40 image with one property set.">
 
 <FigureLua />
-
-[Download the Lua file](/img/reference/wibox/widget-imagebox.lua). To close it early:
-
-```sh
-somewm-client eval 'if somewm_reference_figure then somewm_reference_figure.stop() end'
-```
 
 </WidgetSource>
 
