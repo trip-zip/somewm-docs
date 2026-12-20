@@ -372,7 +372,7 @@ Test mode starts a separate compositor under Wayland, X11, or a headless backend
 |--------|-------------|
 | `--config FILE` | Path to the `rc.lua` to load. If omitted, the nested somewm follows its normal lookup. |
 | `--name NAME` | Instance name. Default `test`. 1 to 64 characters from `[A-Za-z0-9._-]`, no leading `.`. Each instance gets its own state dir at `$XDG_RUNTIME_DIR/somewm-test/<name>/`. |
-| `--host wayland\|x11\|headless` | Outer compositor type. Defaults to `wayland`. Specify `x11` explicitly on an X11 host. `headless` skips display nesting (no window opens) and is used by CI harnesses. Typically paired with `WLR_RENDERER=pixman`. |
+| `--host wayland\|x11\|headless` | Outer compositor type. Defaults to `wayland`. Specify `x11` explicitly on an X11 host. `headless` skips display nesting (no window opens) and is used by CI harnesses. On hosts without a GPU, pair with `WLR_RENDERER=gles2 LIBGL_ALWAYS_SOFTWARE=1`. |
 | `--keybinds auto\|inhibit\|remap\|none` | How keys reach the nested somewm. `auto` tries the shortcut inhibitor protocol and falls back to `Mod4 -> Mod1` remap if the host doesn't support it. |
 | `--no-marker` | Skip the wibar marker textbox (cosmetic only). |
 | `--force` | Replace an already-running instance with the same name. |

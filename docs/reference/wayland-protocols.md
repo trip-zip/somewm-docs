@@ -75,7 +75,7 @@ SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_outp
 | `wp_presentation` | 2 | Frame timestamps |
 | `wl_drm` | 2 | Legacy, superseded by `zwp_linux_dmabuf_v1` |
 
-`wl_drm` and `zwp_linux_dmabuf_v1` require a renderer with DMA-BUF support. Explicit sync additionally requires a DRM file descriptor and timeline support in both the renderer and backend. These are absent from a Pixman headless session.
+`wl_drm` and `zwp_linux_dmabuf_v1` require a renderer with DMA-BUF support. Explicit sync additionally requires a DRM file descriptor and timeline support in both the renderer and backend. These are absent from a software-GL headless session.
 
 ## Idle
 

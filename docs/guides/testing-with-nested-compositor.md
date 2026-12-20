@@ -91,7 +91,7 @@ Keep required widget modules and themes in the same checkout so each tested revi
 ### Headless integration testing for CI {#headless-ci}
 
 ```bash
-WLR_RENDERER=pixman somewm-client test start \
+WLR_RENDERER=gles2 LIBGL_ALWAYS_SOFTWARE=1 somewm-client test start \
     --name ci --host headless --config ./rc.lua
 trap 'somewm-client test stop --name ci' EXIT
 

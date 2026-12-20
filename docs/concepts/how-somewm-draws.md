@@ -51,7 +51,7 @@ Clay produces drawing commands containing positions, sizes, clipping and drawing
 
 Solid rectangles, borders and rounded corners use scene rectangles. Text, images, paths and shadows use cached raster content. Cairo and Pango still help render that content, but SomeWM does not call a `draw` method on each widget. Changing the content, size, output scale or clipping path can require a new raster image.
 
-Finally, wlroots combines the scene contents using the GPU or pixman and presents them on the output. Clay calculates layout. It does not draw application pixels or present frames.
+Finally, wlroots combines the scene contents with GLES2 (GPU or software GL) and presents them on the output. Clay calculates layout; it does not draw application pixels or present frames.
 
 ## Inspecting the result {#state-layout-and-scene}
 

@@ -26,7 +26,7 @@ If a syntax or runtime error prevents `rc.lua` from loading, SomeWM falls back t
 
 ### Black screen or missing cursor on NVIDIA or in a VM
 
-- **Virtual machines / no GPU acceleration:** Launch with `WLR_RENDERER=pixman dbus-run-session somewm` to force software rendering.
+- **Virtual machines / no GPU acceleration:** SomeWM requires GLES2; launch with `WLR_RENDERER=gles2 LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session somewm` to use a software GL stack.
 - **NVIDIA proprietary driver:** Ensure kernel mode setting is enabled (`nvidia_drm.modeset=1`). If the pointer cursor disappears, start SomeWM with `WLR_NO_HARDWARE_CURSORS=1`.
 
 ## Widgets
@@ -58,7 +58,7 @@ The tray uses StatusNotifierItem (SNI) over D-Bus; XEmbed-only applications do n
 | Symptom | Cause and fix |
 | --- | --- |
 | Mod4 keys do nothing in the nested window | The host does not forward shortcuts, and the status block prints `! outer compositor did not advertise shortcut inhibitor`. Every `Mod4` binding is remapped to `Mod1`, so press Alt instead ([per host](guides/testing-with-nested-compositor.md#keybindings-per-host)). |
-| `nested compositor exited before IPC was ready` | Run `somewm-client test logs --name <n>` to read the traceback. Common causes: a `require` not on the Lua path (`--config` sets only `rc.lua`), a nested backend needing `WLR_RENDERER=pixman`, or an API missing from the installed version. |
+| `nested compositor exited before IPC was ready` | Run `somewm-client test logs --name <n>` to read the traceback. Common causes: a `require` not on the Lua path (`--config` sets only `rc.lua`), a headless/nested backend needing `WLR_RENDERER=gles2 LIBGL_ALWAYS_SOFTWARE=1` on hosts without a GPU, or an API missing from the installed version. |
 | `test stop` hangs or the state directory stays | `test stop` sends SIGTERM and waits up to five seconds before SIGKILL. If the process is already gone, removing `"$XDG_RUNTIME_DIR/somewm-test/<n>"` manually is safe. |
 | `test list` shows `stale` | The compositor died without cleanup. Run `somewm-client test stop --name <n>` (or remove the state directory above) to clear the entry. |
 

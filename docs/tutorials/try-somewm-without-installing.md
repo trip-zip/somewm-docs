@@ -23,7 +23,7 @@ somewm-client test start
 
 On an X11 desktop, use `somewm-client test start --host x11` instead.
 
-A window titled `somewm:test:test` opens using your normal config search path (pass `--config NONE` if you already have a custom `rc.lua` and want to follow the default steps below). Check the `keybinds:` line printed in your terminal: if your outer compositor cannot forward Super shortcuts, the nested session remaps Mod4 to Alt (Mod1).
+A window titled `somewm:test:test` opens using your normal config search path (pass `--config /usr/local/share/somewm/somewmrc.lua`, or your package's installed `somewmrc.lua`, if you already have a custom `rc.lua` and want to follow the default steps below). Check the `keybinds:` line printed in your terminal: if your outer compositor cannot forward Super shortcuts, the nested session remaps Mod4 to Alt (Mod1).
 
 ## Open a terminal
 
