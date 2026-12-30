@@ -7,7 +7,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Round client corners <SomewmOnly />
 
-Use `client.shape` to round a client frame's corners (content and titlebars together). On development builds (2.2 / unreleased), you can also set `client.content_radius` to round [client content](../concepts/object-model.md#client) independently inside a rectangular frame.
+Use `client.shape` to round a client frame's corners (content and titlebars together), or set `client.content_radius` to round [client content](../concepts/object-model.md#client) independently inside a rectangular frame.
 
 ## Share a radius between content and titlebars
 
@@ -63,10 +63,6 @@ somewm-client eval 'for _, c in ipairs(client.get()) do c.shape = nil; c.content
 Border width stays at zero. See [somewm-client](../reference/somewm-client.md#eval-constraints) for `eval` constraints.
 
 ## Round content inside square titlebars
-
-:::note Unreleased (2.2 dev)
-`content_radius`, `content_background_color` and titlebar `corner_padding` are unreleased and unavailable in 2.1.2.
-:::
 
 Add a rule after your general client rules:
 

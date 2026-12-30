@@ -91,7 +91,7 @@ function BuildSomething() {
   return (
     <section className={styles.kiln}>
       <div className={styles.kilnCard}>
-        <h2>Build something in SomeWM 2.1</h2>
+        <h2>Build something in SomeWM 2.x</h2>
         <p>
           Start with a clock you can see and click, then put it in your bar.
           Build reusable widgets with your own data and behavior, or write{' '}
@@ -105,8 +105,8 @@ function BuildSomething() {
           <Link className={styles.btnSecondary} to="/docs/guides/custom-widgets">
             Create a custom widget
           </Link>
-          <Link className={styles.btnSecondary} to="/docs/getting-started/upgrading-from-2.0">
-            Upgrade from 2.0
+          <Link className={styles.btnSecondary} to="/docs/getting-started/upgrading-from-2.1">
+            Upgrade from 2.1
           </Link>
         </div>
       </div>
@@ -125,7 +125,7 @@ function FromScratch() {
           dashboard, lockscreen. Each chapter starts from the config the
           previous one finished and has a checkpoint branch with the finished
           code. The course targets SomeWM 1.4 and AwesomeWM. Use the
-          tutorials above for SomeWM 2.1.
+          tutorials above for SomeWM 2.x.
         </p>
         <div className={styles.kilnLinks}>
           <Link className={styles.btnSecondary} to="/docs/1.4/tutorials/from-scratch/">

@@ -53,7 +53,30 @@ ruled.client.append_rule {
 }
 ```
 
-See [Effects and combinations](../reference/animation.md#effects) for conflict handling and `scale` anchor variants (or [Scale](#scale) below).
+See [Effects and combinations](../reference/animation.md#effects) for conflict handling, `scale` anchor variants, and value tables (or [Scale](#scale) below).
+
+```lua
+theme.animation_appear = { "scale_top", opacity = 0, scale = 0.9 }
+theme.animation_disappear = { opacity = 0, offset = { y = 20 } }
+theme.animation_easing = "ease_in_out"
+theme.animation_stagger = 0.03
+
+c.animation = {
+    layout = { duration = 0.2, easing = { 0.2, 0.0, 0.0, 1.0 }, delay = 0.02 },
+}
+c:connect_signal("animation::start", function() end)
+c:connect_signal("animation::end", function() end)
+```
+
+Panel defaults apply to wiboxes and popups. Widget defaults apply only to widgets with `.animation` set:
+
+```lua
+theme.animation_panel_duration = 0.2
+theme.animation_panel_enter = { "fade", offset = { y = -8 } }
+theme.animation_panel_exit = { opacity = 0 }
+theme.animation_widget_duration = 0.15
+theme.animation_widget_easing = "linear"
+```
 
 <AnimationDemo name="fade" title="Fade">
   A client fades in and out, followed by a popup using the same entrance and exit style.
@@ -76,7 +99,7 @@ policy.focus = 0.3
 c.animation = policy
 ```
 
-Tag transitions default to `grow`. Override the effect with `c.animation.tag` or `theme.animation_tag`. On exit, the remaining frame, including the border and titlebars, animates. The client content disappears on the first frame.
+Tag transitions default to `grow`. Override the effect with `c.animation.tag` or `theme.animation_tag`. On close and tag exit, SomeWM retains a snapshot of client content and shadow until the animation finishes.
 
 <AnimationDemo name="grow-shrink" title="Grow and shrink">
   Growing entrances and shrinking exits on clients, tag changes and a popup, shown with different durations.
@@ -227,7 +250,10 @@ Assign `.animation = false` to disable an object and its descendants, including 
 Disable all transitions with:
 
 ```lua
-require("somewm.animation").enabled = false
+local anim = require("somewm.animation")
+anim.enabled = false
+-- Or override the desktop reduced-motion setting (nil resumes following):
+anim.reduced_motion = true
 ```
 
-Active transitions finish on the next rendered frame, and re-enabling applies only to future changes. See [Validation and runtime limits](../reference/animation.md#validation-and-limits) for the per-output transition budget and `mousegrabber` rules, and [Clients and layouts in the same tree](../concepts/clients-in-the-tree.md) for the geometry these transitions animate.
+Active transitions finish on the next rendered frame and still emit `animation::start` and `animation::end`. Re-enabling applies only to future changes. See [Validation and runtime limits](../reference/animation.md#validation-and-limits) for the per-output transition budget and `mousegrabber` rules, and [Clients and layouts in the same tree](../concepts/clients-in-the-tree.md) for the geometry these transitions animate.

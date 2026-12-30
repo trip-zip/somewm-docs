@@ -11,7 +11,7 @@ Each guide solves one task on a configuration that already works. It gives the s
 
 | Guide | Task |
 | --- | --- |
-| [Create or port a custom widget](custom-widgets.md) | A reusable widget with its own methods, or an old `draw` widget on 2.1 |
+| [Create or port a custom widget](custom-widgets.md) | A reusable widget with its own methods, or an old `draw` widget on 2.x |
 | [Update widgets from timers and commands](widget-timers.md) | Timers, shell commands and signals as sources of change |
 | [Put a PNG texture on your wibar](wibar-background-image.md) | A background image at the bar's size |
 | [Configure notifications](notifications.md) | Position, timeout, look and rules for naughty |
@@ -25,7 +25,7 @@ Each guide solves one task on a configuration that already works. It gives the s
 | [Write client rules](client-rules.md) | Where windows open and how they behave |
 | [Control where focus goes](focus.md) | Recent windows, fallback on close, utility windows |
 | [React to client lifecycle](react-to-client-lifecycle.md) | Code on open, focus, state change and close |
-| [Round client corners](rounded-corners.md) | Round frames with `shape`, or round client content independently (2.2) |
+| [Round client corners](rounded-corners.md) | Round frames with `shape`, or round client content independently |
 | [Add shadows](shadows.md) | Compositor shadows on windows and wiboxes |
 | [Write a client layout](custom-layouts.md) | Your own tiling layout |
 | [Carousel: set column widths](carousel-column-widths.md) | Resize and cycle column widths |

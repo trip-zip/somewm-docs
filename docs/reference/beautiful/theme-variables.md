@@ -8,7 +8,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 # Theme variables
 
-The `beautiful` table supplies theme defaults to Lua modules. Annotations come from `@beautiful` LDoc tags in the [SomeWM source](https://github.com/trip-zip/somewm/tree/ea3a2a1a9e/lua). Source: `ea3a2a1a9e`. **477 documented**, 85 used-but-undocumented.
+The `beautiful` table supplies theme defaults to Lua modules. Annotations come from `@beautiful` LDoc tags in the [SomeWM source](https://github.com/trip-zip/somewm/tree/ea3a2a1a9e/lua). Source: `ea3a2a1a9e`. **493 documented**, 85 used-but-undocumented.
 
 See the [Theme Tutorial](../../tutorials/theme.md) for how to apply these in a custom theme.
 
@@ -535,21 +535,37 @@ See [cursor theming](../../guides/input-devices.md#cursor-theming).
 | `menubar_font` | `font` | Menubar font. | [menubar/init.lua:73](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/menubar/init.lua#L73) |
 ## somewm
 
-19 entries.
+35 entries.
 
 | Variable | Type | Description | Source |
 | --- | --- | --- | --- |
-| `animation_appear` <SomewmOnly /> | `string\|table` | The entrance every client maps with: `grow`, `scale`, `scale_top`, `scale_bottom`, `scale_left`, `scale_right`, `slide_left`, `slide_right`, `slide_up`, `slide_down` or `fade`. A list combines effects simultaneously, with at most one slide, one size effect (`grow` or a scale word) and `fade`. | [somewm/animation.lua:52](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L52) |
-| `animation_appear_duration` <SomewmOnly /> | `number` | A client mapping, in seconds. Needs an entrance from `animation_appear` or `c.animation.appear`. | [somewm/animation.lua:33](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L33) |
-| `animation_disappear` <SomewmOnly /> | `string\|table` | The exit every client closes with, same words as `animation_appear`. | [somewm/animation.lua:59](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L59) |
-| `animation_disappear_duration` <SomewmOnly /> | `number` | A client closing, in seconds. Needs an entrance from `animation_disappear` or `c.animation.disappear`. | [somewm/animation.lua:38](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L38) |
-| `animation_duration` <SomewmOnly /> | `number` | The duration for every trigger that has none of its own, in seconds. Applies to layout too. With no duration configured, nothing animates. 0 snaps. | [somewm/animation.lua:15](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L15) |
-| `animation_floating_duration` <SomewmOnly /> | `number` | A client toggling floating, in seconds. | [somewm/animation.lua:29](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L29) |
-| `animation_focus_duration` <SomewmOnly /> | `number` | The border color easing on a focus change, in seconds. | [somewm/animation.lua:48](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L48) |
-| `animation_layout_duration` <SomewmOnly /> | `number` | Tiled clients moving between slots, in seconds. 0 snaps. Requiring the deprecated `somewm.layout_animation` sets 0.15. | [somewm/animation.lua:20](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L20) |
-| `animation_maximize_duration` <SomewmOnly /> | `number` | A client maximizing or going fullscreen, in seconds. | [somewm/animation.lua:25](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L25) |
-| `animation_tag` <SomewmOnly /> | `string\|table` | The entrance and exit on a tag switch, same words as `animation_appear`. Defaults to `grow`. `c.animation.tag` can override it. | [somewm/animation.lua:63](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L63) |
-| `animation_tag_duration` <SomewmOnly /> | `number` | A tag switch, in seconds. Clients grow in and out unless `c.animation.tag` or `animation_tag` names another entrance. | [somewm/animation.lua:43](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/animation.lua#L43) |
+| `animation_<trigger>_delay` <SomewmOnly /> | `number` | Per-trigger delay in seconds (`layout`, `maximize`, `floating`, `focus`, `appear`, `disappear`, or `tag`), overriding `animation_delay`. | [somewm/animation.lua:223](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L223) |
+| `animation_<trigger>_easing` <SomewmOnly /> | `string\|table\|function` | Per-trigger easing curve (`layout`, `maximize`, `floating`, `focus`, `appear`, `disappear`, or `tag`), overriding `animation_easing`. | [somewm/animation.lua:218](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L218) |
+| `animation_appear` <SomewmOnly /> | `string\|table` | Entrance for new clients: effect word, list, or value table (`opacity`, `scale`, `offset`). | [somewm/animation.lua:192](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L192) |
+| `animation_appear_duration` <SomewmOnly /> | `number` | Client mapping duration in seconds. Requires an entrance effect. | [somewm/animation.lua:168](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L168) |
+| `animation_delay` <SomewmOnly /> | `number` | Default delay in seconds before an animation begins. | [somewm/animation.lua:213](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L213) |
+| `animation_disappear` <SomewmOnly /> | `string\|table` | Exit for closing clients. Same words and value tables as `animation_appear`. | [somewm/animation.lua:197](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L197) |
+| `animation_disappear_duration` <SomewmOnly /> | `number` | Client closing duration in seconds. Requires an exit effect. | [somewm/animation.lua:173](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L173) |
+| `animation_duration` <SomewmOnly /> | `number` | Fallback duration in seconds for all triggers. `0` snaps. | [somewm/animation.lua:150](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L150) |
+| `animation_easing` <SomewmOnly /> | `string\|table\|function` | Default easing curve: `"ease_out"`, `"ease_in"`, `"ease_in_out"`, `"linear"`, `{x1, y1, x2, y2}`, or `f(progress)`. | [somewm/animation.lua:209](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L209) |
+| `animation_floating_duration` <SomewmOnly /> | `number` | Duration in seconds when toggling floating. | [somewm/animation.lua:163](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L163) |
+| `animation_focus_duration` <SomewmOnly /> | `number` | Border color easing duration on focus change, in seconds. | [somewm/animation.lua:182](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L182) |
+| `animation_layout_duration` <SomewmOnly /> | `number` | Tiled client movement duration in seconds. `0` snaps. | [somewm/animation.lua:155](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L155) |
+| `animation_maximize_duration` <SomewmOnly /> | `number` | Duration in seconds when toggling maximized or fullscreen. | [somewm/animation.lua:159](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L159) |
+| `animation_panel` <SomewmOnly /> | `string\|table` | Default `enter` and `exit` effect for panels when specific keys are unset. | [somewm/animation.lua:234](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L234) |
+| `animation_panel_delay` <SomewmOnly /> | `number` | Default delay in seconds for panels. | [somewm/animation.lua:246](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L246) |
+| `animation_panel_duration` <SomewmOnly /> | `number` | Default duration in seconds for panels. | [somewm/animation.lua:236](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L236) |
+| `animation_panel_easing` <SomewmOnly /> | `string\|table\|function` | Default easing curve for panels. | [somewm/animation.lua:244](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L244) |
+| `animation_panel_enter` <SomewmOnly /> | `string\|table` | Default entrance effect for panels. | [somewm/animation.lua:238](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L238) |
+| `animation_panel_exit` <SomewmOnly /> | `string\|table` | Default exit effect for panels. | [somewm/animation.lua:240](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L240) |
+| `animation_panel_properties` <SomewmOnly /> | `string\|table` | Default animated property selector(s) for panels. | [somewm/animation.lua:242](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L242) |
+| `animation_stagger` <SomewmOnly /> | `number` | Extra delay in seconds per child of a layout or per tiled client. | [somewm/animation.lua:227](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L227) |
+| `animation_tag` <SomewmOnly /> | `string\|table` | Entrance and exit effect on tag switch. Defaults to `"grow"`. | [somewm/animation.lua:203](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L203) |
+| `animation_tag_duration` <SomewmOnly /> | `number` | Tag switch duration in seconds. | [somewm/animation.lua:178](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L178) |
+| `animation_widget_delay` <SomewmOnly /> | `number` | Default delay in seconds for widgets with `.animation` set. | [somewm/animation.lua:254](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L254) |
+| `animation_widget_duration` <SomewmOnly /> | `number` | Default duration in seconds for widgets with `.animation` set. | [somewm/animation.lua:250](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L250) |
+| `animation_widget_easing` <SomewmOnly /> | `string\|table\|function` | Default easing curve for widgets with `.animation` set. | [somewm/animation.lua:252](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L252) |
+| `animation_widget_stagger` <SomewmOnly /> | `number` | Default stagger delay in seconds for widgets with `.animation` set. | [somewm/animation.lua:256](https://github.com/trip-zip/somewm/blob/main/lua/somewm/animation.lua#L256) |
 | `inspector_bg` <SomewmOnly /> | `color` | The panel body and its odd rows. | [somewm/inspector.lua:29](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/inspector.lua#L29) |
 | `inspector_bg_alt` <SomewmOnly /> | `color` | The header, the even rows, and the info and warnings panes. | [somewm/inspector.lua:33](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/inspector.lua#L33) |
 | `inspector_bg_selected` <SomewmOnly /> | `color` | The selected tree row. | [somewm/inspector.lua:45](https://github.com/trip-zip/somewm/blob/v2.1.0/lua/somewm/inspector.lua#L45) |

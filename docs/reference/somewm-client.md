@@ -24,9 +24,21 @@ Run `somewm-client commands` for the command names registered in your build.
 | Flag | Description |
 |------|-------------|
 | `--help`, `-h` | Print usage and exit. |
+| `--help-all` | Print the full command reference and exit. |
 | `--json` | Wrap the reply in a JSON envelope. Must come before the command. |
 | `--subscribe [types...]` | Hold the connection open and stream events. See [Event Subscription](#events). |
-| `--completions <shell>` | Print shell completions for `bash`, `zsh`, or `fish`. |
+| `--completions <shell>` | Print shell completions for `bash`, `zsh`, or `fish` (generated from the same command catalog as `--help`). |
+
+Per-command help works without a running compositor for built-in commands:
+
+```bash
+somewm-client <group> --help
+somewm-client <group> <subcommand> --help
+somewm-client help [group] [command]
+somewm-client help --all
+```
+
+For commands registered by `rc.lua`, `help` falls back to querying the running compositor.
 
 ### Socket
 
@@ -164,14 +176,12 @@ somewm-client client floating focused true   # set
 |---------|-------------|
 | `client raise [<id>\|focused]` | Raise to the top of its layer |
 | `client lower [<id>\|focused]` | Lower to the bottom of its layer |
-| `client swap <id1> <id2>` | Swap tiling order. Broken in 2.1.0, see below |
+| `client swap <id1> <id2>` | Swap tiling order |
 | `client swapidx <±n> [<id>\|focused]` | Swap with the nth client in tiling order |
-| `client zoom [<id>\|focused]` | Move to master. Broken in 2.1.0, see below |
+| `client zoom [<id>\|focused]` | Move to master |
 | `client movetotag <n> [<id>]` | Move to exactly one tag, clearing the others |
 | `client toggletag <n> [<id>]` | Toggle one tag on the client |
 | `client movetoscreen <screen> [<id>]` | Move to another screen |
-
-In 2.1.0, `client swap` and `client zoom` call unavailable functions. Use `c1:swap(c2)` or `c:to_primary_section()` from Lua instead.
 
 ## Tag commands
 
@@ -285,6 +295,7 @@ These commands set **global** input defaults. Per-device rules configured via `a
 | `theme get [key]` | Get one theme value, or all of them |
 | `theme set <key> <value>` | Set a theme value |
 | `wallpaper set <path> [screen]` | Set the wallpaper from an image |
+| `wallpaper fill <path> [screen]` | Scale an image to cover the screen without borders |
 | `wallpaper color <hex> [screen]` | Set the wallpaper to a solid color |
 | `wibar list` | List wibars |
 | `wibar show\|hide\|toggle <screen\|all>` | Control wibar visibility |
@@ -372,7 +383,7 @@ Test mode starts a separate compositor under Wayland, X11, or a headless backend
 |--------|-------------|
 | `--config FILE` | Path to the `rc.lua` to load. If omitted, the nested somewm follows its normal lookup. |
 | `--name NAME` | Instance name. Default `test`. 1 to 64 characters from `[A-Za-z0-9._-]`, no leading `.`. Each instance gets its own state dir at `$XDG_RUNTIME_DIR/somewm-test/<name>/`. |
-| `--host wayland\|x11\|headless` | Outer compositor type. Defaults to `wayland`. Specify `x11` explicitly on an X11 host. `headless` skips display nesting (no window opens) and is used by CI harnesses. On hosts without a GPU, pair with `WLR_RENDERER=gles2 LIBGL_ALWAYS_SOFTWARE=1`. |
+| `--host wayland\|x11\|headless` | Outer compositor type. Defaults to `wayland`. Specify `x11` explicitly on an X11 host. `headless` skips display nesting (no window opens) and is used by CI harnesses. SomeWM falls back automatically to software GLES2 (`llvmpipe`) on GPU-less hosts. Set `WLR_RENDERER_FORCE_SOFTWARE=1` to force it explicitly. |
 | `--keybinds auto\|inhibit\|remap\|none` | How keys reach the nested somewm. `auto` tries the shortcut inhibitor protocol and falls back to `Mod4 -> Mod1` remap if the host doesn't support it. |
 | `--no-marker` | Skip the wibar marker textbox (cosmetic only). |
 | `--force` | Replace an already-running instance with the same name. |

@@ -57,17 +57,10 @@ const config: Config = {
           numberPrefixParser: false,
           editUrl: 'https://github.com/trip-zip/somewm-docs/tree/main/',
           routeBasePath: '/docs',
-          lastVersion: '2.1',
+          lastVersion: 'current',
           versions: {
             current: {
-              label: '2.2 (dev)',
-              banner: 'unreleased',
-            },
-            '2.1': {
-              label: '2.1',
-            },
-            '2.0': {
-              label: '2.0',
+              label: '2.x',
             },
             '1.4': {
               label: '1.4',
@@ -154,8 +147,7 @@ const config: Config = {
             {label: 'Getting Started', to: '/docs/getting-started/installation'},
             {label: 'Tutorials', to: '/docs/tutorials/basics'},
             {label: 'From Scratch', to: '/docs/1.4/tutorials/from-scratch/'},
-            // Update to /docs/reference when 2.2 becomes lastVersion (lua-libraries.md was replaced by reference/index.md).
-            {label: 'Reference', to: '/docs/reference/lua-libraries'},
+            {label: 'Reference', to: '/docs/reference'},
             {label: 'Blog', to: '/blog'},
           ],
         },

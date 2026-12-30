@@ -1,11 +1,11 @@
 ---
 title: AwesomeWM compatibility
-description: Supported behavior, platform differences and compatibility limits in SomeWM 2.1.
+description: Supported behavior, platform differences and compatibility limits in SomeWM 2.x.
 ---
 
 # AwesomeWM compatibility
 
-SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarantee identical behavior. The reference for this version defines the supported API.
+SomeWM 2.x develops independently of AwesomeWM. Shared Lua names do not guarantee identical behavior. The reference for this version defines the supported API.
 
 <span id="looking-for" />
 
@@ -16,7 +16,7 @@ SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarante
 | Need | Documentation |
 | --- | --- |
 | Move an AwesomeWM configuration to Wayland | [Migrating from AwesomeWM](../getting-started/migrating.md) |
-| Change SomeWM releases | [Upgrade from 2.0 to 2.1](../getting-started/upgrading-from-2.0.md) |
+| Change SomeWM releases | [Upgrade from 2.0 to 2.1](../getting-started/upgrading-from-2.0.md), [Upgrade from 2.1 to 2.2](../getting-started/upgrading-from-2.1.md) |
 | Understand the compatibility policy | [AwesomeWM compatibility](../concepts/awesomewm-compat.md) |
 | Understand the platform | [Wayland vs X11](../concepts/wayland-vs-x11.md) |
 
@@ -36,11 +36,11 @@ SomeWM 2.1 develops independently of AwesomeWM. Shared Lua names do not guarante
 
 ### Drawing and shapes
 
-Widgets describe elements in one Clay layout tree per output, and SomeWM's renderer reconciles the solved commands into the wlroots scene. Custom painter widgets are omitted with a warning. See [How SomeWM draws](../concepts/how-somewm-draws.md) and [widget compatibility](../getting-started/upgrading-from-2.0.md#what-you-will-see).
+Widgets describe elements in one Clay layout tree per output, and SomeWM's GLES2 renderer reconciles and draws the solved commands. Custom painter widgets are omitted with a warning. See [How SomeWM draws](../concepts/how-somewm-draws.md) and [widget compatibility](../getting-started/upgrading-from-2.0.md#what-you-will-see).
 
 `client.shape` controls client corners. The mask properties `shape_bounding`, `shape_clip` and `shape_input` are ignored and warn. The corresponding `client_shape_*` getters return `nil`. Wibox masks are also ignored. Use its `shape` property. See [rounded corners](../guides/rounded-corners.md) and [wibox](wibox/index.md).
 
-`client.content_radius`, `client.content_background_color` and titlebar `corner_padding` are SomeWM additions (2.2 / unreleased). See [Client corners](client-corners.md) for independent content rounding, corner fill and titlebar insets.
+`client.content_radius`, `client.content_background_color` and titlebar `corner_padding` are SomeWM additions. See [Client corners](client-corners.md) for independent content rounding, corner fill and titlebar insets.
 
 Client geometry excludes the border. Titlebars occupy space inside the decorated client geometry. The border surrounds the content and titlebars. Together they form the [client frame](../concepts/object-model.md#client).
 
@@ -152,6 +152,7 @@ These limits concern X11 applications running through XWayland, not native Wayla
 | Idle and locking | [Lock, idle and DPMS](lock.md), [session lock](lockscreen.md) |
 | Tree inspection | `screen.inspector`, `somewm.inspector`, `somewm-client clay tree`. [Reading the tree](../concepts/reading-the-tree.md) |
 | Animation | `somewm.animation`, client and wibox animation policies. [Animation](../guides/animation.md) |
+| Memory stats | `require("somewm").memory.stats()`. [Memory reference](memory.md) |
 
 ## Changes from 2.0 {#changes-from-20}
 

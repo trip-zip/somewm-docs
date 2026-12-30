@@ -11,7 +11,9 @@ const sidebars: SidebarsConfig = {
         'getting-started/installation',
         'getting-started/first-launch',
         'getting-started/migrating',
+        'getting-started/upgrading-from-1.4',
         'getting-started/upgrading-from-2.0',
+        'getting-started/upgrading-from-2.1',
       ],
     },
     {

@@ -22,7 +22,7 @@ Four distinct trees participate in a frame:
 | Widget tree | Lua (`rc.lua`, `wibox`) | Nested widgets, containers, and layouts you construct |
 | Surface tree | Wayland client | Application-drawn main surface and subsurfaces |
 | Clay layout tree | C (`declare.c` / `clay.h`) | Combined per-output geometry declarations solved each pass |
-| Scene graph | wlroots (`render.c`) | Retained rectangles, buffers, and client surfaces presented on screen |
+| Render graph | SomeWM (`render.c`, `paint.c`) | Retained nodes, cached textures, and client surfaces drawn with GLES2 |
 
 For example, if a textbox changes from `"9%"` to `"100%"`:
 
@@ -47,11 +47,11 @@ Changes made during a layout pass request another pass. They do not recursively 
 
 ## Drawing the calculated layout {#the-renderer-consumes-the-solved-result}
 
-Clay produces drawing commands containing positions, sizes, clipping and drawing order. SomeWM's renderer uses them to update the *scene*: the rectangles, image buffers and application surfaces that wlroots combines into a frame. It reuses scene nodes when possible and removes those no longer needed.
+Clay produces drawing commands containing positions, sizes, clipping, and drawing order. SomeWM reconciles them into retained nodes in `render.c` and draws every frame with its own GLES2 painter in `paint.c`.
 
-Solid rectangles, borders and rounded corners use scene rectangles. Text, images, paths and shadows use cached raster content. Cairo and Pango still help render that content, but SomeWM does not call a `draw` method on each widget. Changing the content, size, output scale or clipping path can require a new raster image.
+Rectangles, borders, rounded corners, and shadows are drawn in shaders. Text, images, and custom paths use cached raster textures produced with Cairo and Pango. SomeWM does not call a `draw` method on each widget. Changing content, size, output scale, or clipping path can refresh a cached texture.
 
-Finally, wlroots combines the scene contents with GLES2 (GPU or software GL) and presents them on the output. Clay calculates layout; it does not draw application pixels or present frames.
+Hardware GLES2 is used whenever a DRM render node and 3D driver are available. Otherwise SomeWM falls back automatically to software GLES2 (Mesa `llvmpipe`). Set `WLR_RENDERER_FORCE_SOFTWARE=1` to force software rendering explicitly. Clay calculates layout and does not draw pixels or present frames.
 
 ## Inspecting the result {#state-layout-and-scene}
 
@@ -75,8 +75,8 @@ The normal update follows these stages:
 | Emit `clay::declare` and compile pending widget and client descriptions | `lua/wibox/drawable.lua`, `lua/wibox/clay.lua`, `lua/awful/layout/init.lua` |
 | Build the output tree and calculate layout | `declare_output_frame()` in `declare.c`, between `Clay_BeginLayout` and `Clay_EndLayout` |
 | Publish calculated boxes through `clay::solved` and settle popup and client geometry | `declare.c`, `lua/wibox/drawable.lua` |
-| Update scene nodes from drawing commands | `render_reconcile()` in `render.c` |
-| Present the frame | `rendermon()` in `monitor.c`, `wlr_scene_output_commit()` |
+| Reconcile render nodes from drawing commands | `render_reconcile()` in `render.c` |
+| Paint with GLES2 and present the frame | `paint.c`, `rendermon()` in `monitor.c` |
 
 `loop.c` runs `some_refresh()` before polling and dispatches pending Wayland idle work. Output frame callbacks call `declare_output_frame()` before presenting. A deadline fallback calls the same function if no frame callback arrives.
 
