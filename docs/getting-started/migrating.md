@@ -84,13 +84,13 @@ Native Wayland clients do not provide the X11 window-icon property. SomeWM attem
 | `awesome.register_xproperty` | Accepts the declaration but does nothing |
 | `client:get_xproperty`, `client:set_xproperty` | Return nil and do nothing, respectively |
 
-These properties cannot preserve state across reloads. `awesome.startup` is true while the 2.1 config loads on both initial startup and Lua reload, so it does not distinguish them. Use the [autostart guide](../guides/autostart.md) for startup-only processes.
+These properties cannot preserve state across reloads. `awesome.startup` is true while the config loads on both initial startup and Lua reload, so it does not distinguish them. Use the [autostart guide](../guides/autostart.md) for startup-only processes.
 
 ## APIs removed in SomeWM 2.0 {#deprecated-apis-removed-in-somewm-20}
 
-The [1.4-to-2.0 upgrade guide](/docs/2.0/getting-started/upgrading-from-1.4#3-update-affected-configuration) lists replacements for notification helpers, lifecycle signals, `awful.util`, API levels and other aliases. Check third-party modules as well as your own configuration.
+The [1.4-to-2.0 upgrade guide](upgrading-from-1.4.md#3-update-affected-configuration) lists replacements for notification helpers, lifecycle signals, `awful.util`, API levels and other aliases. Check third-party modules as well as your own configuration.
 
-For the additional widget and rendering changes, follow [Upgrading from 2.0 to 2.1](upgrading-from-2.0.md). [Signal timing](../concepts/signals.md#dispatch) also matters if code expects a handler to run immediately after changing a property.
+For later changes, follow [Upgrading from 2.0 to 2.1](upgrading-from-2.0.md) and [Upgrading from 2.1 to 2.2](upgrading-from-2.1.md). [Signal timing](../concepts/signals.md#dispatch) also matters if code expects a handler to run immediately after changing a property.
 
 ## Try it
 

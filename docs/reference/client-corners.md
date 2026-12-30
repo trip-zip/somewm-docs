@@ -11,7 +11,7 @@ import SomewmOnly from '@site/src/components/SomewmOnly'
 
 ## `client.content_radius` <SomewmOnly />
 
-Unreleased (2.2 dev). Read/write, `number`, `table` or `nil`, default `nil`. Values use logical pixels.
+Read/write, `number`, `table` or `nil`, default `nil`. Values use logical pixels.
 
 | Value | Behavior |
 | --- | --- |
@@ -44,7 +44,7 @@ The read-modify-write example requires the property to be in table form. A posit
 
 ## `client.content_background_color` <SomewmOnly />
 
-Unreleased (2.2 dev). Read/write, solid color string or `nil`, default `nil`.
+Read/write, solid color string or `nil`, default `nil`.
 
 This color fills the exposed corners of rounded content. Nil follows `border_color`, including changes caused by focus. An explicit color does not change the border color or follow titlebar colors automatically. It applies even when `border_width = 0`.
 
@@ -70,7 +70,7 @@ Nil clears the shape. Negative numeric radii and values other than numbers, func
 
 ## Titlebar `corner_padding` <SomewmOnly />
 
-Unreleased (2.2 dev). An option in `awful.titlebar(c, args)`, default `true`. It insets widgets at both ends of a titlebar without moving its background or changing the client's content radius.
+An option in `awful.titlebar(c, args)`, default `true`. It insets widgets at both ends of a titlebar without moving its background or changing the client's content radius.
 
 | Value | Behavior |
 | --- | --- |

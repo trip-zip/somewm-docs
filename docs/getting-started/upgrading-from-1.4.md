@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 title: Upgrade from 1.4 to 2.0
 description: Adapt your SomeWM 1.4 configuration, test it with SomeWM 2.0, and switch sessions.
 ---
@@ -109,9 +108,9 @@ Common `awful.util` replacements:
 
 ### API levels and less common aliases
 
-`awesome.api_level` is gone. Reading it returns `nil`, so numerical comparisons fail. Remove API-level selection and adapt code to 2.0's supported APIs. It cannot be used to select 1.4 behaviour in 2.0.
+`awesome.api_level` is gone. Reading it returns `nil`, so numerical comparisons fail. Remove API-level selection and adapt code to 2.0's supported APIs. It cannot be used to select 1.4 behavior in 2.0.
 
-The behaviours formerly selected by API level are fixed at level 4: `awful.autofocus` loads without a warning, `awful.permissions` does not automatically connect `mouse::enter` to `request::autoactivate`, and `wibox.widget.base.make_widget` defaults `enable_properties` to `false`. If you relied on another level, review focus-follows-mouse and custom widget construction explicitly.
+The behaviors formerly selected by API level are fixed at level 4: `awful.autofocus` loads without a warning, `awful.permissions` does not automatically connect `mouse::enter` to `request::autoactivate`, and `wibox.widget.base.make_widget` defaults `enable_properties` to `false`. If you relied on another level, review focus-follows-mouse and custom widget construction explicitly.
 
 #### Other removed APIs {#other-removed-apis}
 
@@ -155,7 +154,7 @@ Deprecation does not always mean removal: `beautiful.xresources.get_dpi`, `wibox
 
 Compositor-generated focus, geometry and pointer notifications can now be queued. A handler may not have run by the next line after an operation, and consecutive pointer moves can be combined. Review code that relies on handlers updating cached state immediately.
 
-Lua-emitted signals and requests such as `request::manage`, `request::unmanage` and `request::geometry` stay synchronous. See [Signals](../concepts/signals.md#dispatch-model) for the distinction.
+Lua-emitted signals and requests such as `request::manage`, `request::unmanage` and `request::geometry` stay synchronous. See [Signals](../concepts/signals.md#dispatch) for the distinction.
 
 The default desktop also changed. Your config does not need to adopt its appearance or bindings. If you see an unexpected desktop, check the log for a config error and fallback.
 
@@ -191,7 +190,7 @@ somewm-client test stop --name upgrade-2-0
 
 ## 5. Switch sessions
 
-Save your work. Put the tested config at your [session's config path](first-launch.md#configuration-locations), preserving the original for rollback. Update paths into the temporary copy and restore the autostart commands you disabled.
+Save your work. Put the tested config at your [session's config path](first-launch.md#configuration), preserving the original for rollback. Update paths into the temporary copy and restore the autostart commands you disabled.
 
 Log out and start a fresh SomeWM session. Lua reload does not replace the 1.4 executable. Check the active version with `somewm-client version`, then verify monitors, input, locking and suspend/resume.
 

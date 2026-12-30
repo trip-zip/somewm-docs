@@ -5,7 +5,7 @@ description: Identify affected widgets, replace removed APIs, and check a SomeWM
 
 # Upgrading from 2.0 to 2.1
 
-Upgrading from 1.4: read [Upgrading from 1.4 to 2.0](/docs/2.0/getting-started/upgrading-from-1.4) first, then this page.
+Upgrading from 1.4: read [Upgrading from 1.4 to 2.0](upgrading-from-1.4.md) first, then this page. For 2.2, continue to [Upgrading from 2.1 to 2.2](upgrading-from-2.1.md).
 
 Custom widgets are still supported. In 2.1, widgets describe their content and sizing, Clay calculates layout, and SomeWM renders the resulting tree.
 
@@ -71,7 +71,7 @@ Test widget updates and pointer input. To diagnose sizing or positioning, [inspe
 
 ## Building 2.1 and later {#building-21}
 
-- **2.2 (development) builds** use system wlroots 0.20.2+ without patches. Remove `-Dwlroots_version` and update dependencies using [Installation](installation.md). (Released 2.1 builds download and compile a patched wlroots automatically.)
+- **2.2 and later builds** use system wlroots 0.20.2+ without patches. Remove `-Dwlroots_version` and update dependencies using [Installation](installation.md). (Released 2.1 builds download and compile a patched wlroots automatically.)
 - XWayland is always built in. Remove `-Dxwayland` from build commands and install xcb, xcb-icccm and Xwayland.
 - `make install` replaces the installed Lua tree, removing obsolete modules.
 

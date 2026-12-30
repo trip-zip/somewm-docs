@@ -13,7 +13,8 @@ SomeWM is a programmable Wayland compositor built on AwesomeWM's Lua configurati
 | --- | --- |
 | I want to try SomeWM | [Run it in a window without logging out](tutorials/try-somewm-without-installing.md), or [install](getting-started/installation.md) and [launch](getting-started/first-launch.md) it. |
 | I have a running session and want to build something | [Build a clock widget](tutorials/widgets.md). Create a Lua module, see it on screen, add interaction, then put it in your bar. |
-| I have a SomeWM 2.0 configuration | [Upgrade to 2.1](getting-started/upgrading-from-2.0.md), including how to port custom widgets. |
+| I have a SomeWM 2.1 configuration | [Upgrade to 2.2](getting-started/upgrading-from-2.1.md). |
+| I have a SomeWM 2.0 configuration | [Upgrade to 2.1](getting-started/upgrading-from-2.0.md), including how to port custom widgets, then [upgrade to 2.2](getting-started/upgrading-from-2.1.md). |
 | I have an AwesomeWM configuration | [Migrate from AwesomeWM](getting-started/migrating.md) and check the [widget changes](getting-started/upgrading-from-2.0.md#port-a-custom-widget). |
 
 ## The four sections
@@ -27,4 +28,4 @@ SomeWM is a programmable Wayland compositor built on AwesomeWM's Lua configurati
 
 ## Versions
 
-These pages track 2.2, in development. The version switcher has 2.1, the current release, 2.0, and 1.4, which mirrors AwesomeWM master and is maintained indefinitely. The [AwesomeWM apidoc](https://awesomewm.org/apidoc/) covers inherited APIs not yet documented here.
+These pages cover the rolling 2.x line (currently 2.2). The version switcher also keeps 1.4, which mirrors AwesomeWM master and is maintained indefinitely. The [AwesomeWM apidoc](https://awesomewm.org/apidoc/) covers inherited APIs not yet documented here.

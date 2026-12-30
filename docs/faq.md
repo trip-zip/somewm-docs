@@ -15,7 +15,7 @@ If Awesome is great, Some is adequate.
 
 ## Is it ready for daily use?
 
-SomeWM is in active development. The 1.4 line tracks AwesomeWM compatibility; 2.1 is the current release with Clay layout; 2.2 is in development. Check the [compatibility reference](reference/deviations.md) for current platform differences and limits.
+SomeWM is in active development. The 1.4 line tracks AwesomeWM compatibility. The rolling 2.x line (currently 2.2) uses Clay layout and SomeWM's GLES2 renderer. Check the [compatibility reference](reference/deviations.md) for current platform differences and limits.
 
 ## Where is the config?
 

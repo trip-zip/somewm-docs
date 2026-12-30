@@ -13,13 +13,19 @@ Check the config, reproduce the error in a nested compositor, then inspect its l
 somewm --check ~/.config/somewm/rc.lua
 ```
 
-The checker parses Lua and scans for recognized compatibility problems and missing imports. It does not execute the config, so a successful check does not prove that widgets, callbacks or application commands work.
+The checker parses Lua, follows required modules (including dynamic `require(... .. "name")`), and scans for removed or changed APIs and compatibility problems, printing replacements and docs links. It does not execute the config, so passing does not prove runtime widgets or callbacks work.
 
 The default exit threshold is `warning`. To return a nonzero status only for critical findings:
 
 ```bash
 somewm --check ~/.config/somewm/rc.lua --check-level=critical
 ```
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | No findings at or above `--check-level` |
+| `1` | Warning (or info when `--check-level=info`) at or above threshold |
+| `2` | Critical findings, including syntax errors and removed APIs |
 
 ## Reproduce a crash in isolation
 

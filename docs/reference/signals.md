@@ -82,6 +82,8 @@ Each `property::*` fires after the property changes. Read the new value off the 
 | `property::content_background_color` <SomewmOnly /> | Content corner fill color changed. See [Client corners](./client-corners.md). |
 | `property::shadow` <SomewmOnly /> | Client shadow configuration changed. See [Shadows](./shadows.md#signals). |
 | `property::animation` <SomewmOnly /> | Animation policy assigned. See [Animation](./animation.md). |
+| `animation::start` <SomewmOnly /> | Animation started on the client (no extra arguments; also fires when reduced motion snaps). |
+| `animation::end` <SomewmOnly /> | Animation ended on the client (no extra arguments; also fires when reduced motion snaps). |
 | `property::size_hints` | Size hints changed, including committed Wayland min/max bounds. |
 | `property::border_color` | Border color changed, including focus recoloring. |
 | `property::name` | Title changed. |
@@ -149,6 +151,8 @@ Connect with `output.connect_signal("name", handler)`. See [output reference](ou
 |--------|------|-------|
 | `property::shadow` <SomewmOnly /> | `d` | Drawin/wibox shadow configuration changed. See [Shadows](./shadows.md#signals). |
 | `property::animation` <SomewmOnly /> | `w` | Wibox or widget animation policy changed. See [Animation](./animation.md). |
+| `animation::start` <SomewmOnly /> | `w` | Animation started on the wibox or widget (also fires when reduced motion snaps). |
+| `animation::end` <SomewmOnly /> | `w` | Animation ended on the wibox or widget (also fires when reduced motion snaps). |
 | `mouse::enter` | `w` | Pointer entered the wibox or widget. |
 | `mouse::leave` | `w` | Pointer left the wibox or widget. |
 | `mouse::move` | `w` | Pointer moved within the wibox or widget (coalesced per object). |
@@ -261,6 +265,8 @@ Global signals on `awesome.*`. Connect with `awesome.connect_signal(...)`.
 | `client::map` | `c` | Client surface mapped. |
 | `client::unmap` | `c` | Client surface unmapped. |
 | `client::property::geometry` | `c` | Client geometry changed (global notification). |
+
+`require("somewm.animation")` also emits `property::enabled` and `property::reduced_motion` when those settings change.
 
 ## Example usage
 

@@ -17,7 +17,7 @@ somewm-client --help
 somewm-client commands
 ```
 
-`ping` returns `PONG`. `commands` lists the commands registered by the running compositor. There is no per-group help command. See the [command reference](../reference/somewm-client.md) for arguments.
+`ping` returns `PONG`. `commands` lists the commands registered by the running compositor. Use `somewm-client <command> --help` for subcommands and options, or `somewm-client --help-all` for the full reference. See the [command reference](../reference/somewm-client.md) for arguments.
 
 ## Window (client) management
 

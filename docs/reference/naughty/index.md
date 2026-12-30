@@ -208,9 +208,18 @@ for _, n in ipairs(naughty.notifications.suspended) do
 end
 ```
 
+## D-Bus daemon ownership {#dbus-ownership}
+
+`naughty` only claims `org.freedesktop.Notifications` if `rc.lua` loads it. It passes `DO_NOT_QUEUE` so it yields to an already-running daemon (such as `mako` or `dunst`) instead of taking over when that daemon restarts.
+
+| Property | Access | Default | Description |
+| --- | --- | --- | --- |
+| `naughty.dbus.enabled` | read/write boolean | `true` | Controls whether `naughty` owns `org.freedesktop.Notifications`. Ownership is deferred until `rc.lua` finishes, so setting `false` avoids touching the session bus. Toggling at runtime releases or re-acquires the name immediately. |
+| `naughty.dbus.owned` | read-only boolean | `false` until acquired | Reports whether `naughty` currently holds `org.freedesktop.Notifications`. |
+
 ## Removed functions {#removed-functions}
 
-These functions are absent in 2.1. Calling one raises a Lua error.
+These functions are absent in 2.x. Calling one raises a Lua error.
 
 | Removed | Use instead |
 |---------|-------------|

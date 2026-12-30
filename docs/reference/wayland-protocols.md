@@ -5,7 +5,7 @@ description: Wayland protocols somewm advertises to clients
 
 # Wayland protocols
 
-Interfaces advertised by SomeWM 2.1.0. Versions below were checked with wlroots 0.20.2. Clients can bind an older version. Renderer-dependent interfaces are noted separately.
+Interfaces advertised by SomeWM 2.2 with wlroots 0.20.2. Clients can bind an older version. Renderer-dependent interfaces are noted separately.
 
 ## Core
 
@@ -38,8 +38,8 @@ Interfaces advertised by SomeWM 2.1.0. Versions below were checked with wlroots 
 | `zwp_primary_selection_device_manager_v1` | 1 | Middle-click paste |
 | `zwlr_screencopy_manager_v1` | 3 | Pixel screen capture |
 | `zwlr_export_dmabuf_manager_v1` | 1 | GPU-buffer screen capture |
-
-SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_output_image_capture_source_manager_v1`. Capture tools must use one of the supported interfaces above.
+| `ext_image_copy_capture_manager_v1` | 1 | Image copy capture (used by `xdg-desktop-portal-wlr`) |
+| `ext_output_image_capture_source_manager_v1` | 1 | Output capture source for `ext_image_copy_capture_manager_v1` |
 
 ## Input
 
@@ -48,6 +48,7 @@ SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_outp
 | `wp_cursor_shape_manager_v1` | 1 | Named cursors |
 | `zwp_pointer_gestures_v1` | 3 | Touchpad swipe, pinch, hold |
 | `zwp_pointer_constraints_v1` | 1 | Lock or confine pointer |
+| `zwp_keyboard_shortcuts_inhibit_manager_v1` | 1 | Allow clients (VMs, nested compositors) to inhibit compositor shortcuts |
 | `zwp_relative_pointer_manager_v1` | 1 | Relative motion deltas |
 | `zwp_virtual_keyboard_manager_v1` | 1 | Virtual keyboard input |
 | `zwlr_virtual_pointer_manager_v1` | 2 | Virtual pointer input |
@@ -67,7 +68,6 @@ SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_outp
 | Protocol | Version | Purpose |
 |----------|---------|---------|
 | `zwp_linux_dmabuf_v1` | 5 | GPU buffer sharing |
-| `wp_linux_drm_syncobj_manager_v1` | 1 | Explicit GPU sync |
 | `wp_viewporter` | 1 | Surface crop and scale |
 | `wp_single_pixel_buffer_manager_v1` | 1 | Solid-color buffers |
 | `wp_fractional_scale_manager_v1` | 1 | Non-integer HiDPI scaling |
@@ -75,7 +75,7 @@ SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_outp
 | `wp_presentation` | 2 | Frame timestamps |
 | `wl_drm` | 2 | Legacy, superseded by `zwp_linux_dmabuf_v1` |
 
-`wl_drm` and `zwp_linux_dmabuf_v1` require a renderer with DMA-BUF support. Explicit sync additionally requires a DRM file descriptor and timeline support in both the renderer and backend. These are absent from a software-GL headless session.
+`wl_drm` and `zwp_linux_dmabuf_v1` require a renderer with DMA-BUF support and are absent from a software-GL headless session. `wp_linux_drm_syncobj_manager_v1` (explicit GPU sync) is not advertised in 2.2, so clients use implicit sync.
 
 ## Idle
 
@@ -86,4 +86,4 @@ SomeWM 2.1.0 does not advertise `ext_image_copy_capture_manager_v1` or `ext_outp
 
 ## XWayland
 
-Built when XWayland dependencies are available, then started on demand for the first X11 client. `xwayland_shell_v1` version 1 supports XWayland integration. Disable XWayland with `meson setup build -Dxwayland=disabled`.
+Always built in and started on demand for the first X11 client. `xwayland_shell_v1` version 1 supports XWayland integration.
